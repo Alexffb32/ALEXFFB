@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "publish-site": "vite build && node publish.mjs",
     "preview": "vite preview",
     "photos": "node source/photos.mjs"
   },

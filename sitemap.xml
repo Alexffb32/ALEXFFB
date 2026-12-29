@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://alexffb.com/</loc>
-    <lastmod>2026-09-24</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://alexffb.com/cookies/</loc>
@@ -23,5 +23,9 @@
   <url>
     <loc>https://alexffb.com/termos/</loc>
     <lastmod>2026-09-26</lastmod>
+  </url>
+  <url>
+    <loc>https://alexffb.com/portfolio/</loc>
+    <lastmod>2026-12-29</lastmod>
   </url>
 </urlset>

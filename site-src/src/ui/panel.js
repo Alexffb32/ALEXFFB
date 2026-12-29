@@ -1,6 +1,6 @@
 // A class (or event) panel: native <dialog>, with Esc, click outside and focus trap for free. "See it on the schedule"
 // closes the panel and goes to the weekly schedule already filtered by the style.
-import { SCHEDULE, DAYS, CATEGORIES, SCHOOL, hour12 } from '../data.js';
+import { SCHEDULE, DAYS, CATEGORIES, SCHOOL,  } from '../data.js';
 
 const dialog = document.querySelector('.panel');
 const img = dialog.querySelector('.panel__img');
@@ -34,12 +34,13 @@ export function initPanel({ onOpen, onClose, onViewSchedule }) {
     viewSchedule.hidden = !classes.length;
     list.replaceChildren(...classes.map((a) => {
       const li = document.createElement('li');
-      const day = DAYS.find((d) => d.id === a.day).short;
-      li.innerHTML = `<b>${day} · ${hour12(a.time).replace(' ', '\u00a0')}</b><span>${a.level}</span><span>Studio ${a.room} · ${a.teacher}</span>`;
+      const day = DAYS.find((d) => d.id === a.day).name;
+      li.innerHTML = `<b>${day} · ${a.title}</b><span>${a.level}</span><span>${a.where}</span>`;
       return li;
     }));
-    cta.textContent = item.category === 'classes' ? 'Book a free trial class' : 'Contact the school';
-    cta.href = SCHOOL.phone.link;
+    cta.textContent = item.href === 'loja/' ? 'Ver na loja' : item.href ? 'Ver o portfólio' : 'Falar comigo';
+    cta.href = item.href ?? SCHOOL.phone.link;
+    cta.target = item.href ? '_self' : '_blank';
     dialog.querySelector('.panel__text').scrollTop = 0;
     dialog.showModal();
     onOpen?.(item);

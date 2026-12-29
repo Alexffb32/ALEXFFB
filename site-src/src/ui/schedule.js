@@ -17,7 +17,7 @@ export function initSchedule({ reduced = false } = {}) {
   const select = section.querySelector('.schedule__style');
 
   const withClasses = STYLES.filter((m) => SCHEDULE.some((a) => a.style === m.id));
-  select.innerHTML = [{ id: 'all', name: 'All styles' }, ...withClasses]
+  select.innerHTML = [{ id: 'all', name: 'Todas as áreas' }, ...withClasses]
     .map((m) => `<option value="${m.id}">${m.name}</option>`).join('');
   const picker = createPicker(select, () => pick(select.value));
 
@@ -35,8 +35,7 @@ export function initSchedule({ reduced = false } = {}) {
   });
   list.id = 'schedule-list';
 
-  const today = new Date().getDay(); // 0 = Sunday
-  let day = DAYS[today === 0 ? 0 : today - 1].id;
+  let day = DAYS[DAYS.length - 1].id; // abre em "Hoje"
   let style = 'all';
 
   const ofDay = (d) => SCHEDULE.filter((a) => a.day === d && (style === 'all' || a.style === style));
@@ -51,7 +50,7 @@ export function initSchedule({ reduced = false } = {}) {
       b.disabled = empty;
       b.querySelector('.day__n').textContent = empty ? '' : n;
       const d = DAYS.find((x) => x.id === b.dataset.day);
-      b.setAttribute('aria-label', `${d.name}, ${n} ${n === 1 ? 'class' : 'classes'}`);
+      b.setAttribute('aria-label', `${d.name}, ${n} ${n === 1 ? 'marco' : 'marcos'}`);
     }
   }
 
@@ -60,16 +59,16 @@ export function initSchedule({ reduced = false } = {}) {
     const d = DAYS.find((x) => x.id === day);
     list.setAttribute('aria-labelledby', `tab-${day}`);
     list.innerHTML = classes.map((a) => {
-      const name = styleName(a.style);
-      return `<li><a class="session" href="#signup" aria-label="${name}, ${d.name} at ${hour12(a.time)}, ${a.level}, studio ${a.room} with ${a.teacher}. Book a free class">`
+      const name = a.title;
+      return `<li><a class="session" href="#signup" aria-label="${name}, ${d.name}: ${a.level}, ${a.where}. Falar comigo">`
         + `<span class="session__time">${hour12(a.time)}</span><span class="session__style">${name}</span>`
-        + `<span class="session__level">${a.level}</span><span class="session__where">Studio ${a.room} · ${a.teacher}</span>`
-        + `<span class="session__cta">Free class${ARROW}</span></a></li>`;
+        + `<span class="session__level">${a.level}</span><span class="session__where">${a.where}</span>`
+        + `<span class="session__cta">Falar comigo${ARROW}</span></a></li>`;
     }).join('');
     const n = classes.length;
-    const suffix = style === 'all' ? '' : `${styleName(style)} `;
-    which.textContent = `${d.name} · ${n} ${suffix}${n === 1 ? 'class' : 'classes'}`;
-    status.textContent = `${d.name}: ${n} ${suffix}${n === 1 ? 'class' : 'classes'}.`;
+    const suffix = style === 'all' ? '' : ` · ${styleName(style)}`;
+    which.textContent = `${d.name} · ${n} ${n === 1 ? 'marco' : 'marcos'}${suffix}`;
+    status.textContent = `${d.name}: ${n} ${n === 1 ? 'marco' : 'marcos'}${suffix}.`;
     // the new rows rise in a short cascade (only on a change of day or style; the first paint stays still)
     if (animated && !reduced) {
       [...list.children].forEach((li, i) => li.animate(

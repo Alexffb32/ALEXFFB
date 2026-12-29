@@ -47,7 +47,7 @@ function ring(ctx, cx, cy, rx, ry, color, thickness = 0.36) {
 }
 function logo(ctx, x, y, color) {
   ring(ctx, x + 30, y + 18, 30, 18, color);
-  text(ctx, 'bounce', 'wide', 40, x + 72, y + 32, color);
+  text(ctx, 'alexffb', 'wide', 40, x + 72, y + 32, color);
 }
 function pixels(ctx, x0, y0, cols, rows, side, color, seed) {
   ctx.fillStyle = color;
@@ -64,14 +64,14 @@ const POSTERS = {
     ctx.fillRect(0, 0, W, H);
     pixels(ctx, 0, 1040, 16, 8, 64, 'rgba(11,11,13,0.1)', 7);
     logo(ctx, 64, 64, WHITE);
-    text(ctx, 'FREE', 'wide', 34, W - 64, 96, INK, 'right');
-    fullLine(ctx, 'OPEN', 'narrow', 56, 560, W - 112, WHITE);
-    fullLine(ctx, 'CLASS', 'narrow', 56, 900, W - 112, WHITE);
+    text(ctx, 'NOVA', 'wide', 34, W - 64, 96, INK, 'right');
+    fullLine(ctx, 'A LOJA', 'narrow', 56, 560, W - 112, WHITE);
+    fullLine(ctx, 'ONLINE', 'narrow', 56, 900, W - 112, WHITE);
     ctx.fillStyle = INK;
     ctx.fillRect(64, 1010, W - 128, 4);
-    text(ctx, 'EVERY SATURDAY · 12:30 PM', 'wide', 44, 64, 1110, INK);
-    text(ctx, 'HOUSE DANCE · ALL LEVELS', 'medium', 32, 64, 1170, WHITE);
-    text(ctx, 'BRING A FRIEND', 'medium', 32, 64, 1222, WHITE);
+    text(ctx, 'COLEÇÃO 01 · 17,99 €', 'wide', 44, 64, 1110, INK);
+    text(ctx, 'T-SHIRTS E HOODIES', 'medium', 32, 64, 1170, WHITE);
+    text(ctx, 'PORTES GRÁTIS', 'medium', 32, 64, 1222, WHITE);
     ring(ctx, W - 190, H - 170, 130, 78, INK);
   } },
   showcase: { w: 1024, h: 1536, draw(ctx, W, H) {
@@ -80,35 +80,35 @@ const POSTERS = {
     ring(ctx, W * 0.62, H * 0.6, 640, 390, RED, 0.3);
     logo(ctx, 64, 64, INK);
     text(ctx, '2026', 'wide', 40, W - 64, 98, INK, 'right');
-    fullLine(ctx, 'BOUNCE', 'narrow', 56, 470, W - 112, INK);
-    fullLine(ctx, 'SHOWCASE', 'narrow', 56, 800, W - 112, WHITE);
-    text(ctx, '12 & 13', 'narrow', 170, 64, 1250, INK);
-    text(ctx, 'DECEMBER · 8 PM', 'wide', 40, 64, 1320, INK);
-    text(ctx, 'EVERY CLASS ON STAGE', 'medium', 30, 64, 1460, INK);
+    fullLine(ctx, 'O MEU', 'narrow', 56, 470, W - 112, INK);
+    fullLine(ctx, 'PORTFÓLIO', 'narrow', 56, 800, W - 112, INK);
+    text(ctx, 'ALEX', 'narrow', 170, 64, 1250, INK);
+    text(ctx, 'BENTO · 2026', 'wide', 40, 64, 1320, INK);
+    text(ctx, 'O QUE ESTOU A CONSTRUIR', 'medium', 30, 64, 1460, INK);
   } },
   intensive: { w: 1024, h: 1024, draw(ctx, W) {
     ctx.fillStyle = INK;
     ctx.fillRect(0, 0, W, W);
     pixels(ctx, 0, 0, 16, 16, 64, 'rgba(240,24,16,0.55)', 31);
     logo(ctx, 64, 64, WHITE);
-    fullLine(ctx, 'SUMMER', 'narrow', 56, 560, W - 112, WHITE);
-    text(ctx, 'INTENSIVE', 'wide', 76, 60, 680, RED);
+    fullLine(ctx, 'MÉDIA 18', 'narrow', 56, 560, W - 112, WHITE);
+    text(ctx, 'ZERO CURSOS', 'wide', 76, 60, 680, RED);
     ctx.fillStyle = WHITE;
     ctx.fillRect(64, 760, W - 128, 4);
-    text(ctx, 'JULY · MORNINGS & AFTERNOONS', 'medium', 36, 64, 840, WHITE);
-    text(ctx, 'GUEST TEACHERS', 'medium', 36, 64, 892, WHITE);
+    text(ctx, 'NÃO ME CANDIDATEI', 'medium', 36, 64, 840, WHITE);
+    text(ctx, 'ESCOLHI CONSTRUIR', 'medium', 36, 64, 892, WHITE);
   } },
   battle: { w: 1024, h: 1536, draw(ctx, W) {
     ctx.fillStyle = INK;
     ctx.fillRect(0, 0, W, 1536);
     logo(ctx, 64, 64, WHITE);
-    text(ctx, 'BREAKING', 'wide', 34, W - 64, 96, RED, 'right');
-    fullLine(ctx, 'BATTLE', 'narrow', 56, 520, W - 112, WHITE);
-    text(ctx, '1V1', 'narrow', 560, 50, 1020, RED);
+    text(ctx, 'NEGÓCIOS', 'wide', 34, W - 64, 96, RED, 'right');
+    fullLine(ctx, 'ANTES', 'narrow', 56, 520, W - 112, WHITE);
+    text(ctx, '10K+', 'narrow', 400, 50, 1000, RED);
     ctx.fillStyle = RED;
     ctx.fillRect(0, 1180, W, 150);
-    text(ctx, 'REGISTRATION OPEN', 'wide', 50, W / 2, 1276, WHITE, 'center');
-    text(ctx, 'KIDS & ADULTS · DJ & JUDGES', 'medium', 32, 64, 1430, WHITE);
+    text(ctx, 'DE RECEITA', 'wide', 50, W / 2, 1276, WHITE, 'center');
+    text(ctx, 'LAYOUT AGENCY · CO-FUNDADOR', 'medium', 32, 64, 1430, WHITE);
   } },
 };
 

@@ -18,5 +18,5 @@ export default defineConfig({
   plugins: [sections()],
   // relative base: the dist/ opens in any folder on the host, not just the domain root
   base: './',
-  build: { target: 'es2022', chunkSizeWarningLimit: 800 },
+  build: { target: 'es2022', chunkSizeWarningLimit: 800, assetsDir: 'assets/site' },
 });

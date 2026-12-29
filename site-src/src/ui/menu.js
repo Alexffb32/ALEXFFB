@@ -8,7 +8,7 @@ export function initMenu() {
   function put(on) {
     isOpen = on;
     button.setAttribute('aria-expanded', String(on));
-    text.textContent = on ? 'Close' : 'Menu';
+    text.textContent = on ? 'Fechar' : 'Menu';
     html.classList.toggle('menu-open', on);
     if (on) {
       menu.hidden = false;
