@@ -1,0 +1,60 @@
+<!-- Hero (Nix): os quatro designs; a cor de fundo muda num círculo que cresce da miniatura (motion/hero.js). -->
+<section class="hero" id="hero" data-hero aria-label="Coleção Anti University Social Club">
+  <div class="hero__fixed" data-hero-fixed>
+  <div class="hero__stage" data-stage>
+    <div class="hero__bg"></div>
+    <div class="hero__ink" data-ink></div>
+    <!-- the scene in layers, back to front; each .layer moves with the mouse in proportion to data-depth (px) -->
+    <div class="hero__scene" data-scene aria-hidden="true">
+      <div class="layer" data-depth="8"><div class="hero__light"></div></div>
+      <div class="layer" data-depth="16"><div class="hero__brand"><p class="hero__word" aria-hidden="true">AUSC</p></div></div>
+      <div class="layer layer--wide" data-depth="20"><canvas class="hero__snow" data-snow="bg"></canvas></div>
+      <div class="layer layer--model" data-depth="26">
+        <div class="hero__fog hero__fog--behind"></div>
+        <div class="hero__models">
+          <img class="hero__model is-active" data-model="anti-university-social-club" src="/img/hero-anti-university-social-club.webp" alt="" width="1024" height="1536" fetchpriority="high">
+          <img class="hero__model" data-model="o-mundo-real" src="/img/hero-o-mundo-real.webp" alt="" width="1024" height="1536">
+          <img class="hero__model" data-model="gente-qualificada" src="/img/hero-gente-qualificada.webp" alt="" width="1024" height="1536">
+          <img class="hero__model" data-model="no-degree-required" src="/img/hero-no-degree-required.webp" alt="" width="1024" height="1536">
+        </div>
+      </div>
+      <div class="layer layer--wide" data-depth="46"><div class="hero__fog hero__fog--front"></div><canvas class="hero__snow hero__snow--front" data-snow="front"></canvas></div>
+    </div>
+    <!-- mobile: the model fades into a gradient of the background color, which holds the sizes and the "Add"; on a swap, the layer
+         of the new color is clipped by the same circle as the background -->
+    <div class="hero__foot" aria-hidden="true"><div class="hero__foot-new" data-foot-new></div></div>
+    <canvas class="hero__gust" data-gust aria-hidden="true"></canvas>
+    <div class="hero__grain" aria-hidden="true"></div>
+  </div>
+
+  <div class="hero__info">
+    <p class="hero__kicker" data-tint data-enter><span>T-shirt oversized · 100% algodão</span><span>Coleção 01 · 4 designs</span></p>
+    <h1 class="hero__title" data-tint><span class="sr">Anti University Social Club: </span><span class="hero__name" data-name>Anti Uni</span></h1>
+    <div class="hero__sizes" role="radiogroup" aria-label="Tamanho" data-tint data-enter data-sizes>
+      <span class="hero__label" data-hint>Tamanho</span>
+      <button class="size" type="button" role="radio" aria-checked="false" data-size="XS">XS</button>
+      <button class="size" type="button" role="radio" aria-checked="false" data-size="S">S</button>
+      <button class="size" type="button" role="radio" aria-checked="false" data-size="M">M</button>
+      <button class="size" type="button" role="radio" aria-checked="false" data-size="L">L</button>
+      <button class="size" type="button" role="radio" aria-checked="false" data-size="XL">XL</button>
+      <button class="size" type="button" role="radio" aria-checked="false" data-size="XXL">XXL</button>
+    </div>
+    <button class="btn hero__add" type="button" data-enter data-add>
+      <span class="btn__txt">Adicionar</span>
+      <span class="btn__price" data-price><span>17,99 €</span></span>
+      <span class="btn__arrow" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M6 14 14 6M7.5 6H14v6.5"/></svg></span>
+    </button>
+    <p class="hero__rating" data-tint data-enter><strong>18</strong><span>valores · 0 candidaturas · <a href="#historia">porquê?</a></span></p>
+    <a class="hero__details" href="/loja/anti-university-social-club/" data-tint data-enter data-swap data-label="Anti University Social Club" data-details>Ver a peça <span aria-hidden="true">→</span></a>
+  </div>
+
+  <ul class="hero__colors" role="radiogroup" aria-label="Design" data-colors>
+    <li><button class="chip is-active" type="button" role="radio" aria-checked="true" data-color="anti-university-social-club" data-tint><img class="chip__img" src="/img/mini-anti-university-social-club.webp" alt="" width="176" height="176"><span class="chip__txt"><span class="chip__name">Anti Uni</span><span class="chip__price">17,99 €</span></span></button></li>
+    <li><button class="chip" type="button" role="radio" aria-checked="false" data-color="o-mundo-real" data-tint><img class="chip__img" src="/img/mini-o-mundo-real.webp" alt="" width="176" height="176"><span class="chip__txt"><span class="chip__name">Mundo Real</span><span class="chip__price">17,99 €</span></span></button></li>
+    <li><button class="chip" type="button" role="radio" aria-checked="false" data-color="gente-qualificada" data-tint><img class="chip__img" src="/img/mini-gente-qualificada.webp" alt="" width="176" height="176"><span class="chip__txt"><span class="chip__name">Gente</span><span class="chip__price">17,99 €</span></span></button></li>
+    <li><button class="chip" type="button" role="radio" aria-checked="false" data-color="no-degree-required" data-tint><img class="chip__img" src="/img/mini-no-degree-required.webp" alt="" width="176" height="176"><span class="chip__txt"><span class="chip__name">No Degree</span><span class="chip__price">17,99 €</span></span></button></li>
+  </ul>
+
+  <p class="hero__line" data-tint data-enter data-line>O símbolo da coleção.<br>Um burro de arreios dentro de um proibido</p>
+  </div>
+</section>

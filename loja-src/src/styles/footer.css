@@ -1,0 +1,30 @@
+/* Footer: light paper, columns on top, the giant name with the people and the mountain range band. */
+.footer { position: relative; background: var(--paper); color: var(--ink); overflow: hidden; }
+.footer__top { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.8fr) minmax(0, 0.8fr) minmax(0, 1fr); gap: 32px; padding-top: calc(120 * var(--su)); }
+.footer__news { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.title--footer { font-size: calc(48 * var(--su)); }
+.footer__text { max-width: 40ch; font-size: 14px; color: var(--muted); }
+.footer__col h3 { margin-bottom: 14px; font-family: var(--f-title); font-stretch: 125%; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.footer__col li + li { margin-top: 8px; }
+.footer__col a, .footer__foot a { position: relative; font-size: 14px; color: rgb(18 20 24 / 0.72); transition: color 0.3s; }
+.footer__col a::after, .footer__foot a::after { content: ''; position: absolute; left: 0; right: 0; bottom: -2px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform 0.45s var(--c-out); }
+@media (hover: hover) { :where(html:not(.scrolling)) :is(.footer__col, .footer__foot) a:hover { color: var(--ink); } :where(html:not(.scrolling)) :is(.footer__col, .footer__foot) a:hover::after { transform: scaleX(1); transform-origin: left; } }
+.footer__contact { display: flex; flex-direction: column; align-items: flex-end; gap: 16px; text-align: right; font-size: 13px; line-height: 1.55; color: var(--muted); }
+.socials { display: flex; gap: 8px; }
+.social { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--ink); color: var(--white); transition: background 0.3s, translate 0.3s var(--c-out); }
+.social svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+@media (hover: hover) { :where(html:not(.scrolling)) .social:hover { background: var(--signal); translate: 0 -2px; } }
+.social:active { scale: 0.92; }
+.footer__name { position: relative; margin-top: calc(var(--u) * 230); height: calc(var(--u) * 404); }
+.footer__word { position: absolute; left: 50%; bottom: 0; translate: -50% 0; display: flex; font-family: var(--f-title); font-weight: 900; font-stretch: 112%; font-size: calc(var(--u) * 548); line-height: 0.74; letter-spacing: -0.02em; color: var(--steel); white-space: nowrap; }
+.footer__word span { display: block; }
+.person { position: absolute; height: auto; filter: drop-shadow(0 14px 18px rgb(18 20 24 / 0.18)); opacity: 0; }
+.person.is-on { opacity: 1; }
+/* the people on top of the letters, measured from the middle of the name (the name is centered and grows in --u) */
+.person--sitting { width: calc(var(--u) * 128); left: calc(50% - var(--u) * 545); bottom: calc(100% - var(--u) * 9); }
+.person--jumping { width: calc(var(--u) * 168); left: calc(50% - var(--u) * 232); bottom: calc(100% + var(--u) * 22); }
+.person--crouching { width: calc(var(--u) * 112); left: calc(50% - var(--u) * 36); bottom: calc(100% - var(--u) * 7); }
+.person--lying { width: calc(var(--u) * 200); left: calc(50% + var(--u) * 274); bottom: calc(100% - var(--u) * 10); }
+.footer__foot { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 18px 0 22px; font-size: 12.5px; color: var(--muted); }
+.footer__foot nav { display: flex; gap: 18px; }
+.footer__foot a { font-size: 12.5px; }

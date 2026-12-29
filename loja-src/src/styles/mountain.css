@@ -1,0 +1,9 @@
+/* Mountain: the sky is the section color (the photo's sky was cut out); the logo sits between the sky and the peak. */
+.mountain { position: relative; height: 112svh; min-height: 680px; overflow: hidden; color: var(--white); background: linear-gradient(to bottom, var(--paper) 0%, #c9d1dc 24%, #b3becd 56%, #c9d0da 82%, var(--paper) 100%); isolation: isolate; }
+.mountain__sky { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 50% at 62% 30%, rgb(255 255 255 / 0.35), transparent 70%); }
+.mountain__brand { --w: calc(var(--u) * 980); position: absolute; left: calc(50% - var(--w) * 0.47); top: 1%; width: var(--w); height: auto; opacity: 0.9; will-change: transform; }
+.mountain__peak { position: absolute; left: -2%; right: -2%; bottom: -2%; width: 104%; height: auto; will-change: transform; -webkit-mask: linear-gradient(to top, transparent 0%, #000 16%); mask: linear-gradient(to top, transparent 0%, #000 16%); }
+.mountain__rating { position: absolute; top: calc(var(--u) * 120); max-width: 30ch; font-size: 13px; line-height: 1.45; }
+.mountain__rating--left { left: var(--margin); }
+.mountain__rating--right { right: var(--margin); text-align: right; }
+.mountain__title { position: absolute; left: var(--margin); bottom: calc(var(--u) * 110); font-family: var(--f-title); font-weight: 800; font-stretch: 78%; font-size: min(calc(72 * var(--su)), 9vw); line-height: 0.9; letter-spacing: -0.01em; text-transform: uppercase; text-shadow: 0 2px 26px rgb(18 20 24 / 0.5), 0 1px 3px rgb(18 20 24 / 0.35); }

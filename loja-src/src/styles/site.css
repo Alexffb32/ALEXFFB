@@ -1,0 +1,22 @@
+/* The site's single stylesheet, linked in the <head> of index.html (holds the first paint until it arrives). Imported by the JS, in
+   Vite's dev it would only come in after the modules and the page would show unstyled for an instant. */
+@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource-variable/geist/wght.css';
+@import './tokens.css';
+@import './base.css';
+@import './intro.css';
+@import './header.css';
+@import './hero.css';
+@import './bag.css';
+@import './common.css';
+@import './collection.css';
+@import './mountain.css';
+@import './climb.css';
+@import './anatomy.css';
+@import './accessories.css';
+@import './lookbook.css';
+@import './drop.css';
+@import './footer.css';
+@import './transition.css';
+@import './mobile.css';
+@import './loja.css';

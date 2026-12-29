@@ -20,7 +20,7 @@ const path = require("path");
 
 const ROOT = path.join(__dirname, "..");
 const SITE = "https://alexffb.com";
-const SKIP_DIRS = new Set(["node_modules", ".git", "framerusercontent.com", "fonts.gstatic.com", "events.framer.com", "framer.com", "scripts", "api", "supabase", "assets"]);
+const SKIP_DIRS = new Set(["node_modules", ".git", "framerusercontent.com", "fonts.gstatic.com", "events.framer.com", "framer.com", "scripts", "api", "supabase", "assets", "loja-src", "home", "dist"]);
 
 function walk(dir, out) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {

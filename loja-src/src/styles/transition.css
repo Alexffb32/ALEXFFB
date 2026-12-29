@@ -1,0 +1,6 @@
+/* Transition to checkout: the slate screen with the logo and "Checkout". In the shop it starts as a circle that grows from
+   the "Check out" button; at checkout it is already in the first paint (html.arriving) and slides up when the page mounts. */
+.transition { position: fixed; inset: 0; z-index: 90; display: none; place-items: center; align-content: center; gap: 10px; background: var(--slate); color: var(--white); pointer-events: none; }
+.transition.is-on, html.arriving .transition { display: grid; }
+.transition__logo { width: min(150px, 30vw); height: auto; fill: currentColor; }
+.transition__txt { font-size: 13px; letter-spacing: 0.02em; opacity: 0.8; text-align: center; }
