@@ -1,0 +1,9 @@
+/* The intro: logo and download line (the first-paint style is inline in index.html). On the way out, the logo
+   falls and fades, and the man drops in from above (main.js). */
+.intro { transition: opacity 0.45s 0.2s; }
+.intro__logo { transition: transform 0.55s cubic-bezier(0.5, 0, 0.75, 0), opacity 0.35s 0.15s; }
+.intro__line { transition: opacity 0.25s; }
+.intro__line i { transition: transform 0.35s var(--ease-out); }
+.intro.leaving { opacity: 0; pointer-events: none; }
+.intro.leaving .intro__logo { transform: translateY(64px) scaleY(0.82); opacity: 0; }
+.intro.leaving .intro__line { opacity: 0; }

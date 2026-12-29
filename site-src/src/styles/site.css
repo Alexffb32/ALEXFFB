@@ -1,0 +1,15 @@
+/* The site's single stylesheet, linked in the <head> of index.html (it holds the first paint until it arrives). Never imported by the
+   JS: in Vite's dev server it would only arrive after the modules and the page would show unstyled for a moment. */
+@import '@fontsource-variable/mona-sans/standard.css';
+@import './tokens.css';
+@import './base.css';
+@import '../sections/intro.css';
+@import '../sections/header.css';
+@import '../sections/classes.css';
+@import '../sections/about.css';
+@import '../sections/styles.css';
+@import '../sections/schedule.css';
+@import '../sections/plans.css';
+@import '../sections/signup.css';
+@import '../sections/panel.css';
+@import '../sections/pill.css';

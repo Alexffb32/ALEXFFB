@@ -1,0 +1,45 @@
+/* Colors, type and sizes. Colors are roles: the page background is a canvas pinned to the screen (src/backdrop.js), which reads
+   --bg and --bg-styles to paint the swaps in pixel blocks. */
+:root {
+  --paper: #0b0b0d; /* the background of the page and the sheets */
+  --ink: #f2f2ee; /* the text */
+  --white: #ffffff; /* pure white only on top of the red */
+  --red: #f01810;
+  --ice: #17171a;
+  color-scheme: dark;
+
+  /* roles */
+  --bg: var(--paper);
+  --bg-styles: var(--red); /* the floor of Styles */
+  --text: var(--ink);
+  --text-2: rgba(242, 242, 238, 0.56);
+  --line: rgba(242, 242, 238, 0.14);
+  --highlight: var(--red);
+  --focus: var(--red);
+
+  /* Mona Sans (OFL): width from 75 to 125, weight from 200 to 900 */
+  --font: 'Mona Sans Variable', 'Mona Sans', system-ui, sans-serif;
+  --wide: 118%;
+  --narrow: 75%;
+
+  /* site scale: 1 design px = 1 px from 1280 up, and it only shrinks below */
+  --su: min(1px, 100vw / 1280);
+  --margin: max(20px, 3vw);
+  --header: 76px;
+
+  --ease: cubic-bezier(0.72, 0, 0.18, 1);
+  --ease-out: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --spring: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+@media (max-width: 760px) {
+  :root {
+    --su: min(1px, 100vw / 390);
+    --margin: 16px;
+    --header: 64px;
+  }
+}
+/* portrait tablet: its own ruler, otherwise the desktop shrinks to 11 px text */
+@media (min-width: 761px) and (max-width: 1100px) and (orientation: portrait) {
+  :root { --su: min(1px, 100vw / 860); }
+}

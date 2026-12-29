@@ -1,0 +1,41 @@
+/* About: a giant manifesto that rises with regular scrolling, behind the man (below the WebGL stage). When the lines
+   pass over his body, the letters part around the silhouette and spring back into place
+   (src/ui/about.js). The pinned frame shows nothing: it only marks the man's scene (main.js). */
+.about { position: relative; }
+.about__frame { margin-bottom: -100svh; pointer-events: none; }
+
+.about__body {
+  position: relative;
+  z-index: 1;
+  overflow-x: clip; /* letters blown off screen don't open sideways scrolling */
+  padding: 34svh var(--margin) 36svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(40 * var(--su));
+}
+.about__label { color: var(--text); }
+
+.about__manifesto {
+  max-width: 1500px;
+  font-size: calc(92 * var(--su));
+  font-weight: 830;
+  font-stretch: 75%;
+  line-height: 0.96;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--ink);
+}
+.about__manifesto em { font-style: normal; color: var(--red); }
+
+/* the letters (built by the JS): no word breaks, every letter moves on its own */
+.about__label .about__letters { display: flex; align-items: center; gap: 8px; }
+.about .w { display: inline-block; white-space: nowrap; }
+.about .l { display: inline-block; }
+
+@media (max-width: 760px) {
+  .about__body { padding: 30svh var(--margin) 40svh; gap: 24px; }
+  .about__manifesto { font-size: 42px; line-height: 0.98; }
+}

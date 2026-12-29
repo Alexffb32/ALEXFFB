@@ -1,0 +1,73 @@
+/* Styles: the floor turns red (swapped in pixel blocks, src/backdrop.js) and the names run in a wave behind the man,
+   in two columns against the margins (one, on the left, on phones), with the middle line lit in white. The man spins one full turn while the
+   section is pinned. Clicking a name leads to the filtered schedule. */
+.styles { position: relative; height: 260svh; }
+.styles__back { z-index: 1; overflow: hidden; }
+.styles__front { z-index: 2; margin-top: -100svh; pointer-events: none; }
+.styles__front > * { pointer-events: auto; }
+
+.wave {
+  position: absolute;
+  inset: 0;
+  /* the names fade under the header and disappear before the callout and the button, at the foot */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 13%, #000 66%, transparent 80%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 13%, #000 66%, transparent 80%);
+}
+.wave__item {
+  position: absolute;
+  top: 0;
+  height: var(--wave-line, calc(56 * var(--su)));
+  display: flex;
+  align-items: center;
+  will-change: transform;
+}
+.wave__item--left,
+.wave__item--mid { left: var(--margin); }
+.wave__item--right { right: var(--margin); }
+.wave__name {
+  font-size: calc(40 * var(--su));
+  font-stretch: 125%;
+  font-weight: 760;
+  line-height: 1;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink);
+  transition: color 0.25s;
+}
+.wave__item.lit .wave__name { color: var(--paper); }
+@media (hover: hover) and (pointer: fine) {
+  .wave__name:hover { color: var(--paper); }
+}
+.wave__name:focus-visible { outline-color: var(--paper); outline-offset: 6px; }
+
+.styles__callout {
+  position: absolute;
+  left: var(--margin);
+  bottom: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 300px;
+}
+.styles__callout .label { color: var(--ink); }
+.styles__text { font-size: 16px; line-height: 1.45; color: rgba(255, 255, 255, 0.85); }
+.styles__view { position: absolute; right: var(--margin); bottom: 48px; }
+.styles__view .arrow { transform: none; }
+@media (hover: hover) and (pointer: fine) {
+  .styles__view:hover { background: var(--paper); border-color: var(--paper); color: var(--ink); }
+  .styles__view:hover .arrow { transform: translateY(3px); }
+}
+
+@media (max-width: 760px) {
+  .styles { height: 240svh; }
+  .wave__item { --wave-line: 50px; }
+  .wave {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 11%, #000 60%, transparent 74%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 11%, #000 60%, transparent 74%);
+  }
+  .wave__name { font-size: 30px; }
+  .styles__callout { bottom: calc(84px + env(safe-area-inset-bottom)); right: var(--margin); max-width: none; gap: 6px; }
+  .styles__text { font-size: 15px; }
+  .styles__view { left: var(--margin); right: var(--margin); bottom: calc(20px + env(safe-area-inset-bottom)); }
+}
