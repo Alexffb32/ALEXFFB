@@ -442,3 +442,7 @@ body.wl-body {
 .wl-nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
 .wl-nav a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid rgba(190, 190, 190, 0.28); border-radius: 999px; color: var(--ink); text-decoration: none; font-size: 14px; }
 .wl-nav a:hover { border-color: var(--stone); }
+
+.wl-logo .brand-logo { display: block; height: 40px; width: auto; }
+
+@media (max-width: 420px) { .wl-header { padding-left: 16px; padding-right: 16px; } .wl-nav { flex-wrap: nowrap; gap: 6px; } .wl-nav a { padding: 0 10px; font-size: 13px; } .wl-logo .brand-logo { height: 30px; } }

@@ -219,3 +219,6 @@ html.red-floor .header__cta { background: var(--ink); color: var(--paper); }
   .header__go { margin-right: 0; }
   .header__name { display: none; }
 }
+
+.brand-logo { display: block; height: 40px; width: auto; }
+@media (max-width: 420px) { .brand-logo { height: 30px; } }

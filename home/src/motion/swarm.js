@@ -881,7 +881,7 @@ export function swarm(bar) {
     const cy = scrollY + innerHeight * 0.46;
     const logo = document.createElement('div');
     logo.className = 'swarm-logo';
-    logo.innerHTML = '<svg class="brand-kairo" viewBox="0 0 100 100" aria-hidden="true"><g transform="translate(50 50)"><path d="M-7-34H7V34H-7Z"/><path transform="rotate(60)" d="M-7-34H7V34H-7Z"/><path transform="rotate(-60)" d="M-7-34H7V34H-7Z"/></g></svg>';
+    logo.innerHTML = '<img src="/assets/brand/alexffb-escuro.webp" alt="" style="display:block;width:100%;height:100%;object-fit:contain">';
     logo.style.transform = `translate(${cx}px, ${cy}px)`;
     stage.append(logo);
     gsap.fromTo(logo, { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.5, ease: 'expo.out' });
