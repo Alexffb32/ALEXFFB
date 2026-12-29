@@ -1,5 +1,4 @@
 // Copia o build para /loja/ (o site é estático, sem passo de build no alojamento).
-// Não mexe em loja/avaliar nem em loja/produto.
 import { cpSync, rmSync } from 'node:fs';
 import { resolve } from 'node:path';
 

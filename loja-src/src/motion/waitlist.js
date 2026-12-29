@@ -19,7 +19,7 @@ export function lists() {
       e.preventDefault();
       if (busy || f.classList.contains('is-ok')) return;
       if (!ok(field.value.trim())) return fail('Confirma o email: falta qualquer coisa.', field);
-      if (!consent.checked) return fail('Tens de aceitar a Política de Privacidade e os Termos.', consent);
+      if (!consent.checked) return fail('Marca a caixa para receberes as novidades.', consent);
       f.classList.remove('is-error');
       busy = true;
       msg.textContent = 'A enviar…';

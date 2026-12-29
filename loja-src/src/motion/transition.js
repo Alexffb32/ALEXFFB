@@ -9,14 +9,13 @@ export function transition() {
   const txt = screen.querySelector('.transition__txt');
   let going = false;
   document.addEventListener('click', (e) => {
-    const a = e.target.closest('a[data-swap], a[data-checkout]');
+    const a = e.target.closest('a[data-swap]');
     if (!a || going || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
-    if (a.matches('[data-checkout]') && a.classList.contains('is-off')) return;
     const url = new URL(a.href, location.href);
     if (url.pathname === location.pathname) return; // on the same page, the anchor handles it
     e.preventDefault();
     going = true;
-    txt.textContent = a.dataset.label || (a.matches('[data-checkout]') ? 'Carrinho' : 'Loja');
+    txt.textContent = a.dataset.label || 'Merch';
     const r = a.getBoundingClientRect();
     const cx = e.clientX || r.left + r.width / 2, cy = e.clientY || r.top + r.height / 2;
     const R = Math.hypot(Math.max(cx, innerWidth - cx), Math.max(cy, innerHeight - cy)) + 20;

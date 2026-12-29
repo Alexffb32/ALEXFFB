@@ -3,11 +3,10 @@
 // Runs on its own before dev and build (package.json: predev/prebuild). Manual use: node scripts/pages.mjs
 // Photos that don't exist yet in public/img are left off the page.
 import { writeFileSync, mkdirSync, rmSync, existsSync } from 'node:fs';
-import { PRODUCTS, COLLECTION, PERKS, priceOf } from '../src/data/products.js';
+import { PRODUCTS, COLLECTION, PERKS } from '../src/data/products.js';
 
 const R = '../../'; // from the product page to the site root
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const money = (v) => (!v ? 'Em breve' : v.toLocaleString('pt-PT', { minimumFractionDigits: 2 }) + ' €');
 const exists = (n) => existsSync(`public/img/${n}.webp`);
 const ARROW = '<span class="btn__arrow" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M6 14 14 6M7.5 6H14v6.5"/></svg></span>';
 const FAV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.6s-7.2-4.3-7.2-9.4A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7.2 2.2c0 5.1-7.2 9.4-7.2 9.4Z"/></svg>';
@@ -16,21 +15,16 @@ const total = String(PRODUCTS.length).padStart(2, '0');
 const cardPhoto = (p) => (p.slug === 'serac' ? 'prod-serac' : p.colors[0].photos[0][1]);
 
 const header = () => `<header class="header is-bar header--fixed" data-header>
-  <nav class="header__nav" aria-label="Loja">
-    <a class="header__link" href="${R}index.html#collection" data-swap data-label="Coleção">Loja</a>
+  <nav class="header__nav" aria-label="Principal">
+    <a class="header__link header__link--site" href="/">Home</a>
+    <a class="header__link header__link--site" href="/portfolio/">Portfólio</a>
+    <a class="header__link header__link--site" href="${R}index.html" data-swap data-label="Merch">Merch</a>
     <a class="header__link" href="${R}index.html#collection" data-swap data-label="Coleção">Coleção</a>
-    <a class="header__link" href="${R}index.html#accessories" data-swap data-label="Em breve">Em breve</a>
     <a class="header__link" href="${R}index.html#lookbook" data-swap data-label="Lookbook">Lookbook</a>
   </nav>
-  <a class="header__brand" href="${R}index.html" data-swap data-label="Loja" aria-label="Voltar à loja"><!-- @svg logo header__logo --></a>
+  <a class="header__brand" href="${R}index.html" data-swap data-label="Merch" aria-label="Voltar à merch"><!-- @svg logo header__logo --></a>
   <div class="header__actions">
     <a class="header__link header__help" href="${R}index.html#help" data-swap data-label="Ajuda">Ajuda</a>
-    <button class="header__icon" type="button" aria-label="Pesquisar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.2"/><path d="m15.2 15.2 4.6 4.6"/></svg></button>
-    <button class="header__icon" type="button" aria-label="Favoritos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.6s-7.2-4.3-7.2-9.4A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7.2 2.2c0 5.1-7.2 9.4-7.2 9.4Z"/></svg></button>
-    <button class="header__icon header__bag" type="button" aria-label="Carrinho, vazio" data-open-bag>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.6 8.4h12.8l-.9 11.2H6.5L5.6 8.4Z"/><path d="M9 8.4V7a3 3 0 0 1 6 0v1.4"/></svg>
-      <span class="header__count" data-count>0</span>
-    </button>
   </div>
 </header>`;
 
@@ -38,24 +32,18 @@ const header = () => `<header class="header is-bar header--fixed" data-header>
 export const card = (p, root) => {
   const c = p.colors[0];
   const dark = p.group === 'accessory';
-  const ops = p.sizes.map((t) => `<button type="button" data-size="${esc(t)}">${esc(t)}</button>`).join('');
-  const hint = p.sizes.length === 1 ? 'Em breve' : 'Adicionar · escolhe o tamanho';
   const points = p.colors.map((k) => `<span class="dot" style="--c:${k.hex}"></span>`).join('');
   const nColors = `${p.colors.length} ${p.colors.length === 1 ? 'cor' : 'cores'}`;
   return `<li class="related__item">
-        <article class="card${dark ? ' card--dark' : ''}" data-product="${p.slug}" data-name="${esc(p.name)}" data-kind="${esc(p.kind)}" data-price="${priceOf(p)}" data-img="img/${cardPhoto(p)}.webp" data-bg="${c.bg}">
+        <article class="card${dark ? ' card--dark' : ''}" data-product="${p.slug}" data-name="${esc(p.name)}" data-kind="${esc(p.kind)}" data-img="img/${cardPhoto(p)}.webp" data-bg="${c.bg}">
           <div class="card__photo">
-            <a class="card__link" href="${root}product/${p.slug}/" data-swap data-label="${esc(p.name)}" aria-label="${esc(p.name)}, ${money(priceOf(p))}"></a>
+            <a class="card__link" href="${root}product/${p.slug}/" data-swap data-label="${esc(p.name)}" aria-label="${esc(p.name)}"></a>
             <img class="card__img" src="${root}img/${cardPhoto(p)}.webp" alt="" width="720" height="900" loading="lazy" decoding="async" draggable="false">
             ${p.badge ? `<span class="badge${dark ? ' badge--light' : ''}">${p.badge}</span>` : ''}
             <button class="fav" type="button" aria-pressed="false" aria-label="Guardar ${esc(p.name)} nos favoritos">${FAV}</button>
-            <div class="card__size" role="group" aria-label="Adicionar ${esc(p.name)} ao carrinho">
-              <p class="card__hint">${hint}</p>
-              <div class="card__sizes">${ops}</div>
-            </div>
           </div>
           <div class="card__info">
-            <h3 class="card__name">${esc(p.name)}</h3><span class="card__price">${money(priceOf(p))}</span>
+            <h3 class="card__name">${esc(p.name)}</h3>
             <p class="card__type">${esc(p.kind)}</p>
             <p class="card__colors">${points}<span>${nColors}</span></p>
           </div>
@@ -70,15 +58,14 @@ const page = (p, i) => {
   const others = PRODUCTS.filter((q) => q !== p);
   const same = others.filter((q) => q.group === p.group), other = others.filter((q) => q.group !== p.group);
   const together = [...other.slice(i % Math.max(1, other.length - 1), (i % Math.max(1, other.length - 1)) + 2), ...same.slice(0, 2)].slice(0, 4);
-  const data = { slug: p.slug, name: p.name, kind: p.kind, group: p.group, options: p.options || 'Tamanho', sizes: p.sizes, colors: p.colors.map((k) => ({ ...k, photos: photos(k) })) };
-  const rotOp = p.options || 'Tamanho';
+  const data = { slug: p.slug, name: p.name, kind: p.kind, group: p.group, colors: p.colors.map((k) => ({ ...k, photos: photos(k) })) };
   return `<!doctype html>
 <html lang="pt-PT">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>${esc(p.name)} · ${esc(p.kind)} · Anti University Social Club</title>
-  <meta name="robots" content="noindex">
+  ${p.group === 'accessory' ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="https://alexffb.com/loja/product/${p.slug}/">`}
   <meta name="description" content="${esc(p.desc)}">
   <meta name="theme-color" content="#e6e8eb">
   <meta name="root" content="${R}">
@@ -116,7 +103,7 @@ const page = (p, i) => {
   <main class="product" id="content" style="--photo-bg:${c.bg}">
     <div class="wrap product__grid">
       <aside class="product__specs" data-enter-pdp>
-        <nav class="crumbs" aria-label="Estás aqui"><a href="${R}index.html" data-swap data-label="Loja">Loja</a><span aria-hidden="true">/</span><a href="${R}index.html#${p.group === 'accessory' ? 'accessories' : 'collection'}" data-swap data-label="${p.group === 'accessory' ? 'Em breve' : 'Coleção'}">${p.group === 'accessory' ? 'Em breve' : 'Coleção'}</a><span aria-hidden="true">/</span><span aria-current="page">${esc(p.name)}</span></nav>
+        <nav class="crumbs" aria-label="Estás aqui"><a href="${R}index.html" data-swap data-label="Merch">Merch</a><span aria-hidden="true">/</span><a href="${R}index.html#${p.group === 'accessory' ? 'accessories' : 'collection'}" data-swap data-label="${p.group === 'accessory' ? 'Em breve' : 'Coleção'}">${p.group === 'accessory' ? 'Em breve' : 'Coleção'}</a><span aria-hidden="true">/</span><span aria-current="page">${esc(p.name)}</span></nav>
         <p class="label product__label">${COLLECTION} · ${String(i + 1).padStart(2, '0')}/${total}</p>
         <h1 class="product__name">${esc(p.name)}</h1>
         <p class="product__type">${esc(p.kind)}</p>
@@ -134,22 +121,14 @@ ${fs.map(([kind, n, caption], k) => `        <figure class="photo photo--${kind}
       </div>
 
       <aside class="product__buy" data-enter-pdp>
-        <p class="product__price"><span data-price>${money(c.price)}</span></p>
-        <p class="product__inst" data-inst>${c.price ? 'Portes grátis' : 'Ainda não está à venda'}</p>
         <div class="product__group">
           <p class="product__lbl">Cor <span data-color-name>${esc(c.name)}</span></p>
           <div class="swatches" role="radiogroup" aria-label="Cor" data-colors>
 ${p.colors.map((k, j) => `            <button class="swatch${j === 0 ? ' is-active' : ''}" type="button" role="radio" aria-checked="${j === 0}" aria-label="${esc(k.name)}" data-color="${k.id}" style="--c:${k.hex}"${j === 0 ? '' : ' tabindex="-1"'}></button>`).join('\n')}
           </div>
         </div>
-        <div class="product__group">
-          <p class="product__lbl" data-size-hint>${p.sizes.length === 1 ? 'Em breve' : rotOp}</p>
-          <div class="size-options" role="radiogroup" aria-label="${rotOp}" data-size-btns>
-${p.sizes.length === 1 ? '' : p.sizes.map((t, j) => `            <button class="op" type="button" role="radio" aria-checked="false" data-size="${esc(t)}"${j === 0 ? '' : ' tabindex="-1"'}>${esc(t)}</button>`).join('\n')}
-          </div>
-        </div>
-        <button class="btn btn--dark product__add" type="button" data-add><span class="btn__txt">${c.price ? 'Adicionar ao carrinho' : 'Em breve'}</span><span class="btn__price" data-price-btn>${money(c.price)}</span>${ARROW}</button>
-        <p class="product__stock"><span class="product__light" aria-hidden="true"></span>${c.price ? 'Disponível · combina-se pelo WhatsApp' : 'Em breve'}</p>
+        <a class="btn btn--dark product__add" href="${R}index.html#drop" data-swap data-label="Merch"><span class="btn__txt">Quero ser avisado</span>${ARROW}</a>
+        <p class="product__stock">Ainda não está à venda</p>
         <ul class="product__perks">
 ${PERKS[p.group].map((g) => `          <li>${esc(g)}</li>`).join('\n')}
         </ul>
@@ -170,8 +149,6 @@ ${fs.map(([, , caption], k) => `          <li><a href="#photo-${k + 1}" data-go=
   </main>
 
   <!-- @section footer -->
-
-  <!-- @section bag -->
 
   <script type="application/json" id="product-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
   <script type="module" src="/src/product.js"></script>

@@ -1,357 +1,597 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-PT">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Merch Anti University Social Club — Alexandre Bento</title>
-<meta name="description" content="A primeira coleção de merch do Alexandre Bento: t-shirts e hoodies oversized para quem constrói o próprio caminho. Portes grátis para Portugal Continental.">
-<link rel="canonical" href="https://alexffb.com/loja/">
-<link rel="preload" href="/assets/fonts/inter-display-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/framerusercontent.com/assets/skMcTQFxHJBWhGrOAKtqLE3ho.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts.gstatic.com/s/instrumentserif/v5/jizHRFtNs2ka5fXjeivQ4LroWlx-6zATjnTNgNq55w.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/fonts.css">
-<link rel="stylesheet" href="/assets/shop.css">
-  <meta name="robots" content="index, follow, max-image-preview:large">
-  <link rel="icon" href="/favicon.ico" sizes="32x32">
-  <link rel="icon" href="/assets/icons/favicon-32.png" type="image/png" sizes="32x32">
-  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Alexandre Bento">
-  <meta property="og:locale" content="pt_PT">
-  <meta property="og:url" content="https://alexffb.com/loja/">
-  <meta property="og:title" content="Merch Anti University Social Club — Alexandre Bento">
-  <meta property="og:description" content="A primeira coleção de merch do Alexandre Bento: t-shirts e hoodies oversized para quem constrói o próprio caminho. Portes grátis para Portugal Continental.">
-  <meta property="og:image" content="https://alexffb.com/assets/og-alexffb.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Merch Anti University Social Club — Alexandre Bento">
-  <meta name="twitter:description" content="A primeira coleção de merch do Alexandre Bento: t-shirts e hoodies oversized para quem constrói o próprio caminho. Portes grátis para Portugal Continental.">
-  <meta name="twitter:image" content="https://alexffb.com/assets/og-alexffb.jpg">
-  <script type="application/ld+json" id="ld-loja">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "CollectionPage",
-      "@id": "https://alexffb.com/loja/#page",
-      "url": "https://alexffb.com/loja/",
-      "name": "Merch Anti University Social Club",
-      "description": "A primeira coleção de merch do Alexandre Bento: t-shirts e hoodies oversized.",
-      "inLanguage": "pt-PT",
-      "isPartOf": {
-        "@id": "https://alexffb.com/#website"
-      },
-      "about": {
-        "@id": "https://alexffb.com/#person"
-      }
-    },
-    {
-      "@type": "ItemList",
-      "@id": "https://alexffb.com/loja/#products",
-      "name": "Anti University Social Club",
-      "numberOfItems": 5,
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Anti University Social Club",
-          "url": "https://alexffb.com/loja/anti-university-social-club/",
-          "image": "https://alexffb.com/assets/products/anti-university-social-club-back.webp"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "O Mundo Real",
-          "url": "https://alexffb.com/loja/o-mundo-real/",
-          "image": "https://alexffb.com/assets/products/o-mundo-real-back.webp"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "Gente Qualificada",
-          "url": "https://alexffb.com/loja/gente-qualificada/",
-          "image": "https://alexffb.com/assets/products/gente-qualificada-back.webp"
-        },
-        {
-          "@type": "ListItem",
-          "position": 4,
-          "name": "No Degree Required",
-          "url": "https://alexffb.com/loja/no-degree-required/",
-          "image": "https://alexffb.com/assets/products/no-degree-required-back.webp"
-        },
-        {
-          "@type": "ListItem",
-          "position": 5,
-          "name": "Coleção Completa — Pack 4 T-shirts",
-          "url": "https://alexffb.com/loja/colecao-completa/",
-          "image": "https://alexffb.com/assets/products/colecao-completa.webp"
-        }
-      ]
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Início",
-          "item": "https://alexffb.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Loja",
-          "item": "https://alexffb.com/loja/"
-        }
-      ]
-    }
-  ]
-}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Merch Anti University Social Club — Alexandre Bento</title>
+  <link rel="canonical" href="https://alexffb.com/loja/">
+  <meta name="description" content="A primeira coleção de merch do Alexandre Bento: t-shirts e hoodies oversized para quem constrói o próprio caminho. Ainda não está à venda.">
+  <meta name="theme-color" content="#dcdfe3">
+  <link rel="icon" href="/loja/favicon.svg" type="image/svg+xml">
+  <!-- first paint: the background already in the hero color and the intro (logo and altitude) in place. The site stylesheet comes in a
+       <link> (it holds the paint until it arrives), never through the JS. What enters on a step only hides once the JS is up
+       (.js class); if it doesn't load within 4 s, the lock drops and the page shows in full. -->
+  <script>
+    (function () {
+      var d = document.documentElement, q = new URLSearchParams(location.search);
+      if (!/(\/|\.html)$/.test(location.pathname)) history.replaceState(null, '', location.pathname + '/' + location.search + location.hash);
+      d.classList.add('js');
+      var theme = q.get('theme');
+      if (theme && /^(graphite|night)$/.test(theme)) d.dataset.theme = theme;
+      if (q.has('ready')) d.classList.add('ready');
+      // coming back from another page through the transition: no intro, the transition screen slides up
+      try { if (sessionStorage.getItem('nix-transition')) { d.classList.add('arriving', 'ready'); sessionStorage.removeItem('nix-transition'); } } catch (e) {}
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('reduced');
+      if (matchMedia('(hover: none)').matches) d.classList.add('touch');
+      // opening: the intro is on screen and the hero waits hidden (motion/intro.js removes the class at the end)
+      if (!d.classList.contains('ready') && !d.classList.contains('reduced')) d.classList.add('opening');
+      setTimeout(function () { if (!window.__nixAlive) d.classList.remove('js', 'opening'); }, 4000);
+    })();
   </script>
+  <style>html{color:#121418;background:#dcdfe3}html.arriving{background:#3b4454}body{margin:0}html:not(.settled) *,html:not(.settled) :before,html:not(.settled) :after{transition:none!important}</style>
+  <link rel="preload" href="/loja/assets/archivo-latin-wdth-normal-DY7AcnAa.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/loja/assets/geist-latin-wght-normal-BgDaEnEv.woff2" as="font" type="font/woff2" crossorigin>
+  <script type="module" crossorigin src="/loja/assets/index-D7KBKY_8.js"></script>
+  <link rel="modulepreload" crossorigin href="/loja/assets/scrolling-H0ESBYSS.js">
+  <link rel="stylesheet" crossorigin href="/loja/assets/index-DPzmlR3a.css">
 </head>
-<body class="shop">
-  <header class="shop-header">
-    <a href="/loja/" class="shop-logo">Anti University Social Club</a>
-    <div class="shop-header-links">
-      <a href="/">← alexffb.com</a>
-      <a href="/loja/carrinho/" class="shop-cart-link">Carrinho <span class="shop-cart-count" id="shop-cart-count" hidden>0</span></a>
-    </div>
-  </header>
+<body>
+  <a class="skip" href="#collection">Saltar para o conteúdo</a>
 
-  <!-- Garantias da loja, logo abaixo do menu. Em ecrã estreito correm
-       em fita; a segunda lista é só a cópia que fecha o ciclo da fita. -->
-  <div class="shop-trustbar" role="region" aria-label="Garantias da loja">
-    <div class="shop-trustbar-track"><ul class="shop-trustbar-list"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="7" width="14" height="10"/><path d="M15 10h4l3 3v4h-7z"/><circle cx="6.5" cy="19" r="1.8"/><circle cx="17.5" cy="19" r="1.8"/></svg><span>Portes grátis para Portugal Continental</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4 3 8l4 4"/><path d="M3 8h14"/><path d="m17 20 4-4-4-4"/><path d="M21 16H7"/></svg><span>Troca de tamanho grátis</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 14.5 16 10 4 20"/><path d="M4 20c0-8 4-14 16-16-1 11-6 16-16 16z"/></svg><span>100% algodão</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21c3-1 5-3 7-6"/><path d="m14.5 4.5 5 5L10 19l-6 1 1-6z"/></svg><span>Assinatura à mão de oferta</span></li></ul><ul class="shop-trustbar-list" aria-hidden="true"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="7" width="14" height="10"/><path d="M15 10h4l3 3v4h-7z"/><circle cx="6.5" cy="19" r="1.8"/><circle cx="17.5" cy="19" r="1.8"/></svg><span>Portes grátis para Portugal Continental</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4 3 8l4 4"/><path d="M3 8h14"/><path d="m17 20 4-4-4-4"/><path d="M21 16H7"/></svg><span>Troca de tamanho grátis</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 14.5 16 10 4 20"/><path d="M4 20c0-8 4-14 16-16-1 11-6 16-16 16z"/></svg><span>100% algodão</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21c3-1 5-3 7-6"/><path d="m14.5 4.5 5 5L10 19l-6 1 1-6z"/></svg><span>Assinatura à mão de oferta</span></li></ul></div>
+  <!-- Intro: the logo and the altitude climbing with the real loading (fonts and the first-screen photos), over
+     two doors in the hero background color that cover the page. The hero is already built underneath; at the end the doors
+     open along a diagonal strip (motion/intro.js). -->
+<div class="intro" data-intro aria-hidden="true">
+  <div class="intro__doors" data-doors><div class="door door--top"></div><div class="door door--bottom"></div></div>
+  <div class="intro__brand"><svg class="intro__logo" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 34"><text x="60" y="27" text-anchor="middle" font-family="'Archivo Variable', Arial Black, sans-serif" font-weight="900" font-size="33" letter-spacing="-1" fill="currentColor">AUSC</text></svg></div>
+  <p class="intro__alt"><span class="odo" data-odo></span><span class="intro__m">m</span></p>
+</div>
+
+
+  <!-- Header: links on the left, the brand in the middle, help and icons on the right. Over the hero it takes the text color of the
+     active color; on scroll it turns into a floating dark bar (motion/header.js). -->
+<header class="header" data-header>
+  <nav class="header__nav" aria-label="Principal">
+    <a class="header__link header__link--site" href="/">Home</a>
+    <a class="header__link header__link--site" href="/portfolio/">Portfólio</a>
+    <a class="header__link header__link--site" href="#hero" aria-current="page">Merch</a>
+    <a class="header__link" href="#collection">Coleção</a>
+    <a class="header__link" href="#lookbook">Lookbook</a>
+  </nav>
+  <a class="header__brand" href="#hero" aria-label="Anti University Social Club, merch"><svg class="header__logo" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 34"><text x="60" y="27" text-anchor="middle" font-family="'Archivo Variable', Arial Black, sans-serif" font-weight="900" font-size="33" letter-spacing="-1" fill="currentColor">AUSC</text></svg></a>
+  <div class="header__actions">
+    <a class="header__link header__help" href="#help">Ajuda</a>
+    <button class="header__icon" type="button" aria-label="Pesquisar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.2"/><path d="m15.2 15.2 4.6 4.6"/></svg>
+    </button>
+    <button class="header__icon" type="button" aria-label="Favoritos">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.6s-7.2-4.3-7.2-9.4A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7.2 2.2c0 5.1-7.2 9.4-7.2 9.4Z"/></svg>
+    </button>
+  </div>
+</header>
+
+
+  <main id="content">
+    <!-- Hero: the Sérac jacket in four colors. Layers from back to front: the active color background, the new color circle
+     (grows from the chip on a swap), the light, the range in the fog, the snow logo, the background snow, the ground fog, the
+     model for each color, the front fog and the large blurred flakes; on top, the snow gust of the swap and the
+     grain. The interface sits above everything (motion/hero.js, motion/depth.js). -->
+<section class="hero" id="hero" data-hero aria-label="Coleção Anti University Social Club">
+  <div class="hero__fixed" data-hero-fixed>
+  <div class="hero__stage" data-stage>
+    <div class="hero__bg"></div>
+    <div class="hero__ink" data-ink></div>
+    <!-- the scene in layers, back to front; each .layer moves with the mouse in proportion to data-depth (px) -->
+    <div class="hero__scene" data-scene aria-hidden="true">
+      <div class="layer" data-depth="8"><div class="hero__light"></div><div class="hero__range"></div></div>
+      <div class="layer" data-depth="16"><div class="hero__brand"><img src="img/brand-snow.webp" alt="" width="2052" height="1053" decoding="async"></div></div>
+      <div class="layer layer--wide" data-depth="20"><canvas class="hero__snow" data-snow="bg"></canvas></div>
+      <div class="layer layer--model" data-depth="26">
+        <div class="hero__fog hero__fog--behind"></div>
+        <div class="hero__models">
+          <img class="hero__model is-active" data-model="pitch" src="img/hero-pitch.webp" alt="" width="1024" height="1536" fetchpriority="high">
+          <img class="hero__model" data-model="ice" src="img/hero-ice.webp" alt="" width="1024" height="1536">
+          <img class="hero__model" data-model="chrome" src="img/hero-chrome.webp" alt="" width="1024" height="1536">
+          <img class="hero__model" data-model="signal" src="img/hero-signal.webp" alt="" width="1024" height="1536">
+        </div>
+      </div>
+      <div class="layer layer--wide" data-depth="46"><div class="hero__fog hero__fog--front"></div><canvas class="hero__snow hero__snow--front" data-snow="front"></canvas></div>
+    </div>
+    <!-- mobile: the model fades into a gradient of the background color, which holds the sizes and the "Add"; on a swap, the layer
+         of the new color is clipped by the same circle as the background -->
+    <div class="hero__foot" aria-hidden="true"><div class="hero__foot-new" data-foot-new></div></div>
+    <canvas class="hero__gust" data-gust aria-hidden="true"></canvas>
+    <div class="hero__grain" aria-hidden="true"></div>
   </div>
 
-  <main class="shop-main">
-    <p class="shop-eyebrow">Anti University Social Club</p>
-    <h1 class="shop-h1">Merch</h1>
-    <p class="shop-lede">A primeira coleção. Streetwear para quem constrói o próprio caminho — não quem espera pela vez dele. E é só a primeira: vêm mais.</p>
-    <p class="shop-hero-link"><a href="#shop-story">Porque é que esta coleção existe ↓</a></p>
+  <div class="hero__info">
+    <p class="hero__kicker" data-tint data-enter><span data-kind>Anti University Social Club</span><span>Coleção 01 · 4 designs</span></p>
+    <h1 class="hero__title" data-tint><span class="sr">Anti University Social Club: </span><span class="hero__name" data-name>Anti Uni</span></h1>
+    <a class="btn hero__add" href="#drop" data-enter>
+      <span class="btn__txt">Quero ser avisado</span>
+      <span class="btn__arrow" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M6 14 14 6M7.5 6H14v6.5"/></svg></span>
+    </a>
+    <p class="hero__rating" data-tint data-enter>
+      <span class="hero__swatches" aria-hidden="true"><img src="img/mini-ice.webp" alt=""><img src="img/mini-chrome.webp" alt=""><img src="img/mini-signal.webp" alt=""></span>
+      <strong>18</strong>
+      <svg class="hero__flake" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v16M3.1 6l13.8 8M3.1 14 16.9 6M7.6 3.4 10 5.2l2.4-1.8M7.6 16.6 10 14.8l2.4 1.8"/></svg>
+      <span>valores · 0 candidaturas</span>
+    </p>
+    <a class="hero__details" href="product/serac/#pitch" data-tint data-enter data-swap data-label="Anti University" data-details>Ver a peça <span aria-hidden="true">→</span></a>
+  </div>
+
+  <ul class="hero__colors" role="radiogroup" aria-label="Design" data-colors>
+    <li><button class="chip is-active" type="button" role="radio" aria-checked="true" data-color="pitch" data-tint><img class="chip__img" src="img/mini-pitch.webp" alt="" width="176" height="176"><span class="chip__txt"><span class="chip__name">Anti Uni</span></span></button></li>
+    <li><button class="chip" type="button" role="radio" aria-checked="false" data-color="ice" data-tint><img class="chip__img" src="img/mini-ice.webp" alt="" width="176" height="176"><span class="chip__txt"><span class="chip__name">Mundo Real</span></span></button></li>
+    <li><button class="chip" type="button" role="radio" aria-checked="false" data-color="chrome" data-tint><img class="chip__img" src="img/mini-chrome.webp" alt="" width="176" height="176"><span class="chip__txt"><span class="chip__name">Gente</span></span></button></li>
+    <li><button class="chip" type="button" role="radio" aria-checked="false" data-color="signal" data-tint><img class="chip__img" src="img/mini-signal.webp" alt="" width="176" height="176"><span class="chip__txt"><span class="chip__name">No Degree</span></span></button></li>
+  </ul>
+
+  <p class="hero__line" data-tint data-enter data-line>O símbolo da coleção<br>Um burro de arreios dentro de um proibido</p>
+  </div>
+</section>
 
 
-    <hr class="shop-divider">
-
-    <div class="shop-grid" id="shop-grid"></div>
-
-    <div class="shop-bundle-slot" id="shop-bundle"></div>
-
-    <section class="shop-story" id="shop-story">
-      <div class="shop-story-head">
-        <p class="shop-eyebrow">Porque é que isto existe</p>
-        <h2 class="shop-story-title">18 valores.<br>Zero candidaturas.</h2>
-      </div>
-
-      <div class="shop-story-body">
-        <p>
-          Acabei o secundário com média de 18. Tinha as portas todas abertas — com aquela média
-          entrava em quase qualquer curso do país. Não me candidatei a nenhum.
-        </p>
-        <p>
-          Não foi revolta nem preguiça. Foi uma conta simples. Aos 16 anos já tinha co-fundado a
-          Layout Agency; antes de fazer 18 já lhe tinha levado a receita a mais de 10 mil euros.
-          Enquanto me diziam para esperar quatro anos por uma folha de papel, eu já estava a fazer
-          o trabalho que essa folha supostamente me ia autorizar a fazer.
-        </p>
-        <p>
-          Toda a gente à minha volta disse que era um erro. Hoje é a melhor decisão que tomei.
-        </p>
-        <p>
-          E quanto mais convivo com malta da universidade, mais a confirmo. A conversa é a próxima
-          festa, a próxima bebedeira, quem anda com quem, o que se fuma no fim de semana. Do curso,
-          do que estão a aprender, do que querem construir — disso não se fala. Está lá gente a
-          passar três, quatro, cinco anos à espera de um diploma, e a chamar a isso formação.
-        </p>
-        <p class="shop-story-close">
-          Isto não é contra estudar. É contra a ideia de que só existe um caminho, e de que quem
-          não o segue ficou para trás.
-        </p>
-      </div>
-
-      <dl class="shop-story-stats">
-        <div class="shop-story-stat">
-          <dt class="shop-stat-num">18</dt>
-          <dd>de média no secundário</dd>
-        </div>
-        <div class="shop-story-stat">
-          <dt class="shop-stat-num">0</dt>
-          <dd>candidaturas à universidade</dd>
-        </div>
-        <div class="shop-story-stat">
-          <dt class="shop-stat-num">16</dt>
-          <dd>anos na primeira empresa</dd>
-        </div>
-        <div class="shop-story-stat">
-          <dt class="shop-stat-num">+10k€</dt>
-          <dd>de receita antes dos 18</dd>
-        </div>
-      </dl>
-    </section>
-
-    <section class="shop-dropouts" id="shop-dropouts">
-      <p class="shop-eyebrow">Não fui o primeiro</p>
-      <h2 class="shop-dropouts-title">Saíram.<br>Construíram o mundo.</h2>
-      <p class="shop-lede">
-        Nenhum destes nomes tem um curso acabado. Todos eles construíram empresas que hoje
-        empregam milhares de pessoas que o acabaram.
-      </p>
-
-      <ol class="shop-dropout-list">
-        <li class="shop-dropout">
-          <span class="shop-dropout-i">01</span>
-          <span class="shop-dropout-name">Steve Jobs</span>
-          <span class="shop-dropout-left">Saiu de Reed College ao fim de um semestre, em 1972</span>
-          <span class="shop-dropout-built">Apple</span>
-        </li>
-        <li class="shop-dropout">
-          <span class="shop-dropout-i">02</span>
-          <span class="shop-dropout-name">Bill Gates</span>
-          <span class="shop-dropout-left">Deixou Harvard em 1975, sem voltar a acabar o curso</span>
-          <span class="shop-dropout-built">Microsoft</span>
-        </li>
-        <li class="shop-dropout">
-          <span class="shop-dropout-i">03</span>
-          <span class="shop-dropout-name">Mark Zuckerberg</span>
-          <span class="shop-dropout-left">Saiu de Harvard em 2004, no segundo ano</span>
-          <span class="shop-dropout-built">Facebook</span>
-        </li>
-        <li class="shop-dropout">
-          <span class="shop-dropout-i">04</span>
-          <span class="shop-dropout-name">Larry Ellison</span>
-          <span class="shop-dropout-left">Desistiu de Illinois e, a seguir, de Chicago</span>
-          <span class="shop-dropout-built">Oracle</span>
-        </li>
-        <li class="shop-dropout">
-          <span class="shop-dropout-i">05</span>
-          <span class="shop-dropout-name">Michael Dell</span>
-          <span class="shop-dropout-left">Largou o Texas em Austin aos 19 anos, em 1984</span>
-          <span class="shop-dropout-built">Dell</span>
-        </li>
-        <li class="shop-dropout">
-          <span class="shop-dropout-i">06</span>
-          <span class="shop-dropout-name">Richard Branson</span>
-          <span class="shop-dropout-left">Deixou a escola aos 16 — nunca chegou à universidade</span>
-          <span class="shop-dropout-built">Virgin</span>
-        </li>
-        <li class="shop-dropout">
-          <span class="shop-dropout-i">07</span>
-          <span class="shop-dropout-name">Daniel Ek</span>
-          <span class="shop-dropout-left">Aguentou oito semanas em engenharia no KTH</span>
-          <span class="shop-dropout-built">Spotify</span>
-        </li>
-        <li class="shop-dropout">
-          <span class="shop-dropout-i">08</span>
-          <span class="shop-dropout-name">Walt Disney</span>
-          <span class="shop-dropout-left">Saiu do liceu aos 16 para ir desenhar</span>
-          <span class="shop-dropout-built">Disney</span>
-        </li>
-      </ol>
-
-      <p class="shop-dropouts-note">
-        Não é uma receita, e não vale a pena fingir que é: a maioria de quem sai não constrói a
-        Apple — tal como a maioria de quem fica também não. O ponto é outro.
-        <strong>O diploma nunca foi a porta. Foi sempre só uma das portas.</strong>
-      </p>
-
-      <a class="shop-btn shop-btn-primary shop-dropouts-cta" href="#shop-grid">Ver a coleção</a>
-    </section>
-
-    <section class="shop-soon" id="shop-soon">
-      <div class="shop-soon-head">
-        <p class="shop-eyebrow">Próxima coleção</p>
-        <h2 class="shop-soon-title">Coming<br>Soon</h2>
-        <p class="shop-soon-lede">
-          Mais cores, mais opções de roupa e mais artigos: merch, roupa, acessórios e objetos.
-          O que vem a seguir ainda não se mostra.
-        </p>
-      </div>
-
-      <div class="shop-soon-grid">
-        <div class="shop-soon-card">
-          <span class="shop-soon-mark">?</span>
-          <span class="shop-soon-censored">Censurado</span>
-        </div>
-        <div class="shop-soon-card">
-          <span class="shop-soon-mark">?</span>
-          <span class="shop-soon-censored">Censurado</span>
-        </div>
-        <div class="shop-soon-card">
-          <span class="shop-soon-mark">?</span>
-          <span class="shop-soon-censored">Censurado</span>
-        </div>
-      </div>
-
-      <div class="shop-soon-panel">
-        <p class="shop-soon-panel-label">Ainda sem data</p>
-        <p class="shop-soon-panel-text">
-          Não há contagem decrescente nem data marcada. Vão sair mais peças — e quando saírem,
-          quem está na lista fica a saber primeiro.
-        </p>
-
-        <form class="shop-news-form" data-shop-news-form>
-          <p class="shop-news-form-title">Quero ser avisado primeiro</p>
-          <div class="shop-news-row">
-            <input type="email" name="email" required placeholder="o teu melhor email" autocomplete="email" aria-label="Email">
-            <button type="submit" class="shop-btn shop-btn-primary">Avisem-me</button>
+    <!-- New collection: the featured color (a shortcut to it in the hero) and eight cards. On hover the photo zooms into a
+     detail and the size panel slides up; picking a size adds it and sends the card flying to the bag
+     (motion/collection.js). -->
+<section class="section collection cover" id="collection" aria-labelledby="collection-title">
+  <div class="wrap">
+    <header class="section__top">
+      <h2 class="title" id="collection-title" data-reveal>A coleção</h2>
+      <a class="pill" href="#collection">Ver tudo</a>
+    </header>
+    <ul class="grid" data-grid>
+      <li class="grid__featured">
+        <article class="featured">
+          <img class="featured__img" src="img/featured-chrome.webp" alt="Coleção 01" width="1200" height="800" loading="lazy" decoding="async">
+          <span class="featured__brand" aria-hidden="true"></span>
+          <div class="featured__txt">
+            <h3 class="featured__name">AUSC</h3>
+            <a class="pill featured__link" href="product/serac/" data-swap data-label="Coleção 01">Ver a t-shirt<span class="btn__arrow" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M6 14 14 6M7.5 6H14v6.5"/></svg></span></a>
           </div>
-          <input type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" class="shop-news-honeypot">
-          <label class="shop-news-consent">
-            <input type="checkbox" name="consent" required>
-            <span>Li e aceito a <a href="/privacidade/" target="_blank" rel="noopener noreferrer">Política de Privacidade</a> e os <a href="/termos/" target="_blank" rel="noopener noreferrer">Termos e Condições</a>.</span>
-          </label>
-          <p class="shop-news-status" data-shop-news-status role="status"></p>
-        </form>
+        </article>
+      </li>
+      <li class="grid__item">
+        <article class="card" data-product="serac" data-name="Anti University" data-kind="T-shirt oversized" data-img="img/prod-serac.webp" data-bg="#d9dde3">
+          <div class="card__photo">
+            <a class="card__link" href="product/serac/" data-swap data-label="Anti University" aria-label="Anti University"></a>
+            <img class="card__img" src="img/prod-serac.webp" alt="Anti University" width="720" height="900" loading="lazy" decoding="async">
+            
+            <button class="fav" type="button" aria-pressed="false" aria-label="Guardar Anti University aos favoritos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.6s-7.2-4.3-7.2-9.4A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7.2 2.2c0 5.1-7.2 9.4-7.2 9.4Z"/></svg></button>
+          </div>
+          <div class="card__info">
+            <h3 class="card__name">Anti University</h3>
+            <p class="card__type">T-shirt oversized</p>
+            <p class="card__colors"><span class="dot" style="--c:#f5f4ef"></span><span class="dot" style="--c:#121418"></span><span>2 cores</span></p>
+          </div>
+        </article>
+      </li>
+      <li class="grid__item">
+        <article class="card" data-product="firn" data-name="Hoodie O Mundo Real" data-kind="Hoodie oversized" data-img="img/prod-firn.webp" data-bg="#d9dde3">
+          <div class="card__photo">
+            <a class="card__link" href="product/firn/" data-swap data-label="Hoodie O Mundo Real" aria-label="Hoodie O Mundo Real"></a>
+            <img class="card__img" src="img/prod-firn.webp" alt="Hoodie O Mundo Real" width="720" height="900" loading="lazy" decoding="async">
+            <span class="badge">Novo</span>
+            <button class="fav" type="button" aria-pressed="false" aria-label="Guardar Hoodie O Mundo Real aos favoritos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.6s-7.2-4.3-7.2-9.4A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7.2 2.2c0 5.1-7.2 9.4-7.2 9.4Z"/></svg></button>
+          </div>
+          <div class="card__info">
+            <h3 class="card__name">Hoodie O Mundo Real</h3>
+            <p class="card__type">Hoodie oversized</p>
+            <p class="card__colors"><span class="dot" style="--c:#f5f4ef"></span><span class="dot" style="--c:#121418"></span><span>2 cores</span></p>
+          </div>
+        </article>
+      </li>
+      <li class="grid__item">
+        <article class="card" data-product="blizzard" data-name="Hoodie No Degree" data-kind="Hoodie oversized" data-img="img/prod-blizzard.webp" data-bg="#d9dde3">
+          <div class="card__photo">
+            <a class="card__link" href="product/blizzard/" data-swap data-label="Hoodie No Degree" aria-label="Hoodie No Degree"></a>
+            <img class="card__img" src="img/prod-blizzard.webp" alt="Hoodie No Degree" width="720" height="900" loading="lazy" decoding="async">
+            
+            <button class="fav" type="button" aria-pressed="false" aria-label="Guardar Hoodie No Degree aos favoritos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.6s-7.2-4.3-7.2-9.4A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7.2 2.2c0 5.1-7.2 9.4-7.2 9.4Z"/></svg></button>
+          </div>
+          <div class="card__info">
+            <h3 class="card__name">Hoodie No Degree</h3>
+            <p class="card__type">Hoodie oversized</p>
+            <p class="card__colors"><span class="dot" style="--c:#f5f4ef"></span><span class="dot" style="--c:#121418"></span><span>2 cores</span></p>
+          </div>
+        </article>
+      </li>
+      <li class="grid__item">
+        <article class="card" data-product="cornice" data-name="Hoodie Gente Qualificada" data-kind="Hoodie oversized" data-img="img/prod-cornice.webp" data-bg="#d9dde3">
+          <div class="card__photo">
+            <a class="card__link" href="product/cornice/" data-swap data-label="Hoodie Gente Qualificada" aria-label="Hoodie Gente Qualificada"></a>
+            <img class="card__img" src="img/prod-cornice.webp" alt="Hoodie Gente Qualificada" width="720" height="900" loading="lazy" decoding="async">
+            <span class="badge">Novo</span>
+            <button class="fav" type="button" aria-pressed="false" aria-label="Guardar Hoodie Gente Qualificada aos favoritos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.6s-7.2-4.3-7.2-9.4A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7.2 2.2c0 5.1-7.2 9.4-7.2 9.4Z"/></svg></button>
+          </div>
+          <div class="card__info">
+            <h3 class="card__name">Hoodie Gente Qualificada</h3>
+            <p class="card__type">Hoodie oversized</p>
+            <p class="card__colors"><span class="dot" style="--c:#f5f4ef"></span><span class="dot" style="--c:#121418"></span><span>2 cores</span></p>
+          </div>
+        </article>
+      </li>
+      <li class="grid__item">
+        <article class="card" data-product="ridge" data-name="Hoodie Anti University" data-kind="Hoodie oversized" data-img="img/prod-ridge.webp" data-bg="#d9dde3">
+          <div class="card__photo">
+            <a class="card__link" href="product/ridge/" data-swap data-label="Hoodie Anti University" aria-label="Hoodie Anti University"></a>
+            <img class="card__img" src="img/prod-ridge.webp" alt="Hoodie Anti University" width="720" height="900" loading="lazy" decoding="async">
+            
+            <button class="fav" type="button" aria-pressed="false" aria-label="Guardar Hoodie Anti University aos favoritos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.6s-7.2-4.3-7.2-9.4A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7.2 2.2c0 5.1-7.2 9.4-7.2 9.4Z"/></svg></button>
+          </div>
+          <div class="card__info">
+            <h3 class="card__name">Hoodie Anti University</h3>
+            <p class="card__type">Hoodie oversized</p>
+            <p class="card__colors"><span class="dot" style="--c:#f5f4ef"></span><span class="dot" style="--c:#121418"></span><span>2 cores</span></p>
+          </div>
+        </article>
+      </li>
+      <li class="grid__item">
+        <article class="card" data-product="couloir" data-name="Combo Anti University" data-kind="Hoodie + T-shirt" data-img="img/prod-couloir.webp" data-bg="#d9dde3">
+          <div class="card__photo">
+            <a class="card__link" href="product/couloir/" data-swap data-label="Combo Anti University" aria-label="Combo Anti University"></a>
+            <img class="card__img" src="img/prod-couloir.webp" alt="Combo Anti University" width="720" height="900" loading="lazy" decoding="async">
+            
+            <button class="fav" type="button" aria-pressed="false" aria-label="Guardar Combo Anti University aos favoritos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.6s-7.2-4.3-7.2-9.4A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7.2 2.2c0 5.1-7.2 9.4-7.2 9.4Z"/></svg></button>
+          </div>
+          <div class="card__info">
+            <h3 class="card__name">Combo Anti University</h3>
+            <p class="card__type">Hoodie + T-shirt</p>
+            <p class="card__colors"><span class="dot" style="--c:#f5f4ef"></span><span class="dot" style="--c:#121418"></span><span>2 cores</span></p>
+          </div>
+        </article>
+      </li>
+      <li class="grid__item">
+        <article class="card" data-product="plateau" data-name="Combo O Mundo Real" data-kind="Hoodie + T-shirt" data-img="img/prod-plateau.webp" data-bg="#d9dde3">
+          <div class="card__photo">
+            <a class="card__link" href="product/plateau/" data-swap data-label="Combo O Mundo Real" aria-label="Combo O Mundo Real"></a>
+            <img class="card__img" src="img/prod-plateau.webp" alt="Combo O Mundo Real" width="720" height="900" loading="lazy" decoding="async">
+            <span class="badge">Novo</span>
+            <button class="fav" type="button" aria-pressed="false" aria-label="Guardar Combo O Mundo Real aos favoritos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.6s-7.2-4.3-7.2-9.4A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7.2 2.2c0 5.1-7.2 9.4-7.2 9.4Z"/></svg></button>
+          </div>
+          <div class="card__info">
+            <h3 class="card__name">Combo O Mundo Real</h3>
+            <p class="card__type">Hoodie + T-shirt</p>
+            <p class="card__colors"><span class="dot" style="--c:#f5f4ef"></span><span class="dot" style="--c:#121418"></span><span>2 cores</span></p>
+          </div>
+        </article>
+      </li>
+      <li class="grid__item">
+        <article class="card" data-product="zero" data-name="Coleção Completa" data-kind="4 t-shirts" data-img="img/prod-zero.webp" data-bg="#d9dde3">
+          <div class="card__photo">
+            <a class="card__link" href="product/zero/" data-swap data-label="Coleção Completa" aria-label="Coleção Completa"></a>
+            <img class="card__img" src="img/prod-zero.webp" alt="Coleção Completa" width="720" height="900" loading="lazy" decoding="async">
+            
+            <button class="fav" type="button" aria-pressed="false" aria-label="Guardar Coleção Completa aos favoritos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.6s-7.2-4.3-7.2-9.4A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7.2 2.2c0 5.1-7.2 9.4-7.2 9.4Z"/></svg></button>
+          </div>
+          <div class="card__info">
+            <h3 class="card__name">Coleção Completa</h3>
+            <p class="card__type">4 t-shirts</p>
+            <p class="card__colors"><span class="dot" style="--c:#f5f4ef"></span><span class="dot" style="--c:#121418"></span><span>2 cores</span></p>
+          </div>
+        </article>
+      </li>
+    </ul>
+  </div>
+</section>
+
+
+    <!-- Numbers: four macro photos with the number counting up from zero when the card comes in (motion/numbers.js). -->
+<section class="section numbers" id="numbers" aria-labelledby="numbers-title">
+  <div class="wrap">
+    <h2 class="title" id="numbers-title" data-reveal>Números,<br>não diplomas</h2>
+    <ul class="numbers__list">
+      <li class="number"><img class="number__img" src="img/macro-frost.webp" alt="" width="640" height="800" loading="lazy" decoding="async"><div class="number__txt"><p class="number__value"><span data-count="18">18</span><small>valores</small></p><p class="number__caption">A média do secundário. E zero candidaturas.</p></div></li>
+      <li class="number"><img class="number__img" src="img/macro-down.webp" alt="" width="640" height="800" loading="lazy" decoding="async"><div class="number__txt"><p class="number__value"><span data-count="100">100</span><small>%</small></p><p class="number__caption">Algodão em todas as peças</p></div></li>
+      <li class="number"><img class="number__img" src="img/macro-drop.webp" alt="" width="640" height="800" loading="lazy" decoding="async"><div class="number__txt"><p class="number__value"><span data-count="4">4</span><small>designs</small></p><p class="number__caption">T-shirt ou hoodie oversized, em preto ou branco</p></div></li>
+      <li class="number"><img class="number__img" src="img/macro-lens.webp" alt="" width="640" height="800" loading="lazy" decoding="async"><div class="number__txt"><p class="number__value"><span data-count="16">16</span><small>anos</small></p><p class="number__caption">A idade com que co-fundei a primeira agência</p></div></li>
+    </ul>
+  </div>
+</section>
+
+
+    <!-- Mountain: the peak full screen with the snow logo behind it (between the sky and the rock); each layer moves at its own
+     speed with the scroll and the two title lines rise on a step (motion/mountain.js). -->
+<section class="mountain" aria-labelledby="mountain-title" data-scene>
+  <div class="mountain__sky" aria-hidden="true"></div>
+  <img class="mountain__brand" src="img/brand-snow.webp" alt="" width="2052" height="1053" loading="lazy" decoding="async">
+  <img class="mountain__peak" src="img/peak.webp" alt="Pico nevado" width="1800" height="1200" loading="lazy" decoding="async">
+  <p class="mountain__rating mountain__rating--left" data-enter-sec>Serra da Estrela. Não é contra estudar.</p>
+  <p class="mountain__rating mountain__rating--right" data-enter-sec>É contra a ideia de que só existe um caminho.</p>
+  <h2 class="mountain__title" id="mountain-title" data-reveal>Constrói o teu<br>próprio caminho.</h2>
+</section>
+
+
+    <!-- "Those who climb / know": pinned scene. The ascent photo grows from the bottom of the screen to almost full screen, tied to the
+     scroll; the two phrases sit at the ends and, on a step, the letters scatter and fade (by time, they come back on the way up)
+     (motion/climb.js). -->
+<section class="climb" aria-labelledby="climb-title" data-scene>
+  <div class="climb__stage">
+    <h2 class="sr" id="climb-title">Quem faz sabe</h2>
+    <p class="climb__quote climb__quote--a" aria-hidden="true"><span class="l">Q</span><span class="l">U</span><span class="l">E</span><span class="l">M</span><span class="l l--space">&nbsp;</span><span class="l">F</span><span class="l">A</span><span class="l">Z</span></p>
+    <p class="climb__quote climb__quote--b" aria-hidden="true"><span class="l">S</span><span class="l">A</span><span class="l">B</span><span class="l">E</span></p>
+    <div class="climb__window"><img class="climb__img" src="img/ascent.webp" alt="Alpinista numa crista nevada" width="1600" height="1067" loading="lazy" decoding="async"></div>
+  </div>
+</section>
+
+
+    <!-- The loose jacket: pinned scene. The Sérac flies up from below spinning and lands in the middle (tied to the scroll); the words
+     light up one by one, the labels pin to points on the piece and the logo sticker slaps on top, on a step
+     (motion/anatomy.js). -->
+<section class="anatomy cover" aria-labelledby="anatomy-title" data-scene>
+  <div class="anatomy__stage">
+    <h2 class="anatomy__quote" id="anatomy-title"><span class="w">O</span> <span class="w">diploma</span> <span class="w">fica</span><br><span class="w">do</span> <span class="w">lado</span> <span class="w">de</span> <span class="w">fora.</span></h2>
+    <p class="anatomy__test">Anti University<br>Social Club.</p>
+    <div class="anatomy__piece">
+      <img class="anatomy__img" src="img/anatomy.webp" alt="Casaco a flutuar" width="1000" height="1000" loading="lazy" decoding="async">
+      <ul class="pins" aria-label="Detalhes">
+        <li class="pin" style="--x:57%;--y:10%" data-side="right"><span class="pin__dot"></span><span class="pin__thread"></span><span class="pin__txt">Sem diploma obrigatório</span></li>
+        <li class="pin" style="--x:56%;--y:36%" data-side="right"><span class="pin__dot"></span><span class="pin__thread"></span><span class="pin__txt">Constrói primeiro</span></li>
+        <li class="pin" style="--x:29%;--y:60%" data-side="left"><span class="pin__dot"></span><span class="pin__thread"></span><span class="pin__txt">Aprende a fazer</span></li>
+        <li class="pin" style="--x:58%;--y:63%" data-side="right"><span class="pin__dot"></span><span class="pin__thread"></span><span class="pin__txt">Média de 18</span></li>
+      </ul>
+      <span class="anatomy__badge" aria-hidden="true"><svg class="anatomy__logo" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 34"><text x="60" y="27" text-anchor="middle" font-family="'Archivo Variable', Arial Black, sans-serif" font-weight="900" font-size="33" letter-spacing="-1" fill="currentColor">AUSC</text></svg></span>
+    </div>
+    <p class="anatomy__specs">Coleção 01<br>100% algodão<br>XS a XL</p>
+    <a class="btn btn--dark anatomy__buy" href="product/serac/" data-swap data-label="Anti University"><span class="btn__txt">Ver a t-shirt</span><span class="btn__arrow" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M6 14 14 6M7.5 6H14v6.5"/></svg></span></a>
+  </div>
+</section>
+
+
+    <!-- Accessories (the eyewear side): graphite background, a rail of dark cards that moves sideways with the scroll and can be
+     dragged and flung with momentum; the cursor turns into a "drag" circle over it (motion/rail.js, motion/collection.js
+     for the buy hover). -->
+<section class="accessories cover" id="accessories" aria-labelledby="acc-title" data-scene>
+  <div class="accessories__stage">
+  <div class="wrap accessories__top">
+    <h2 class="title" id="acc-title" data-reveal>O que vem<br>a seguir</h2>
+    <div class="accessories__side">
+      <p>Mais peças, mais cores e mais artigos. Ainda não estão à venda.</p>
+      <a class="pill pill--light" href="#accessories">Ver o que vem</a>
+    </div>
+  </div>
+  <div class="rail" data-rail>
+    <ul class="rail__row" data-row>
+      <li class="rail__item">
+        <article class="card card--dark" data-product="albedo" data-name="Óculos Albedo" data-kind="Óculos" data-img="img/acc-albedo.webp" data-bg="#1d2127">
+          <div class="card__photo">
+            <a class="card__link" href="product/albedo/" data-swap data-label="Óculos Albedo" aria-label="Óculos Albedo, Em breve"></a>
+            <img class="card__img" src="img/acc-albedo.webp" alt="Óculos Albedo" width="720" height="900" loading="lazy" decoding="async" draggable="false">
+            <span class="badge badge--light">Em breve</span>
+            <button class="fav" type="button" aria-pressed="false" aria-label="Guardar Óculos Albedo aos favoritos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.6s-7.2-4.3-7.2-9.4A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7.2 2.2c0 5.1-7.2 9.4-7.2 9.4Z"/></svg></button>
+          </div>
+          <div class="card__info">
+            <h3 class="card__name">Óculos Albedo</h3><span class="card__price">Em breve</span>
+            <p class="card__type">Óculos</p>
+            <p class="card__colors"><span class="dot" style="--c:#f5f4ef"></span><span class="dot" style="--c:#121418"></span><span>Em breve</span></p>
+          </div>
+        </article>
+      </li>
+      <li class="rail__item">
+        <article class="card card--dark" data-product="zenith" data-name="Máscara Zenith" data-kind="Máscara de neve" data-img="img/acc-zenith.webp" data-bg="#1d2127">
+          <div class="card__photo">
+            <a class="card__link" href="product/zenith/" data-swap data-label="Máscara Zenith" aria-label="Máscara Zenith, Em breve"></a>
+            <img class="card__img" src="img/acc-zenith.webp" alt="Máscara Zenith" width="720" height="900" loading="lazy" decoding="async" draggable="false">
+            
+            <button class="fav" type="button" aria-pressed="false" aria-label="Guardar Máscara Zenith aos favoritos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.6s-7.2-4.3-7.2-9.4A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7.2 2.2c0 5.1-7.2 9.4-7.2 9.4Z"/></svg></button>
+          </div>
+          <div class="card__info">
+            <h3 class="card__name">Máscara Zenith</h3><span class="card__price">Em breve</span>
+            <p class="card__type">Máscara de neve</p>
+            <p class="card__colors"><span class="dot" style="--c:#f5f4ef"></span><span class="dot" style="--c:#121418"></span><span>Em breve</span></p>
+          </div>
+        </article>
+      </li>
+      <li class="rail__item">
+        <article class="card card--dark" data-product="halo" data-name="Óculos Halo" data-kind="Óculos" data-img="img/acc-halo.webp" data-bg="#1d2127">
+          <div class="card__photo">
+            <a class="card__link" href="product/halo/" data-swap data-label="Óculos Halo" aria-label="Óculos Halo, Em breve"></a>
+            <img class="card__img" src="img/acc-halo.webp" alt="Óculos Halo" width="720" height="900" loading="lazy" decoding="async" draggable="false">
+            
+            <button class="fav" type="button" aria-pressed="false" aria-label="Guardar Óculos Halo aos favoritos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.6s-7.2-4.3-7.2-9.4A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7.2 2.2c0 5.1-7.2 9.4-7.2 9.4Z"/></svg></button>
+          </div>
+          <div class="card__info">
+            <h3 class="card__name">Óculos Halo</h3><span class="card__price">Em breve</span>
+            <p class="card__type">Óculos</p>
+            <p class="card__colors"><span class="dot" style="--c:#f5f4ef"></span><span class="dot" style="--c:#121418"></span><span>Em breve</span></p>
+          </div>
+        </article>
+      </li>
+      <li class="rail__item">
+        <article class="card card--dark" data-product="shadow" data-name="Balaclava Shadow" data-kind="Balaclava" data-img="img/acc-shadow.webp" data-bg="#1d2127">
+          <div class="card__photo">
+            <a class="card__link" href="product/shadow/" data-swap data-label="Balaclava Shadow" aria-label="Balaclava Shadow, Em breve"></a>
+            <img class="card__img" src="img/acc-shadow.webp" alt="Balaclava Shadow" width="720" height="900" loading="lazy" decoding="async" draggable="false">
+            
+            <button class="fav" type="button" aria-pressed="false" aria-label="Guardar Balaclava Shadow aos favoritos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.6s-7.2-4.3-7.2-9.4A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7.2 2.2c0 5.1-7.2 9.4-7.2 9.4Z"/></svg></button>
+          </div>
+          <div class="card__info">
+            <h3 class="card__name">Balaclava Shadow</h3><span class="card__price">Em breve</span>
+            <p class="card__type">Balaclava</p>
+            <p class="card__colors"><span class="dot" style="--c:#f5f4ef"></span><span class="dot" style="--c:#121418"></span><span>Em breve</span></p>
+          </div>
+        </article>
+      </li>
+      <li class="rail__item">
+        <article class="card card--dark" data-product="peak" data-name="Luva Peak" data-kind="Luvas" data-img="img/acc-peak.webp" data-bg="#1d2127">
+          <div class="card__photo">
+            <a class="card__link" href="product/peak/" data-swap data-label="Luva Peak" aria-label="Luva Peak, Em breve"></a>
+            <img class="card__img" src="img/acc-peak.webp" alt="Luva Peak" width="720" height="900" loading="lazy" decoding="async" draggable="false">
+            <span class="badge badge--light">Em breve</span>
+            <button class="fav" type="button" aria-pressed="false" aria-label="Guardar Luva Peak aos favoritos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.6s-7.2-4.3-7.2-9.4A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7.2 2.2c0 5.1-7.2 9.4-7.2 9.4Z"/></svg></button>
+          </div>
+          <div class="card__info">
+            <h3 class="card__name">Luva Peak</h3><span class="card__price">Em breve</span>
+            <p class="card__type">Luvas</p>
+            <p class="card__colors"><span class="dot" style="--c:#f5f4ef"></span><span class="dot" style="--c:#121418"></span><span>Em breve</span></p>
+          </div>
+        </article>
+      </li>
+      <li class="rail__item">
+        <article class="card card--dark" data-product="hail" data-name="Gorro Hail" data-kind="Gorro" data-img="img/acc-hail.webp" data-bg="#1d2127">
+          <div class="card__photo">
+            <a class="card__link" href="product/hail/" data-swap data-label="Gorro Hail" aria-label="Gorro Hail, Em breve"></a>
+            <img class="card__img" src="img/acc-hail.webp" alt="Gorro Hail" width="720" height="900" loading="lazy" decoding="async" draggable="false">
+            
+            <button class="fav" type="button" aria-pressed="false" aria-label="Guardar Gorro Hail aos favoritos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.6s-7.2-4.3-7.2-9.4A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7.2 2.2c0 5.1-7.2 9.4-7.2 9.4Z"/></svg></button>
+          </div>
+          <div class="card__info">
+            <h3 class="card__name">Gorro Hail</h3><span class="card__price">Em breve</span>
+            <p class="card__type">Gorro</p>
+            <p class="card__colors"><span class="dot" style="--c:#f5f4ef"></span><span class="dot" style="--c:#121418"></span><span>Em breve</span></p>
+          </div>
+        </article>
+      </li>
+      <li class="rail__item">
+        <article class="card card--dark" data-product="mist" data-name="Gola Mist" data-kind="Gola" data-img="img/acc-mist.webp" data-bg="#1d2127">
+          <div class="card__photo">
+            <a class="card__link" href="product/mist/" data-swap data-label="Gola Mist" aria-label="Gola Mist, Em breve"></a>
+            <img class="card__img" src="img/acc-mist.webp" alt="Gola Mist" width="720" height="900" loading="lazy" decoding="async" draggable="false">
+            
+            <button class="fav" type="button" aria-pressed="false" aria-label="Guardar Gola Mist aos favoritos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.6s-7.2-4.3-7.2-9.4A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7.2 2.2c0 5.1-7.2 9.4-7.2 9.4Z"/></svg></button>
+          </div>
+          <div class="card__info">
+            <h3 class="card__name">Gola Mist</h3><span class="card__price">Em breve</span>
+            <p class="card__type">Gola</p>
+            <p class="card__colors"><span class="dot" style="--c:#f5f4ef"></span><span class="dot" style="--c:#121418"></span><span>Em breve</span></p>
+          </div>
+        </article>
+      </li>
+      <li class="rail__item">
+        <article class="card card--dark" data-product="visor" data-name="Boné Visor" data-kind="Boné" data-img="img/acc-visor.webp" data-bg="#1d2127">
+          <div class="card__photo">
+            <a class="card__link" href="product/visor/" data-swap data-label="Boné Visor" aria-label="Boné Visor, Em breve"></a>
+            <img class="card__img" src="img/acc-visor.webp" alt="Boné Visor" width="720" height="900" loading="lazy" decoding="async" draggable="false">
+            
+            <button class="fav" type="button" aria-pressed="false" aria-label="Guardar Boné Visor aos favoritos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.6s-7.2-4.3-7.2-9.4A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7.2 2.2c0 5.1-7.2 9.4-7.2 9.4Z"/></svg></button>
+          </div>
+          <div class="card__info">
+            <h3 class="card__name">Boné Visor</h3><span class="card__price">Em breve</span>
+            <p class="card__type">Boné</p>
+            <p class="card__colors"><span class="dot" style="--c:#f5f4ef"></span><span class="dot" style="--c:#121418"></span><span>Em breve</span></p>
+          </div>
+        </article>
+      </li>
+    </ul>
+  </div>
+  </div>
+</section>
+
+
+    <!-- Lookbook: pinned scene. Three columns of field photos run at different speeds beside the still text
+     (motion/lookbook.js). The columns start and end inside the scene: the section edge never cuts a photo. -->
+<section class="lookbook cover" id="lookbook" aria-labelledby="look-title" data-scene>
+  <div class="lookbook__stage">
+    <div class="lookbook__columns">
+      <div class="column"><figure class="lk"><img src="img/look-1.webp" alt="Fotografia de montanha" width="640" height="800" loading="lazy" decoding="async"></figure><figure class="lk"><img src="img/look-4.webp" alt="Fotografia de montanha" width="640" height="800" loading="lazy" decoding="async"></figure><figure class="lk"><img src="img/look-7.webp" alt="Fotografia de montanha" width="640" height="800" loading="lazy" decoding="async"></figure><figure class="lk"><img src="img/look-10.webp" alt="Fotografia de montanha" width="640" height="800" loading="lazy" decoding="async"></figure></div>
+      <div class="column column--middle"><figure class="lk"><img src="img/look-2.webp" alt="Fotografia de montanha" width="640" height="800" loading="lazy" decoding="async"></figure><figure class="lk"><img src="img/look-5.webp" alt="Fotografia de montanha" width="640" height="800" loading="lazy" decoding="async"></figure><figure class="lk"><img src="img/look-8.webp" alt="Fotografia de montanha" width="640" height="800" loading="lazy" decoding="async"></figure><figure class="lk"><img src="img/look-11.webp" alt="Fotografia de montanha" width="640" height="800" loading="lazy" decoding="async"></figure></div>
+      <div class="column"><figure class="lk"><img src="img/look-3.webp" alt="Fotografia de montanha" width="640" height="800" loading="lazy" decoding="async"></figure><figure class="lk"><img src="img/look-6.webp" alt="Fotografia de montanha" width="640" height="800" loading="lazy" decoding="async"></figure><figure class="lk"><img src="img/look-9.webp" alt="Fotografia de montanha" width="640" height="800" loading="lazy" decoding="async"></figure><figure class="lk"><img src="img/look-12.webp" alt="Fotografia de montanha" width="640" height="800" loading="lazy" decoding="async"></figure></div>
+    </div>
+    <div class="lookbook__txt">
+      <p class="label">Lookbook · Coleção 01</p>
+      <h2 class="title" id="look-title" data-reveal>Diário de<br>bordo</h2>
+      <p class="lookbook__body">Ninguém sobe por ti. O caminho faz-se a andar, com o tempo que estiver.</p>
+      <a class="pill pill--light" href="#lookbook">Ver o lookbook</a>
+    </div>
+  </div>
+</section>
+
+
+    <!-- Reviews ("who's been up there"): pinned scene in the dark. The scroll moves a point of light up the mountain ridge,
+     drawing the line; at each altitude a flag goes in and the card beside it switches to that review; the rating
+     counts up to 4.9. The line is tied to the scroll; flags, cards and rating come in on a step (motion/summit.js). -->
+<section class="summit cover" id="reviews" aria-labelledby="summit-title" data-scene>
+  <div class="summit__stage">
+    <div class="summit__mountain">
+      <img class="summit__photo" src="img/summit.webp" alt="Montanha ao anoitecer" width="1800" height="1200" loading="lazy" decoding="async">
+      <svg class="summit__trail" data-trail aria-hidden="true"></svg>
+    </div>
+    <div class="summit__side">
+      <p class="label">Serra da Estrela · Saíram. Construíram o mundo.</p>
+      <h2 class="title" id="summit-title" data-reveal>Quem saiu<br>e subiu</h2>
+      <p class="summit__rating"><strong data-rating>0</strong><span>histórias de quem largou o curso</span></p>
+      <div class="summit__cards" data-cards aria-live="polite">
+        <article class="quote is-active" data-base>
+          <p class="quote__alt">Base</p>
+          <p class="quote__quote">Cada bandeira é alguém que saiu da universidade. Desce a página para subir a Serra da Estrela até à Torre, a 1993 m.</p>
+        </article>
       </div>
-    </section>
+    </div>
+  </div>
+</section>
+
+
+    <!-- Next drop: dark camp photo, live countdown and the waitlist (motion/drop.js). -->
+<section class="drop" id="drop" aria-labelledby="drop-title" data-scene>
+  <div class="drop__stage">
+  <img class="drop__photo" src="img/drop.webp" alt="" aria-hidden="true" width="1800" height="1200" loading="lazy" decoding="async">
+  <div class="wrap drop__txt">
+    <p class="label">Próxima coleção · ainda sem data</p>
+    <h2 class="title" id="drop-title" data-reveal>Vêm mais<br>peças</h2>
+    <form class="list" data-list novalidate>
+      <label class="sr" for="waitlist-drop">O teu email</label>
+      <input class="list__field" id="waitlist-drop" name="email" type="email" placeholder="O teu email" autocomplete="email" required>
+      <button class="btn list__btn" type="submit"><span class="btn__txt">Avisem-me</span><span class="btn__arrow" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M6 14 14 6M7.5 6H14v6.5"/></svg></span></button>
+      <input class="list__trap" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="list__consent"><input type="checkbox" name="consent"><span>Quero receber novidades por email. Posso cancelar quando quiser. <a href="/privacidade/">Política de Privacidade</a>.</span></label>
+        <p class="list__msg" data-msg aria-live="polite"></p>
+    </form>
+    <p class="drop__rating">Quem está na lista sabe primeiro.</p>
+  </div>
+  </div>
+</section>
+
   </main>
 
-  <aside class="shop-news-panel" id="shop-news-panel" aria-hidden="true">
-    <button type="button" class="shop-news-panel-close" data-shop-news-close aria-label="Fechar">×</button>
-    <div class="shop-news-panel-media">
-      <img src="/assets/products/colecao-lifestyle.webp" alt="Três pessoas de costas com as t-shirts da coleção Anti University Social Club, à noite, em frente à Faculdade de Ciências" loading="lazy">
-    </div>
-    <div class="shop-news-panel-body">
-      <p class="shop-eyebrow">Anti University Social Club</p>
-      <h2 class="shop-news-panel-title">A próxima<br>é maior</h2>
-      <p class="shop-news-panel-text">
-        Mais cores, mais peças, mais acessórios. Entra na lista e sabes da próxima coleção antes de ir a público.
-      </p>
-      <form class="shop-news-form" data-shop-news-form>
-        <div class="shop-news-row">
-          <input type="email" name="email" required placeholder="o teu melhor email" autocomplete="email" aria-label="Email">
-          <button type="submit" class="shop-btn shop-btn-primary">Entrar</button>
-        </div>
-        <input type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" class="shop-news-honeypot">
-        <label class="shop-news-consent">
-          <input type="checkbox" name="consent" required>
-          <span>Li e aceito a <a href="/privacidade/" target="_blank" rel="noopener noreferrer">Política de Privacidade</a> e os <a href="/termos/" target="_blank" rel="noopener noreferrer">Termos e Condições</a>.</span>
-        </label>
-        <p class="shop-news-status" data-shop-news-status role="status"></p>
+  <!-- Footer: release alert, links and contact; the giant name rises letter by letter when the footer arrives, with four
+     people cut out on top of the letters, and a band of mountain range at the bottom (motion/footer.js). -->
+<footer class="footer cover" id="help">
+  <div class="wrap footer__top">
+    <div class="footer__news">
+      <h2 class="title title--footer" data-reveal>Sabe antes<br>de toda a gente.</h2>
+      <p class="footer__text">Um email quando a próxima coleção sair. Sem spam.</p>
+      <form class="list list--light" data-list novalidate>
+        <label class="sr" for="waitlist-footer">O teu email</label>
+        <input class="list__field" id="waitlist-footer" name="email" type="email" placeholder="O teu email" autocomplete="email" required>
+        <button class="btn btn--dark list__btn" type="submit"><span class="btn__txt">Avisem-me</span><span class="btn__arrow" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M6 14 14 6M7.5 6H14v6.5"/></svg></span></button>
+        <input class="list__trap" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="list__consent"><input type="checkbox" name="consent"><span>Quero receber novidades por email. Posso cancelar quando quiser. <a href="/privacidade/">Política de Privacidade</a>.</span></label>
+        <p class="list__msg" data-msg aria-live="polite"></p>
       </form>
     </div>
-  </aside>
-
-  <footer class="shop-footer">
-    <div class="shop-footer-legal">
-      <a href="/">alexffb.com</a>
-      <a href="/newsletter/">Newsletter</a>
-      <a href="/loja/avaliar/">Deixar uma avaliação</a>
-      <a href="/privacidade/">Política de Privacidade</a>
-      <a href="/cookies/">Política de Cookies</a>
-      <a href="/termos/">Termos e Condições</a>
+    <nav class="footer__col" aria-label="Site">
+      <h3>Site</h3>
+      <ul><li><a href="/">Home</a></li><li><a href="/portfolio/">Portfólio</a></li><li><a href="#hero">Merch</a></li><li><a href="/newsletter/">Newsletter</a></li><li><a href="#lookbook">Lookbook</a></li></ul>
+    </nav>
+    <nav class="footer__col" aria-label="Ajuda">
+      <h3>Ajuda</h3>
+      <ul><li><a href="/privacidade/">Privacidade</a></li><li><a href="/termos/">Termos</a></li><li><a href="/cookies/">Cookies</a></li><li><a href="mailto:contacto@alexffb.com">Contacto</a></li></ul>
+    </nav>
+    <div class="footer__contact">
+      <p>A coleção ainda não está à venda.<br>contacto@alexffb.com</p>
     </div>
-    <p class="shop-footer-copy">Anti University Social Club × Alexandre Bento © 2026. Todos os direitos reservados.</p>
-  </footer>
+  </div>
+  <div class="footer__name" data-giant-name>
+    <p class="footer__word" aria-hidden="true"><span>A</span><span>U</span><span>S</span><span>C</span></p>
+    <img class="person person--sitting" src="img/person-sitting.webp" alt="" loading="lazy" decoding="async">
+    <img class="person person--jumping" src="img/person-jumping.webp" alt="" loading="lazy" decoding="async">
+    <img class="person person--lying" src="img/person-lying.webp" alt="" loading="lazy" decoding="async">
+    <img class="person person--crouching" src="img/person-crouching.webp" alt="" loading="lazy" decoding="async">
+  </div>
+  <div class="footer__range" aria-hidden="true"></div>
+  <div class="wrap footer__foot">
+    <p>© 2026 Anti University Social Club × Alexandre Bento</p>
+    <nav aria-label="Páginas"><a href="/">Home</a> <a href="/portfolio/">Portfólio</a> <a href="#hero">Merch</a> <a href="/termos/">Termos</a><a href="/privacidade/">Privacidade</a></nav>
+    <p>O diploma é só uma das portas.</p>
+  </div>
+</footer>
 
-  <div class="shop-toast" id="shop-toast"></div>
 
-  <script src="/assets/shop-catalog.js"></script>
-  <script src="/assets/shop-cart-core.js"></script>
-  <script src="/assets/shop-header.js"></script>
-  <script src="/assets/shop-grid.js"></script>
-  <script src="/assets/shop-story-stats.js"></script>
-  <script src="/assets/shop-newsletter.js"></script>
+  <div class="transition" data-transition aria-hidden="true">
+    <svg class="transition__logo" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 34"><text x="60" y="27" text-anchor="middle" font-family="'Archivo Variable', Arial Black, sans-serif" font-weight="900" font-size="33" letter-spacing="-1" fill="currentColor">AUSC</text></svg>
+    <p class="transition__txt">Merch</p>
+  </div>
+
 </body>
 </html>

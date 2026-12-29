@@ -1,107 +1,84 @@
 {
-  "functions": {
-    "api/mockup.js": {
-      "includeFiles": "assets/mockups/**",
-      "memory": 1024,
-      "maxDuration": 15
-    }
-  },
   "redirects": [
     {
-      "source": "/loja/produto",
-      "has": [
-        {
-          "type": "query",
-          "key": "d",
-          "value": "anti-university-social-club"
-        }
-      ],
-      "destination": "/loja/anti-university-social-club/",
+      "source": "/loja/anti-university-social-club",
+      "destination": "/loja/product/serac/#anti-university-social-club",
       "permanent": true
     },
     {
-      "source": "/loja/produto/",
-      "has": [
-        {
-          "type": "query",
-          "key": "d",
-          "value": "anti-university-social-club"
-        }
-      ],
-      "destination": "/loja/anti-university-social-club/",
+      "source": "/loja/anti-university-social-club/",
+      "destination": "/loja/product/serac/#anti-university-social-club",
       "permanent": true
     },
     {
-      "source": "/loja/produto",
-      "has": [
-        {
-          "type": "query",
-          "key": "d",
-          "value": "o-mundo-real"
-        }
-      ],
-      "destination": "/loja/o-mundo-real/",
+      "source": "/loja/o-mundo-real",
+      "destination": "/loja/product/serac/#o-mundo-real",
       "permanent": true
     },
     {
-      "source": "/loja/produto/",
-      "has": [
-        {
-          "type": "query",
-          "key": "d",
-          "value": "o-mundo-real"
-        }
-      ],
-      "destination": "/loja/o-mundo-real/",
+      "source": "/loja/o-mundo-real/",
+      "destination": "/loja/product/serac/#o-mundo-real",
       "permanent": true
     },
     {
-      "source": "/loja/produto",
-      "has": [
-        {
-          "type": "query",
-          "key": "d",
-          "value": "gente-qualificada"
-        }
-      ],
-      "destination": "/loja/gente-qualificada/",
+      "source": "/loja/gente-qualificada",
+      "destination": "/loja/product/serac/#gente-qualificada",
       "permanent": true
     },
     {
-      "source": "/loja/produto/",
-      "has": [
-        {
-          "type": "query",
-          "key": "d",
-          "value": "gente-qualificada"
-        }
-      ],
-      "destination": "/loja/gente-qualificada/",
+      "source": "/loja/gente-qualificada/",
+      "destination": "/loja/product/serac/#gente-qualificada",
+      "permanent": true
+    },
+    {
+      "source": "/loja/no-degree-required",
+      "destination": "/loja/product/serac/#no-degree-required",
+      "permanent": true
+    },
+    {
+      "source": "/loja/no-degree-required/",
+      "destination": "/loja/product/serac/#no-degree-required",
+      "permanent": true
+    },
+    {
+      "source": "/loja/colecao-completa",
+      "destination": "/loja/product/zero/",
+      "permanent": true
+    },
+    {
+      "source": "/loja/colecao-completa/",
+      "destination": "/loja/product/zero/",
       "permanent": true
     },
     {
       "source": "/loja/produto",
-      "has": [
-        {
-          "type": "query",
-          "key": "d",
-          "value": "no-degree-required"
-        }
-      ],
-      "destination": "/loja/no-degree-required/",
-      "permanent": true
+      "destination": "/loja/",
+      "permanent": false
     },
     {
       "source": "/loja/produto/",
-      "has": [
-        {
-          "type": "query",
-          "key": "d",
-          "value": "no-degree-required"
-        }
-      ],
-      "destination": "/loja/no-degree-required/",
-      "permanent": true
+      "destination": "/loja/",
+      "permanent": false
+    },
+    {
+      "source": "/loja/carrinho",
+      "destination": "/loja/",
+      "permanent": false
+    },
+    {
+      "source": "/loja/carrinho/",
+      "destination": "/loja/",
+      "permanent": false
+    },
+    {
+      "source": "/loja/avaliar",
+      "destination": "/loja/",
+      "permanent": false
+    },
+    {
+      "source": "/loja/avaliar/",
+      "destination": "/loja/",
+      "permanent": false
     },
     {
       "source": "/merch",

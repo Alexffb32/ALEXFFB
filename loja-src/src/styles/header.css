@@ -40,7 +40,8 @@
 .header__count.is-on { transform: scale(1); }
 @media (max-width: 899px) {
   .header { height: 60px; grid-template-columns: auto 1fr auto; }
-  .header__nav, .header__help { display: none; }
+  .header__help, .header__icon, .header__nav .header__link:not(.header__link--site) { display: none; }
+  .header__nav { grid-column: 3; grid-row: 1; justify-content: flex-end; gap: 14px; }
   .header__brand { grid-column: 1; }
   .header__actions { grid-column: 3; }
   .header__logo { width: 54px; }

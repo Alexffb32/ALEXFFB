@@ -1,10 +1,9 @@
-// Nix: sets up the scroll, the custom scrollbar, the bag, the hero, the header and the intro (which releases the hero once
+// Nix: sets up the scroll, the custom scrollbar, the hero, the header and the intro (which releases the hero once
 // the first-screen photos have arrived).
 import { createScroll, goTo } from './motion/scroll.js';
 import { scrollbar } from './motion/scrollbar.js';
 import { intro } from './motion/intro.js';
 import { hero } from './motion/hero.js';
-import { bag } from './motion/bag.js';
 import { header } from './motion/header.js';
 import { ScrollTrigger } from './motion/ease.js';
 import { reveals } from './motion/reveal.js';
@@ -31,11 +30,10 @@ history.scrollRestoration = 'manual';
 
 const lenis = createScroll();
 scrollbar({ lenis });
-const s = bag();
-const h = hero({ bag: s });
+const h = hero();
 header({ lenis });
 reveals();
-collection({ bag: s });
+collection();
 numbers();
 mountain();
 climb();

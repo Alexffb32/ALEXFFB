@@ -1,9 +1,0 @@
-/* Checkout page stylesheet (linked in the <head> of checkout.html). */
-@import '@fontsource-variable/archivo/wdth.css';
-@import '@fontsource-variable/geist/wght.css';
-@import './tokens.css';
-@import './base.css';
-@import './header.css';
-@import './common.css';
-@import './transition.css';
-@import './checkout.css';

@@ -42,7 +42,7 @@
       return;
     }
     if (!consent) {
-      showMessage("Tens de aceitar a Política de Privacidade e os Termos e Condições.", true);
+      showMessage("Marca a caixa para continuares.", true);
       return;
     }
 

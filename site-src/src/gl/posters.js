@@ -69,7 +69,7 @@ const POSTERS = {
     fullLine(ctx, 'ONLINE', 'narrow', 56, 900, W - 112, WHITE);
     ctx.fillStyle = INK;
     ctx.fillRect(64, 1010, W - 128, 4);
-    text(ctx, 'COLEÇÃO 01 · 17,99 €', 'wide', 44, 64, 1110, INK);
+    text(ctx, 'COLEÇÃO 01 · EM MONTRA', 'wide', 44, 64, 1110, INK);
     text(ctx, 'T-SHIRTS E HOODIES', 'medium', 32, 64, 1170, WHITE);
     text(ctx, 'PORTES GRÁTIS', 'medium', 32, 64, 1222, WHITE);
     ring(ctx, W - 190, H - 170, 130, 78, INK);
