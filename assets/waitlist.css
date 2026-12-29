@@ -446,3 +446,5 @@ body.wl-body {
 .wl-logo .brand-logo { display: block; height: 40px; width: auto; }
 
 @media (max-width: 420px) { .wl-header { padding-left: 16px; padding-right: 16px; } .wl-nav { flex-wrap: nowrap; gap: 6px; } .wl-nav a { padding: 0 10px; font-size: 13px; } .wl-logo .brand-logo { height: 30px; } }
+
+.wl-consent { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid currentColor; background: transparent; color: inherit; font: inherit; cursor: pointer; }

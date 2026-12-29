@@ -152,6 +152,7 @@ ${fs.map(([, , caption], k) => `          <li><a href="#photo-${k + 1}" data-go=
 
   <script type="application/json" id="product-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
   <script type="module" src="/src/product.js"></script>
+<script src="/assets/consent.js" defer></script>
 </body>
 </html>
 `;
