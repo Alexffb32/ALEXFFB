@@ -22,6 +22,7 @@ import { initSchedule } from './ui/schedule.js';
 import { initPlans } from './ui/plans.js';
 import { initGravity } from './ui/gravity.js';
 import { initMenu } from './ui/menu.js';
+import { createBlob } from './blob/blob.js';
 import { scrollbar } from './ui/scrollbar.js';
 
 const html = document.documentElement;
@@ -181,6 +182,7 @@ try {
 }
 
 // --- 5. the loop ---
+const blob = createBlob({ reduced });
 measure();
 let vh = innerHeight;
 const onResize = () => {
@@ -225,6 +227,7 @@ function frame(now) {
   elapsed += dt;
   scroller.raf(now);
   const y = scroller.pos();
+  blob?.frame(dt, y);
   const dy = y - yPrev;
   yPrev = y;
   vel += ((dt > 0 ? dy / dt : 0) - vel) * Math.min(1, dt * 10);

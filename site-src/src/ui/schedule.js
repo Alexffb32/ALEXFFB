@@ -3,7 +3,7 @@
 // it turns into a red block with "Free class". The style picker filters the list; the days without that
 // style dim and each day shows how many classes it has of it. The Styles wave and the panel's "See it on the schedule"
 // arrive here already filtered. Opens on today (Sunday opens Monday).
-import { SCHEDULE, DAYS, STYLES, styleName, hour12 } from '../data.js';
+import { PHOTOS, SCHEDULE, DAYS, STYLES, styleName, hour12 } from '../data.js';
 import { createPicker } from './picker.js';
 
 const ARROW = '<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M8.5 3l5 5-5 5" stroke="currentColor" stroke-width="1.7" fill="none"/></svg>';
@@ -60,7 +60,7 @@ export function initSchedule({ reduced = false } = {}) {
     list.setAttribute('aria-labelledby', `tab-${day}`);
     list.innerHTML = classes.map((a) => {
       const name = a.title;
-      return `<li><a class="session" href="#signup" aria-label="${name}, ${d.name}: ${a.level}, ${a.where}. Falar comigo">`
+      return `<li><a class="session" data-photo="${PHOTOS[a.title] ?? ''}" href="#signup" aria-label="${name}, ${d.name}: ${a.level}, ${a.where}. Falar comigo">`
         + `<span class="session__time">${hour12(a.time)}</span><span class="session__style">${name}</span>`
         + `<span class="session__level">${a.level}</span><span class="session__where">${a.where}</span>`
         + `<span class="session__cta">Falar comigo${ARROW}</span></a></li>`;
