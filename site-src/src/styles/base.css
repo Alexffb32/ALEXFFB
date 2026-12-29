@@ -1,0 +1,167 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  background: var(--paper);
+  overflow-x: clip;
+  overscroll-behavior-x: none;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  overflow-x: clip;
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+/* the page scrolls under the intro only after it leaves */
+html.opening { overflow: hidden; }
+
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+ul, ol { list-style: none; margin: 0; padding: 0; }
+p, h1, h2, h3, figure { margin: 0; }
+img { display: block; max-width: 100%; }
+[hidden] { display: none !important; }
+
+:focus { outline: none; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 10px; }
+
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  margin: 0; padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* skip-navigation link (only shows on keyboard focus) */
+.skip {
+  position: fixed; left: 16px; top: 16px; z-index: 100;
+  padding: 12px 18px; border-radius: 999px;
+  background: var(--ink); color: var(--paper);
+  font-size: 14px; font-weight: 600;
+  transform: translateY(-200%);
+  transition: transform 0.25s var(--ease-out);
+}
+.skip:focus-visible { transform: none; }
+
+/* ---- layers ----
+   0 backdrop (2D canvas: floor color, flat) · 1 what sits behind (the About manifesto, the wave of names) · 2 the scene
+   text · 3 the WebGL stage (the man passes in front of the text: when scrolling, the text slides behind him; the canvas doesn't
+   take clicks) · 4 the dark sheet of schedule and plans · 10 the header */
+.backdrop, .stage {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100lvh;
+  display: block;
+  pointer-events: none;
+}
+.backdrop { z-index: 0; }
+.stage { z-index: 3; }
+
+main { position: relative; }
+
+/* label: small caps, wide and spaced */
+.label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-stretch: var(--wide);
+  font-weight: 560;
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--highlight); flex: none; }
+
+/* section title (site scale: 56–64 px on desktop, 36–40 on phones) */
+.title {
+  font-size: calc(60 * var(--su));
+  font-weight: 760;
+  font-stretch: 92%;
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.lede { font-size: 17px; line-height: 1.5; color: var(--text-2); max-width: 44ch; }
+
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 0 24px;
+  background: var(--red);
+  color: var(--white);
+  font-size: 15px;
+  font-stretch: var(--wide);
+  font-weight: 620;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  border: 1.5px solid var(--red);
+  border-radius: 999px;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.15s;
+}
+.button:active { transform: scale(0.97); }
+.button--line { background: transparent; color: var(--ink); border-color: var(--ink); }
+.button--ink { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.button .arrow { width: 14px; height: 14px; transition: transform 0.3s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .button:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .button--line:hover { background: var(--ink); color: var(--paper); }
+  .button--ink:hover { background: var(--red); border-color: var(--red); color: var(--white); }
+  .button:hover .arrow { transform: translateX(3px); }
+}
+
+/* entrance on a milestone: the JS adds .seen; translate (not transform) so it doesn't fight the positioning */
+[data-reveal] {
+  opacity: 0;
+  translate: 0 16px;
+  transition: opacity 0.6s var(--ease-out), translate 0.9s var(--ease-out);
+}
+[data-reveal].seen { opacity: 1; translate: 0 0; }
+
+/* Scrollbar. On desktop the native one goes (it takes width and makes the right margin bigger than the left);
+   in its place goes our own (src/ui/scrollbar.js), a thread that shows while scrolling. Without JS and on touch, the browser's. */
+@media (hover: hover) and (pointer: fine) {
+  html.js { scrollbar-width: none; }
+  html.js::-webkit-scrollbar { display: none; }
+}
+.scroll { position: fixed; top: 6px; right: 0; bottom: 6px; z-index: 60; width: 12px; pointer-events: none; }
+.scroll.is-idle { display: none; }
+.scroll__handle { position: absolute; top: 0; right: 0; width: 12px; pointer-events: auto; cursor: grab; touch-action: none; }
+.scroll__handle::after {
+  content: '';
+  position: absolute;
+  top: 0; right: 3px; bottom: 0;
+  width: 4px;
+  border-radius: 999px;
+  background: var(--ink);
+  opacity: 0;
+  transition: opacity 0.5s var(--ease-out), width 0.25s var(--ease-out);
+}
+.scroll.is-on .scroll__handle::after { opacity: 0.32; }
+.scroll.is-dragging .scroll__handle { cursor: grabbing; }
+.scroll.is-dragging .scroll__handle::after { width: 6px; opacity: 0.62; }
+@media (hover: hover) { .scroll__handle:hover::after { width: 6px; opacity: 0.62; } }
+
+@media (max-width: 760px) {
+  .title { font-size: calc(38 * var(--su)); }
+  .lede { font-size: 16px; }
+  .button { min-height: 48px; font-size: 14px; }
+}
+
+/* reduced motion: no transitions */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; transition-delay: 0s !important; animation: none !important; scroll-behavior: auto !important; }
+}

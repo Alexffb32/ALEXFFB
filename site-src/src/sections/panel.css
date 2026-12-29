@@ -1,0 +1,115 @@
+/* The class panel: opens when a card is clicked */
+.panel {
+  width: min(1040px, calc(100vw - 56px));
+  max-width: none;
+  height: min(620px, calc(100vh - 160px));
+  height: min(620px, calc(100svh - 160px));
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 28px;
+  background: var(--paper);
+  color: var(--ink);
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(24px) scale(0.98);
+  transition: opacity 0.3s, transform 0.5s var(--ease-out), overlay 0.3s allow-discrete, display 0.3s allow-discrete;
+}
+.panel[open] { opacity: 1; transform: none; }
+@starting-style { .panel[open] { opacity: 0; transform: translateY(24px) scale(0.98); } }
+.panel::backdrop {
+  background: rgba(11, 11, 13, 0);
+  transition: background-color 0.3s, overlay 0.3s allow-discrete, display 0.3s allow-discrete;
+}
+.panel[open]::backdrop { background: rgba(0, 0, 0, 0.6); }
+@starting-style { .panel[open]::backdrop { background: rgba(11, 11, 13, 0); } }
+
+.panel__box { display: grid; grid-template-columns: 44% 1fr; height: 100%; }
+.panel__photo { position: relative; margin: 8px; border-radius: 20px; background: var(--ice); overflow: hidden; }
+.panel__img { width: 100%; height: 100%; object-fit: cover; }
+
+.panel__text {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 36px 40px 36px;
+  overflow-y: auto;
+  text-transform: none;
+}
+.panel__category { color: rgba(242, 242, 238, 0.55); --highlight: var(--red); }
+.panel__title {
+  margin-top: 18px;
+  font-size: 52px;
+  font-weight: 800;
+  font-stretch: 75%;
+  line-height: 0.92;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+}
+.panel__sub { font-size: 14px; font-weight: 600; font-stretch: var(--wide); letter-spacing: 0.02em; text-transform: uppercase; }
+.panel__body { max-width: 46ch; font-size: 16px; line-height: 1.5; color: rgba(242, 242, 238, 0.78); }
+.panel__times { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+.panel__times .label { color: rgba(242, 242, 238, 0.55); }
+.panel__list { display: flex; flex-direction: column; }
+.panel__list li {
+  display: grid;
+  grid-template-columns: 116px 1fr auto;
+  gap: 12px;
+  padding: 9px 0;
+  border-top: 1px solid rgba(242, 242, 238, 0.12);
+  font-size: 13px;
+  font-stretch: var(--wide);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.panel__list li:last-child { border-bottom: 1px solid rgba(242, 242, 238, 0.12); }
+.panel__list b { font-weight: 700; }
+.panel__list span { color: rgba(242, 242, 238, 0.55); }
+.panel__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 14px; }
+
+.panel__close {
+  position: absolute;
+  top: 22px; right: 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 14px;
+  font-size: 12px;
+  font-weight: 600;
+  font-stretch: var(--wide);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border: 1.5px solid rgba(242, 242, 238, 0.16);
+  border-radius: 999px;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+.panel__close svg { width: 12px; height: 12px; transition: transform 0.3s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .panel__close:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .panel__close:hover svg { transform: rotate(90deg); }
+}
+.panel__close:active { transform: scale(0.96); }
+.panel :focus-visible { outline-color: var(--red); }
+.panel__title:focus { outline: none; }
+
+@media (max-width: 760px) {
+  .panel {
+    width: 100vw;
+    height: 100%;
+    max-height: none;
+    border-radius: 0;
+    transform: translateY(40px);
+  }
+  .panel__box { display: flex; flex-direction: column; overflow-y: auto; }
+  .panel__photo { flex: none; height: 44vh; }
+  .panel__text { overflow: visible; padding: 22px var(--margin) calc(28px + env(safe-area-inset-bottom)); gap: 12px; }
+  .panel__close { position: fixed; top: 14px; right: 14px; background: var(--paper); }
+  .panel__title { margin-top: 4px; font-size: 42px; }
+  .panel__body { font-size: 15px; }
+  .panel__list li { grid-template-columns: 78px 1fr; }
+  .panel__list li span:last-child { grid-column: 2; }
+  .panel__actions .button { flex: 1 1 100%; }
+}

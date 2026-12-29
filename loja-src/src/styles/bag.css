@@ -1,0 +1,61 @@
+/* Bag (drawer on the right) and the card that flies into it. */
+.bag { position: fixed; inset: 0; z-index: 70; }
+.bag[hidden] { display: none; }
+.bag__veil { position: absolute; inset: 0; background: rgb(18 20 24 / 0.5); opacity: 0; cursor: pointer; }
+.bag__panel {
+  position: absolute; top: 0; right: 0; bottom: 0; width: min(440px, 100vw); display: flex; flex-direction: column;
+  background: var(--white); color: #121418; box-shadow: -40px 0 80px -40px rgb(0 0 0 / 0.4); transform: translateX(100%); outline: none;
+}
+.bag__top { display: flex; align-items: center; justify-content: space-between; padding: 22px 24px 16px; }
+.bag__title { font-family: var(--f-title); font-weight: 800; font-stretch: 78%; font-size: 30px; line-height: 1; letter-spacing: -0.005em; text-transform: uppercase; }
+.bag__n { margin-left: 4px; font-family: var(--f-body); font-size: 13px; font-weight: 400; letter-spacing: 0; opacity: 0.5; vertical-align: 0.35em; }
+.bag__close { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #121418; color: var(--white); transition: rotate 0.45s var(--c-out), scale 0.3s var(--c-out), background 0.3s; }
+.bag__close svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+@media (hover: hover) { .bag__close:hover { rotate: 90deg; background: #2c3138; } }
+.bag__close:active { scale: 0.9; }
+.bag__shipping { padding: 0 24px 18px; border-bottom: 1px solid rgb(18 20 24 / 0.1); }
+.bag__shipping-text { margin-bottom: 10px; font-size: 13px; color: rgb(18 20 24 / 0.6); }
+.bag__shipping-text strong { color: #121418; font-weight: 600; }
+.bag__bar { height: 2px; border-radius: 2px; background: rgb(18 20 24 / 0.1); overflow: hidden; }
+.bag__bar span { display: block; height: 100%; background: #121418; transform-origin: left; transform: scaleX(var(--p, 0)); transition: transform 0.8s var(--c-out); }
+.bag__body { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 0 24px 20px; scrollbar-width: thin; }
+.bag__empty { padding: 28px 0 8px; font-size: 14px; color: rgb(18 20 24 / 0.6); }
+.bag__empty[hidden] { display: none; }
+.item { display: grid; grid-template-columns: 76px 1fr auto; gap: 14px; padding: 18px 0; border-bottom: 1px solid rgb(18 20 24 / 0.1); }
+.item__img { width: 76px; height: 92px; border-radius: 10px; object-fit: cover; object-position: 50% 12%; background: var(--item-bg, #dcdfe3); }
+.item__name { font-size: 14.5px; font-weight: 600; line-height: 1.3; }
+.item__detail { margin-top: 2px; font-size: 12.5px; color: rgb(18 20 24 / 0.58); }
+.item__qty { display: inline-flex; align-items: center; margin-top: 12px; height: 30px; border: 1px solid rgb(18 20 24 / 0.16); border-radius: 999px; }
+.item__qty button { width: 30px; height: 28px; border-radius: 999px; font-size: 15px; line-height: 1; transition: background 0.25s; }
+@media (hover: hover) { .item__qty button:hover { background: rgb(18 20 24 / 0.07); } }
+.item__qty button:active { background: rgb(18 20 24 / 0.14); }
+.item__qty output { min-width: 18px; text-align: center; font-size: 13px; font-variant-numeric: tabular-nums; }
+.item__right { display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; }
+.item__price { font-size: 14px; font-variant-numeric: tabular-nums; }
+.item__remove { font-size: 12px; color: rgb(18 20 24 / 0.55); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgb(18 20 24 / 0.25); transition: color 0.25s, text-decoration-color 0.25s; }
+@media (hover: hover) { .item__remove:hover { color: #121418; text-decoration-color: currentColor; } }
+.item.is-new { animation: item-new 1.2s var(--c-out); }
+@keyframes item-new { from { background: rgb(255 90 31 / 0.12); } to { background: transparent; } }
+
+.bag__pairs { margin-top: 22px; }
+.bag__pairs[hidden] { display: none; }
+.bag__label { margin-bottom: 10px; font-family: var(--f-title); font-stretch: 125%; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(18 20 24 / 0.6); }
+.suggestion { display: grid; grid-template-columns: 52px 1fr auto; align-items: center; gap: 12px; padding: 8px; margin: 0 -8px 6px; border-radius: 14px; background: rgb(18 20 24 / 0.04); transition: background 0.3s; }
+@media (hover: hover) { .suggestion:hover { background: rgb(18 20 24 / 0.07); } }
+.suggestion__img { width: 52px; height: 52px; border-radius: 10px; object-fit: cover; background: #1d2127; }
+.suggestion__name { font-size: 13.5px; font-weight: 600; }
+.suggestion__price { font-size: 12.5px; color: rgb(18 20 24 / 0.58); font-variant-numeric: tabular-nums; }
+.suggestion__add { height: 32px; padding: 0 14px; border-radius: 999px; background: #121418; color: var(--white); font-size: 12.5px; font-weight: 500; transition: translate 0.25s var(--c-out), scale 0.25s var(--c-out), background 0.25s; }
+@media (hover: hover) { .suggestion__add:hover { background: #2c3138; translate: 0 -1px; } }
+.suggestion__add:active { scale: 0.94; }
+
+.bag__foot { padding: 16px 24px 18px; border-top: 1px solid rgb(18 20 24 / 0.1); }
+.bag__sub { display: flex; justify-content: space-between; align-items: baseline; font-size: 15px; }
+.bag__sub strong { font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.bag__inst, .bag__eta { margin-top: 3px; font-size: 12.5px; color: rgb(18 20 24 / 0.58); }
+.bag__checkout { width: 100%; justify-content: space-between; margin-top: 14px; }
+.bag__checkout.is-off { pointer-events: none; opacity: 0.4; }
+.bag__methods { margin-top: 10px; text-align: center; font-size: 12px; color: rgb(18 20 24 / 0.5); }
+
+.flight { position: fixed; left: 0; top: 0; z-index: 75; width: 64px; height: 80px; padding: 4px; border-radius: 12px; background: #fff; box-shadow: 0 14px 30px -10px rgb(0 0 0 / 0.45); pointer-events: none; will-change: transform; }
+.flight img { width: 100%; height: 100%; border-radius: 9px; object-fit: cover; object-position: 50% 12%; }

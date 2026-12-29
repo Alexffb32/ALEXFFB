@@ -1,0 +1,12 @@
+/* Product page stylesheet (linked in the <head> of product/<slug>/index.html). */
+@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource-variable/geist/wght.css';
+@import './tokens.css';
+@import './base.css';
+@import './header.css';
+@import './common.css';
+@import './bag.css';
+@import './footer.css';
+@import './transition.css';
+@import './product.css';
+@import './mobile.css';

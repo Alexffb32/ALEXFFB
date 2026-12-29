@@ -1,0 +1,21 @@
+/* New collection and numbers: paper background, both share the same background (the body's), with no glow of their own. */
+.collection { padding-top: calc(120 * var(--su)); background: var(--paper); }
+.grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: calc(28 * var(--su)) calc(16 * var(--su)); }
+.grid__featured { grid-column: span 2; }
+.featured { position: relative; height: 100%; min-height: 100%; border-radius: 14px; overflow: hidden; background: #d9dde3; isolation: isolate; }
+.featured__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 30%; transition: scale 1.2s var(--c-out); }
+.featured__brand { position: absolute; left: -3%; bottom: 4%; width: 62%; aspect-ratio: 2052 / 1053; pointer-events: none; rotate: -4deg; background: var(--steel); -webkit-mask: url('/img/brand-snow.webp') center / contain no-repeat; mask: url('/img/brand-snow.webp') center / contain no-repeat; }
+.featured__txt { position: absolute; left: 18px; top: 16px; right: 18px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.featured__name { font-family: var(--f-title); font-weight: 800; font-stretch: 78%; font-size: calc(44 * var(--su)); line-height: 0.9; text-transform: uppercase; color: var(--ink); }
+@media (hover: hover) { :where(html:not(.scrolling)) .featured:hover .featured__img { scale: 1.05; } }
+
+.numbers { padding-top: calc(40 * var(--su)); background: var(--paper); }
+.numbers .title { margin-bottom: calc(48 * var(--su)); }
+.numbers__list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: calc(16 * var(--su)); }
+.number { position: relative; aspect-ratio: 4 / 5; max-height: 62svh; border-radius: 16px; overflow: hidden; background: var(--slate); color: var(--white); isolation: isolate; }
+.number__img { position: absolute; inset: -6% 0; width: 100%; height: 112%; object-fit: cover; will-change: transform; }
+.number::after { content: ''; position: absolute; inset: 0; z-index: 0; background: linear-gradient(to top, rgb(18 20 24 / 0.72) 0%, rgb(18 20 24 / 0.2) 42%, transparent 64%); }
+.number__txt { position: absolute; left: 20px; right: 20px; bottom: 18px; z-index: 1; }
+.number__value { display: flex; align-items: baseline; gap: 6px; font-family: var(--f-title); font-weight: 800; font-stretch: 80%; font-size: calc(52 * var(--su)); line-height: 1; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.number__value small { font-size: 0.34em; font-stretch: 100%; letter-spacing: 0.02em; }
+.number__caption { margin-top: 8px; max-width: 24ch; font-size: 13px; line-height: 1.4; color: rgb(247 248 250 / 0.82); }

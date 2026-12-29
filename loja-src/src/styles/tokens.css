@@ -1,0 +1,38 @@
+/* Colors as roles (swappable with ?theme=), fonts, units and curves. The whole site reads from here. */
+:root {
+  /* palette: light paper, steel, slate, graphite, ink (almost black), white and a single accent, signal orange */
+  --paper: #e6e8eb;
+  --paper-2: #dcdfe3;
+  --steel: #8e9bb0;
+  --slate: #3b4454;
+  --graphite: #23272e;
+  --ink: #121418;
+  --white: #f7f8fa;
+  --signal: #ff5a1f;
+  --line: rgb(18 20 24 / 0.12);
+  --line-light: rgb(247 248 250 / 0.18);
+  --muted: rgb(18 20 24 / 0.56);
+
+  --f-title: 'Archivo Variable', 'Archivo', 'Arial Narrow', system-ui, sans-serif;
+  --f-body: 'Geist Variable', 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* scene unit (hero, pinned scenes, footer): follows the screen, without going past the 1440 × 900 frame */
+  --u: min(100vw / 1440, 100svh / 900);
+  /* unit for regular sections: 1 real px from 1280 up, shrinks below (docs/escala.md) */
+  --su: min(1px, 100vw / 1280);
+  --margin: 40px;
+  --cover: 60svh; /* how far the next section slides up over the previous pinned scene */
+
+  --c-out: cubic-bezier(0.22, 1, 0.36, 1); /* easeOutQuint: everything that enters */
+  --c-io: cubic-bezier(0.65, 0, 0.35, 1); /* easeInOutCubic: state changes */
+  --c-in: cubic-bezier(0.32, 0, 0.67, 0); /* easeInCubic: everything that leaves */
+  --t-s: 0.3s;
+  --t-m: 0.65s;
+}
+@media (max-width: 899px) {
+  :root { --su: min(1px, 100vw / 390); --margin: 20px; --u: min(100vw / 390, 100svh / 760); }
+}
+
+/* themes (palette swappable live: ?theme=graphite | night) */
+html[data-theme='graphite'] { --steel: #8f949b; --slate: #3d4146; --paper: #e8e8e7; --paper-2: #dededc; }
+html[data-theme='night'] { --paper: #1b1e23; --paper-2: #15181c; --ink: #eef0f3; --line: rgb(238 240 243 / 0.14); --muted: rgb(238 240 243 / 0.6); }

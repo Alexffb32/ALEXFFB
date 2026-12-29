@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Alexandre Bento (alexffb) — Portfólio, loja e projetos</title>
+  <link rel="canonical" href="https://alexffb.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://alexffb.com/">
+  <meta property="og:title" content="Alexandre Bento (alexffb) — Portfólio, loja e projetos">
+  <meta property="og:description" content="Sou o Alex, empreendedor aos 18, sem universidade. Vê o meu portfólio, a loja Anti University Social Club e fala comigo.">
+  <meta property="og:image" content="https://alexffb.com/assets/og-alexffb.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="description" content="Sou o Alex, empreendedor aos 18, sem universidade. Vê o meu portfólio, a loja Anti University Social Club e fala comigo.">
+  <meta name="theme-color" content="#0b0b0d">
+  <link rel="icon" href="/logo.svg" type="image/svg+xml">
+  <!-- first paint: the intro already on the dark page background, with the logo and the loading line in place. The site's
+       stylesheet comes in a <link> (it holds the paint until it arrives), never through the JS. -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js', 'opening');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('reduced');
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    })();
+  </script>
+  <style>
+    html { background: #0b0b0d; color: #f2f2ee; color-scheme: dark; }
+    html.opening { overflow: hidden; }
+    body { margin: 0; }
+    .intro { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: #0b0b0d; }
+    .intro__logo { width: 88px; height: auto; color: #f01810; }
+    .intro__line { position: absolute; left: 50%; top: calc(50% + 52px); width: 120px; height: 2px; margin-left: -60px; background: rgba(242, 242, 238, 0.1); overflow: hidden; }
+    .intro__line i { position: absolute; inset: 0; background: #f01810; transform: scaleX(0); transform-origin: 0 50%; }
+  </style>
+  <link rel="stylesheet" href="/src/styles/site.css">
+</head>
+<body>
+  <!-- @section intro -->
+
+  <!-- @section header -->
+
+  <canvas class="backdrop" aria-hidden="true"></canvas>
+  <canvas class="stage" aria-hidden="true"></canvas>
+
+  <main id="content" tabindex="-1">
+    <!-- @section classes -->
+
+    <!-- @section about -->
+
+    <!-- @section styles -->
+
+    <!-- @section schedule -->
+
+    <!-- @section plans -->
+
+    <!-- @section signup -->
+  </main>
+
+  <!-- @section panel -->
+
+  <div class="pill" aria-hidden="true"><span class="pill__text"></span></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

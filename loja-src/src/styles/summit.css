@@ -1,0 +1,35 @@
+/* Reviews: stage pinned in the dark, the mountain on the right with the trail and the SVG flags on top. */
+.summit { position: relative; height: 340svh; background: #1f272f; color: var(--white); } /* the photo's sky, measured */
+.summit__stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.summit__mountain { position: absolute; right: -2vw; bottom: 0; width: min(72vw, calc((100svh - 70px) * 1.5)); aspect-ratio: 3 / 2; }
+.summit__photo { -webkit-mask: linear-gradient(to right, transparent 0%, #000 22%), linear-gradient(to top, transparent 0%, #000 22%, #000 88%, transparent 100%); -webkit-mask-composite: source-in; mask: linear-gradient(to right, transparent 0%, #000 22%) intersect, linear-gradient(to top, transparent 0%, #000 22%, #000 88%, transparent 100%); }
+.summit__tags { position: absolute; inset: 0; pointer-events: none; }
+.tag { position: absolute; translate: -50% calc(-100% - 8px); height: 24px; padding: 0 10px; border-radius: 999px; background: var(--white); color: var(--ink); font-size: 12px; font-weight: 600; line-height: 24px; white-space: nowrap; font-variant-numeric: tabular-nums; opacity: 0; scale: 0.6; transform-origin: 50% 100%; transition: opacity 0.3s, scale 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 0.12s; }
+.tag.is-on { opacity: 1; scale: 1; }
+.tag--summit { background: var(--signal); color: var(--white); translate: 12px calc(-100% - 8px); }
+.summit__photo { width: 100%; height: 100%; object-fit: cover; }
+.summit__trail { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.summit__side { position: absolute; left: max(var(--margin), (100vw - 1280px) / 2); top: 50%; translate: 0 -50%; width: min(400px, 34vw); display: flex; flex-direction: column; gap: 16px; }
+.summit__rating { display: flex; align-items: baseline; gap: 10px; padding-bottom: 18px; border-bottom: 1px solid var(--line-light); font-size: 13px; color: rgb(247 248 250 / 0.7); }
+.summit__rating strong { font-family: var(--f-title); font-weight: 800; font-stretch: 80%; font-size: 44px; line-height: 1; color: var(--white); font-variant-numeric: tabular-nums; }
+.summit__flakes { letter-spacing: 0.12em; color: var(--white); }
+.summit__cards { position: relative; min-height: 230px; }
+.quote { position: absolute; inset: 0 0 auto 0; padding: 18px; border-radius: 14px; background: #2a323c; box-shadow: inset 0 0 0 1px rgb(247 248 250 / 0.08); opacity: 0; translate: 0 18px; filter: blur(6px); transition: opacity 0.45s var(--c-out), translate 0.6s var(--c-out), filter 0.5s var(--c-out); pointer-events: none; }
+.quote.is-active { opacity: 1; translate: 0 0; filter: blur(0); pointer-events: auto; }
+.quote.is-leaving { opacity: 0; translate: 0 -14px; filter: blur(6px); transition-duration: 0.3s; }
+.quote__top { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; color: rgb(247 248 250 / 0.66); }
+.quote__alt { font-size: 12px; color: rgb(247 248 250 / 0.66); text-align: right; }
+.quote__quote { margin-top: 10px; font-size: 17px; line-height: 1.45; }
+.quote__who { display: flex; align-items: center; gap: 10px; margin-top: 16px; font-size: 13px; line-height: 1.3; }
+.quote__start { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: rgb(247 248 250 / 0.14); font-size: 12px; font-weight: 600; }
+.quote__used { margin-top: 12px; display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 999px; background: rgb(247 248 250 / 0.1); font-size: 12px; transition: background 0.3s; }
+@media (hover: hover) { :where(html:not(.scrolling)) .quote__used:hover { background: rgb(247 248 250 / 0.22); } }
+/* trail: the dimmed line in full, the lit one on top, the point of light and the flags */
+.trail__bg { fill: none; stroke: rgb(247 248 250 / 0.14); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.trail__lit { fill: none; stroke: var(--white); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 6px rgb(255 255 255 / 0.55)); }
+.trail__light { fill: var(--white); filter: drop-shadow(0 0 10px rgb(255 255 255 / 0.9)); }
+.flag { opacity: 0; transform-box: fill-box; transform-origin: 0% 100%; scale: 1 0; transition: scale 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s; }
+.flag.is-on { opacity: 1; scale: 1 1; }
+.flag__pole { stroke: var(--white); stroke-width: 1.4; }
+.flag__cloth { fill: var(--white); }
+.flag--summit .flag__cloth { fill: var(--signal); }

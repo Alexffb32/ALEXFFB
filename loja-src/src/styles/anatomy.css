@@ -1,0 +1,25 @@
+/* The jacket, exploded: one-screen pinned stage on steel. */
+.anatomy { position: relative; height: calc(280svh + var(--cover)); background: var(--paper); color: var(--ink); }
+.anatomy__stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.anatomy__quote { position: absolute; left: var(--margin); top: calc(var(--u) * 120); font-family: var(--f-title); font-weight: 800; font-stretch: 78%; font-size: min(calc(72 * var(--su)), 9vw); line-height: 0.9; letter-spacing: -0.01em; text-transform: uppercase; }
+.anatomy__quote .w { color: rgb(18 20 24 / 0.16); transition: color 0.6s var(--c-out); }
+.anatomy__quote .w.is-lit { color: var(--ink); }
+.anatomy__test { position: absolute; right: var(--margin); top: calc(var(--u) * 124); font-size: 13px; line-height: 1.45; text-align: right; color: var(--muted); }
+.anatomy__piece { --w: min(46vw, calc(var(--u) * 640)); position: absolute; left: calc(50% - var(--w) * 0.42); top: calc(54% - var(--w) / 2); width: var(--w); aspect-ratio: 1; will-change: transform; }
+.anatomy__img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 calc(var(--u) * 40) calc(var(--u) * 50) rgb(18 20 24 / 0.28)); }
+.pins { position: absolute; inset: 0; }
+.pin { position: absolute; left: var(--x); top: var(--y); display: flex; align-items: center; }
+.pin__dot { width: 12px; height: 12px; margin: -6px; border-radius: 50%; background: var(--white); box-shadow: 0 0 0 5px rgb(247 248 250 / 0.35), 0 0 0 6px rgb(18 20 24 / 0.12); scale: 0; transition: scale 0.5s var(--c-out); }
+.pin__thread { width: 46px; height: 1px; background: rgb(18 20 24 / 0.55); transform: scaleX(0); transform-origin: left; transition: transform 0.45s var(--c-out) 0.12s; }
+.pin__txt { padding: 6px 10px; border-radius: 6px; background: rgb(18 20 24 / 0.82); color: var(--white); font-size: 12.5px; font-weight: 500; white-space: nowrap; opacity: 0; translate: -6px 0; transition: opacity 0.4s var(--c-out) 0.3s, translate 0.5s var(--c-out) 0.3s; }
+.pin[data-side='left'] { flex-direction: row-reverse; left: auto; right: calc(100% - var(--x)); } /* the dot (at the right tip) sits at --x */
+.pin[data-side='left'] .pin__thread { transform-origin: right; }
+.pin[data-side='left'] .pin__txt { translate: 6px 0; }
+.pin.is-on .pin__dot { scale: 1; }
+.pin.is-on .pin__thread { transform: scaleX(1); }
+.pin.is-on .pin__txt { opacity: 1; translate: 0 0; }
+.anatomy__badge { position: absolute; right: 6%; bottom: 0; width: 30%; color: var(--signal); rotate: -10deg; scale: 0; opacity: 0; filter: drop-shadow(0 6px 14px rgb(18 20 24 / 0.35)); }
+.anatomy__badge.is-on { scale: 1; opacity: 1; transition: scale 0.55s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s; }
+.anatomy__logo { width: 100%; height: auto; fill: currentColor; }
+.anatomy__specs { position: absolute; left: var(--margin); bottom: calc(var(--u) * 56); font-size: 13px; line-height: 1.5; color: var(--muted); }
+.anatomy__buy { position: absolute; right: var(--margin); top: 52%; }

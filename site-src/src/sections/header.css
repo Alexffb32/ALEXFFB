@@ -1,0 +1,175 @@
+/* The header: fixed and transparent over the stage; white when it passes over the sheet (schedule and plans). On the red
+   floor of Styles, the red of the logo turns to ink. */
+.header {
+  position: fixed;
+  z-index: 10;
+  top: 0; left: 0; right: 0;
+  height: var(--header);
+  padding: 0 var(--margin);
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  color: var(--ink);
+  pointer-events: none;
+  transition: background-color 0.3s, box-shadow 0.3s;
+}
+.header > * { pointer-events: auto; }
+.header.on-sheet { background: var(--paper); box-shadow: 0 1px 0 var(--line); }
+
+.header__logo { display: inline-flex; align-items: center; gap: 9px; height: 40px; }
+.logo { width: 34px; height: auto; color: var(--highlight); transition: color 0.3s, transform 0.45s var(--spring); }
+.header__name {
+  font-size: 22px;
+  font-weight: 800;
+  font-stretch: 125%;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  transform: translateY(-1px);
+}
+@media (hover: hover) and (pointer: fine) {
+  .header__logo:hover .logo { transform: translateY(-3px) scaleY(1.08); }
+}
+
+.header__next { display: flex; flex-direction: column; gap: 2px; font-size: 12px; line-height: 1.25; }
+.header__next .label { gap: 0; }
+.header__class { font-weight: 640; font-stretch: var(--wide); letter-spacing: 0.02em; text-transform: uppercase; }
+
+.header__nav { margin-left: auto; display: flex; gap: 2px; }
+.header__nav a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 38px;
+  padding: 0 11px;
+  font-size: 13px;
+  font-stretch: var(--wide);
+  font-weight: 620;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--text-2);
+  border-radius: 999px;
+  transition: color 0.2s, background-color 0.2s;
+}
+.header__nav a::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--highlight);
+  transform: scale(0);
+  transition: transform 0.3s var(--ease-out), background-color 0.3s;
+}
+@media (hover: hover) and (pointer: fine) {
+  .header__nav a:hover { color: var(--ink); }
+}
+.header__nav a:active { background: var(--line); }
+.header__nav a[aria-current='true'] { color: var(--ink); }
+.header__nav a[aria-current='true']::before { transform: scale(1); }
+
+.header__cta {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 18px;
+  background: var(--red);
+  color: var(--white);
+  font-size: 13px;
+  font-stretch: var(--wide);
+  font-weight: 650;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex: none;
+  transition: background-color 0.2s, color 0.2s, transform 0.15s;
+}
+@media (hover: hover) and (pointer: fine) {
+  .header__cta:hover { background: var(--ink); color: var(--paper); }
+}
+.header__cta:active { transform: scale(0.96); }
+
+/* red floor: the logo, the dots and the button swap the red for ink */
+html.red-floor { --highlight: var(--ink); --focus: var(--ink); --text-2: rgba(255, 255, 255, 0.78); --line: rgba(255, 255, 255, 0.3); }
+html.red-floor .header__cta { background: var(--ink); color: var(--paper); }
+@media (hover: hover) and (pointer: fine) {
+  html.red-floor .header__cta:hover { background: var(--paper); color: var(--ink); }
+}
+
+.header__menu { display: none; }
+.menu { display: none; }
+
+@media (max-width: 1180px) {
+  .header__next { display: none; }
+  .header__nav a { padding: 0 8px; }
+}
+@media (max-width: 1020px) {
+  .header { gap: 0; }
+  .header__nav { display: none; }
+  .header__cta { display: none; }
+  .logo { width: 30px; }
+  .header__name { font-size: 20px; }
+  .header__menu {
+    display: inline-flex;
+    align-items: center;
+    margin-left: auto;
+    height: 44px;
+    padding: 0 18px;
+    font-size: 13px;
+    font-stretch: var(--wide);
+    font-weight: 640;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--ink);
+    border: 1.5px solid var(--line);
+    border-radius: 999px;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .header__menu:active { background: var(--line); }
+  .header__menu[aria-expanded='true'] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+  .menu {
+    position: fixed;
+    z-index: 9;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: calc(var(--header) + 28px) var(--margin) calc(28px + env(safe-area-inset-bottom));
+    background: var(--paper);
+    color: var(--ink);
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+  .menu.open { opacity: 1; }
+  .menu[hidden] { display: none !important; }
+  .menu__nav { display: flex; flex-direction: column; }
+  .menu__nav a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 5px 0;
+    font-size: 40px;
+    font-weight: 820;
+    font-stretch: 75%;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    transform: translateY(14px);
+    opacity: 0;
+    transition: transform 0.5s var(--ease-out), opacity 0.4s, color 0.2s;
+  }
+  .menu.open .menu__nav a { transform: none; opacity: 1; }
+  .menu.open .menu__nav a:nth-child(2) { transition-delay: 0.03s; }
+  .menu.open .menu__nav a:nth-child(3) { transition-delay: 0.06s; }
+  .menu.open .menu__nav a:nth-child(4) { transition-delay: 0.09s; }
+  .menu.open .menu__nav a:nth-child(5) { transition-delay: 0.12s; }
+  .menu.open .menu__nav a:nth-child(6) { transition-delay: 0.15s; }
+  .menu__nav a::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--red); transform: scale(0); transition: transform 0.3s var(--ease-out); }
+  .menu__nav a[aria-current='true']::before { transform: scale(1); }
+  .menu__nav a:active { color: var(--red); }
+  .menu__foot { display: flex; flex-direction: column; gap: 8px; }
+  .menu__foot .label { color: rgba(242, 242, 238, 0.56); }
+  .menu__link { font-size: 24px; font-weight: 720; font-stretch: 125%; letter-spacing: -0.01em; }
+  /* with the menu open, the header stays on the menu's white, even over the red floor */
+  .menu-open .header { --highlight: var(--red); --line: rgba(242, 242, 238, 0.14); background: var(--paper); }
+}

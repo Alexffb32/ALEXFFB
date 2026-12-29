@@ -1,0 +1,51 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.5; overflow-x: clip; }
+img, svg, canvas { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+h1, h2, h3, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+::selection { background: var(--signal); color: var(--white); }
+:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; border-radius: 4px; }
+
+[hidden] { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.skip { position: fixed; left: 12px; top: -60px; z-index: 100; padding: 10px 14px; border-radius: 999px; background: var(--ink); color: var(--white); font-size: 14px; transition: top var(--t-s) var(--c-out); }
+.skip:focus { top: 12px; }
+
+/* scroll locked (intro, bag open) */
+html.locked, html.locked body { overflow: hidden; }
+
+/* custom scrollbar (motion/scrollbar.js), desktop only and with the JS running: the native one takes up width */
+@media (hover: hover) and (pointer: fine) {
+  html.js { scrollbar-width: none; }
+  html.js::-webkit-scrollbar { display: none; }
+}
+.scroll { position: fixed; top: 6px; right: 3px; bottom: 6px; width: 10px; z-index: 90; opacity: 0; transition: opacity 0.4s var(--c-out); }
+.scroll.is-on { opacity: 1; }
+.scroll.is-empty { display: none; }
+.scroll__thumb { position: absolute; right: 2px; width: 4px; border-radius: 4px; background: rgb(18 20 24 / 0.42); transition: width 0.2s var(--c-out), background 0.2s var(--c-out); cursor: grab; }
+@media (hover: hover) { .scroll:hover .scroll__thumb { width: 7px; background: rgb(18 20 24 / 0.62); } }
+.scroll.is-dragging .scroll__thumb { width: 7px; background: rgb(18 20 24 / 0.62); }
+
+/* pill button: text, optional price and the circle with the arrow (which swaps for another on hover) */
+.btn {
+  --b-bg: var(--white); --b-ink: var(--ink); --b-circle: var(--ink); --b-arrow: var(--white);
+  position: relative; display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 7px 0 22px;
+  border-radius: 999px; background: var(--b-bg); color: var(--b-ink); font-size: 15px; font-weight: 500; letter-spacing: -0.005em;
+  white-space: nowrap; transition: translate var(--t-s) var(--c-out), scale var(--t-s) var(--c-out), box-shadow var(--t-s) var(--c-out), background var(--t-s) var(--c-out);
+  box-shadow: 0 1px 0 rgb(18 20 24 / 0.04), 0 10px 30px -14px rgb(18 20 24 / 0.35);
+}
+.btn__price { color: rgb(18 20 24 / 0.5); font-variant-numeric: tabular-nums; transition: color var(--t-s) var(--c-out); }
+.btn__arrow { position: relative; display: grid; place-items: center; width: 38px; height: 38px; margin-left: 6px; border-radius: 50%; background: var(--b-circle); color: var(--b-arrow); transition: scale 0.45s var(--c-out); }
+.btn__arrow svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transition: rotate 0.45s var(--c-out); }
+/* hover: the arrow turns from ↗ to → and the circle grows slightly */
+@media (hover: hover) {
+  .btn:hover { translate: 0 -1px; box-shadow: 0 1px 0 rgb(18 20 24 / 0.04), 0 16px 36px -14px rgb(18 20 24 / 0.45); }
+  .btn:hover .btn__arrow { scale: 1.08; }
+  .btn:hover .btn__arrow svg { rotate: 45deg; }
+}
+.btn:active { translate: 0 0; scale: 0.97; transition-duration: 0.12s; }
+.btn--dark { --b-bg: var(--ink); --b-ink: var(--white); --b-circle: var(--white); --b-arrow: var(--ink); }
+.btn--dark .btn__price { color: rgb(247 248 250 / 0.55); }

@@ -1,0 +1,117 @@
+/* Shared section pieces: container, masked title, label, pill, product card (light and dark), badge,
+   favorite, color dots and the size panel that slides up on hover. Site scale (docs/escala.md) in --su. */
+.section { position: relative; padding: calc(140 * var(--su)) 0; }
+.wrap { width: min(1280px, 100% - 2 * var(--margin)); margin-inline: auto; }
+.section__top { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: calc(48 * var(--su)); }
+.title { font-family: var(--f-title); font-weight: 800; font-stretch: 78%; font-size: calc(64 * var(--su)); line-height: 0.9; letter-spacing: -0.01em; text-transform: uppercase; }
+.title--closing { font-size: calc(80 * var(--su)); }
+.label { font-family: var(--f-title); font-stretch: 125%; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.7; }
+/* title lines: each in a mask with room for accents and descenders (motion/reveal.js) */
+.reveal__line { display: block; overflow: hidden; padding: 0.12em 0.04em 0.08em; margin: -0.12em -0.04em -0.08em; }
+.reveal__txt { display: block; }
+html.js .reveal__txt { transform: translateY(112%); }
+html.js .reveal.is-in .reveal__txt { transform: none; transition: transform 1s var(--c-out); }
+html.js .reveal.is-in .reveal__line:nth-child(2) .reveal__txt { transition-delay: 0.08s; }
+html.js .reveal.is-in .reveal__line:nth-child(3) .reveal__txt { transition-delay: 0.16s; }
+html.reduced .reveal__txt, html.ready .reveal__txt { transform: none !important; }
+
+/* pill: text link in a capsule, with a background that fills from the left on hover */
+.pill {
+  position: relative; display: inline-flex; align-items: center; gap: 10px; height: 38px; padding: 0 16px; border-radius: 999px;
+  background: var(--ink); color: var(--white); font-size: 13.5px; font-weight: 500; white-space: nowrap; overflow: hidden; isolation: isolate;
+  transition: color 0.4s var(--c-out), translate 0.3s var(--c-out), scale 0.3s var(--c-out);
+}
+.pill::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--signal); transform: scaleX(0); transform-origin: left; transition: transform 0.5s var(--c-out); }
+.pill--light { background: var(--white); color: var(--ink); }
+.pill__price { opacity: 0.55; font-variant-numeric: tabular-nums; }
+.pill .btn__arrow { width: 28px; height: 28px; margin: 0 -11px 0 2px; }
+.pill .btn__arrow svg { width: 14px; height: 14px; }
+@media (hover: hover) {
+  :where(html:not(.scrolling)) .pill:hover { color: var(--white); translate: 0 -1px; }
+  :where(html:not(.scrolling)) .pill:hover::before { transform: scaleX(1); }
+  :where(html:not(.scrolling)) .pill:hover .btn__arrow svg { rotate: 45deg; }
+}
+.pill:active { scale: 0.96; }
+
+/* product card */
+.card { position: relative; display: flex; flex-direction: column; gap: 12px; }
+.card__photo { position: relative; aspect-ratio: 4 / 5; border-radius: 14px; overflow: hidden; background: var(--card-bg, #d9dde3); isolation: isolate; cursor: pointer; }
+.rail .card__photo { cursor: inherit; }
+.card__size.is-hint .card__hint { color: var(--signal); font-weight: 600; }
+.card__img { width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 32%; transition: scale 1s var(--c-out); }
+.card__link { position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.card__link:focus-visible { outline-offset: -3px; }
+.card .badge, .card .fav, .card__size { z-index: 2; }
+.badge { position: absolute; top: 10px; left: 10px; height: 24px; padding: 0 10px; border-radius: 999px; background: var(--ink); color: var(--white); font-size: 12px; font-weight: 600; line-height: 24px; }
+.badge--light { background: var(--white); color: var(--ink); }
+.fav { position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: rgb(255 255 255 / 0.78); color: var(--ink); transition: background 0.3s, scale 0.3s var(--c-out); }
+.fav svg { width: 17px; height: 17px; fill: transparent; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; transition: fill 0.3s var(--c-out), stroke 0.3s; }
+.fav[aria-pressed='true'] svg { fill: var(--signal); stroke: var(--signal); }
+@media (hover: hover) { :where(html:not(.scrolling)) .fav:hover { background: rgb(255 255 255 / 0.85); scale: 1.06; } }
+.fav:active { scale: 0.9; }
+.fav.is-bump svg { animation: fav-bump 0.5s var(--c-out); }
+@keyframes fav-bump { 0% { scale: 1; } 35% { scale: 1.35; } 100% { scale: 1; } }
+.card__size {
+  position: absolute; left: 8px; right: 8px; bottom: 8px; padding: 12px 12px 10px; border-radius: 12px; background: rgb(247 248 250 / 0.97);
+  color: var(--ink); text-align: center;
+  translate: 0 calc(100% + 12px); opacity: 0; transition: translate 0.5s var(--c-out), opacity 0.3s var(--c-out);
+}
+.card__hint { font-size: 12px; color: rgb(18 20 24 / 0.6); }
+.card__sizes { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin-top: 8px; }
+.card__sizes button { min-width: 34px; height: 30px; padding: 0 8px; border-radius: 999px; font-size: 12.5px; font-weight: 500; transition: background 0.25s, color 0.25s, scale 0.2s; }
+@media (hover: hover) { .card__sizes button:hover { background: var(--ink); color: var(--white); } }
+.card__sizes button:active { scale: 0.92; }
+.card__size.is-done .card__hint { color: var(--ink); font-weight: 600; }
+@media (hover: hover) {
+  :where(html:not(.scrolling)) .card__photo:hover .card__img, .card__photo:has(:focus-visible) .card__img { scale: 1.42; }
+  :where(html:not(.scrolling)) .card__photo:hover .card__size, .card__photo:has(:focus-visible) .card__size { translate: 0 0; opacity: 1; }
+}
+html.touch .card__photo.is-open .card__size { translate: 0 0; opacity: 1; }
+html.touch .card__photo.is-open .card__img { scale: 1.3; }
+.card__info { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; row-gap: 2px; align-items: baseline; }
+.card__name { font-family: var(--f-title); font-weight: 800; font-stretch: 85%; font-size: 15px; letter-spacing: 0.01em; text-transform: uppercase; }
+.card__price { font-size: 14px; font-variant-numeric: tabular-nums; }
+.card__type { grid-column: 1 / -1; font-size: 12.5px; color: var(--muted); }
+.card__colors { grid-column: 1 / -1; display: flex; align-items: center; gap: 5px; margin-top: 6px; font-size: 12px; color: var(--muted); }
+.card__colors span:last-child { margin-left: 4px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgb(18 20 24 / 0.18); }
+
+.card--dark { color: var(--white); }
+.card--dark .card__photo { --card-bg: #1d2127; transition: background 0.5s var(--c-out); }
+.card--dark .card__type, .card--dark .card__colors { color: rgb(247 248 250 / 0.6); }
+.card--dark .dot { box-shadow: inset 0 0 0 1px rgb(247 248 250 / 0.25); }
+.card--dark .fav { background: rgb(247 248 250 / 0.14); color: var(--white); }
+@media (hover: hover) { :where(html:not(.scrolling)) .card--dark .fav:hover { background: rgb(247 248 250 / 0.24); } }
+@media (hover: hover) { :where(html:not(.scrolling)) .card--dark .card__photo:hover .card__img, .card--dark .card__photo:has(:focus-visible) .card__img { scale: 1.16; } }
+html.touch .card--dark .card__photo.is-open .card__img { scale: 1.12; }
+
+/* shared entrance by step (motion/enter.js): slides up and out of the blur */
+html.js [data-enter-sec] { opacity: 0; translate: 0 24px; filter: blur(6px); }
+html.js [data-enter-sec].is-in { opacity: 1; translate: 0 0; filter: blur(0); transition: opacity 0.9s var(--c-out), translate 1s var(--c-out), filter 0.9s var(--c-out); }
+html.reduced [data-enter-sec], html.ready [data-enter-sec] { opacity: 1 !important; translate: none !important; filter: none !important; }
+
+/* section that slides up over the previous pinned scene: opaque layer with a drawn edge (rounded corners and shadow), never
+   a veil. The previous one has --cover of extra height and finishes its animation before being covered. */
+.cover { position: relative; z-index: 2; margin-top: calc(-1 * var(--cover)); border-radius: 28px 28px 0 0; overflow: clip; box-shadow: 0 -28px 60px -24px rgb(10 12 16 / 0.32); }
+
+/* waitlist form (drop and footer, on every page): pill field with the button inside */
+.list { position: relative; display: flex; align-items: center; width: min(460px, 100%); height: 56px; padding: 4px 4px 4px 20px; border-radius: 999px; background: rgb(20 23 28 / 0.55); box-shadow: inset 0 0 0 1px rgb(247 248 250 / 0.18); transition: box-shadow 0.3s, background 0.3s; }
+.list:focus-within { box-shadow: inset 0 0 0 1.5px rgb(247 248 250 / 0.6); background: rgb(20 23 28 / 0.7); }
+.list__field { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent; color: inherit; font: inherit; font-size: 14.5px; }
+.list__field::placeholder { color: rgb(247 248 250 / 0.55); }
+.list__btn { height: 48px; padding-left: 18px; font-size: 14px; }
+.list__msg { position: absolute; left: 20px; top: calc(100% + 8px); font-size: 12.5px; }
+.list.is-error { box-shadow: inset 0 0 0 1.5px var(--signal); }
+.list.is-error .list__msg { color: var(--signal); }
+.list.is-ok .list__msg { color: inherit; }
+.list--light { background: var(--white); box-shadow: inset 0 0 0 1px rgb(18 20 24 / 0.08); color: var(--ink); }
+.list--light .list__field::placeholder { color: rgb(18 20 24 / 0.45); }
+.list--light:focus-within { box-shadow: inset 0 0 0 1.5px var(--ink); background: var(--white); }
+
+.list { flex-wrap: wrap; }
+.list__trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.list__consent { display: flex; gap: 8px; align-items: flex-start; font-size: 12px; line-height: 1.4; max-width: 44ch; flex-basis: 100%; }
+.list__consent a { text-decoration: underline; }
+.header__logo { width: 74px; height: auto; }
+.intro__logo { width: 190px; height: auto; }
+.transition__logo { width: 170px; height: auto; }

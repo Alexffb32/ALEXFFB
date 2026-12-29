@@ -1,0 +1,27 @@
+/* The pill that follows the cursor over the hero cards */
+.pill {
+  position: fixed;
+  z-index: 20;
+  top: 0; left: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+.pill__text {
+  display: block;
+  padding: 9px 13px 8px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 12px;
+  font-weight: 650;
+  font-stretch: var(--wide);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border-radius: 999px;
+  transform: scale(0.6);
+  transform-origin: 0 0;
+  transition: transform 0.35s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+html.red-floor .pill__text { background: var(--paper); color: var(--ink); }
+.pill.visible { opacity: 1; }
+.pill.visible .pill__text { transform: scale(1); }
