@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Alexandre Bento — Empreendedor aos 18, sem universidade</title>
+    <meta name="description" content="Tenho 18 anos, co-fundei a Layout Agency aos 16 e levei-a a mais de 10 mil euros de receita sem passar pela universidade. Projetos, loja e contacto." />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://alexffb.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://alexffb.com/" />
+    <meta property="og:site_name" content="Alexandre Bento" />
+    <meta property="og:locale" content="pt_PT" />
+    <meta property="og:title" content="Alexandre Bento — a construir sem diploma" />
+    <meta property="og:description" content="Tenho 18 anos, co-fundei a Layout Agency aos 16 e levei-a a mais de 10 mil euros de receita sem passar pela universidade. Projetos, loja e contacto." />
+    <meta property="og:image" content="https://alexffb.com/assets/og-alexffb.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0b0909" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/assets/icons/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png" />
+    <script type="application/ld+json" id="ld-site">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://alexffb.com/#person",
+      "name": "Alexandre Bento",
+      "alternateName": "alexffb",
+      "url": "https://alexffb.com/",
+      "image": "https://alexffb.com/assets/og-alexffb.jpg",
+      "jobTitle": "Empreendedor",
+      "description": "Empreendedor português de 18 anos. Co-fundador da Layout Agency, Vice-Presidente da Associação Selfmade e Project Manager na Aeternus Progressus.",
+      "nationality": {
+        "@type": "Country",
+        "name": "Portugal"
+      },
+      "knowsLanguage": [
+        "pt-PT",
+        "en"
+      ],
+      "sameAs": [
+        "https://instagram.com/alexffb_",
+        "https://youtube.com/@alexffb"
+      ],
+      "affiliation": [
+        {
+          "@type": "Organization",
+          "name": "Layout Agency"
+        },
+        {
+          "@type": "Organization",
+          "name": "Associação Selfmade"
+        },
+        {
+          "@type": "Organization",
+          "name": "Aeternus Progressus"
+        }
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://alexffb.com/#website",
+      "url": "https://alexffb.com/",
+      "name": "Alexandre Bento",
+      "inLanguage": "pt-PT",
+      "publisher": {
+        "@id": "https://alexffb.com/#person"
+      }
+    }
+  ]
+}
+  </script>
+    <!-- in Vite dev the CSS comes in through the JS: the body waits hidden until src/style.js (or 6 s, if something fails), and nothing
+         transitions from the browser's default style to the page's -->
+    <style>html { background: #0b0909; } html:not(.styled) body { visibility: hidden; animation: show 0s 6s forwards; } @keyframes show { to { visibility: visible; } } html:not(.settled) *, html:not(.settled) ::before, html:not(.settled) ::after { transition: none !important; }</style>
+    <noscript><style>body { visibility: visible !important; animation: none; }</style></noscript>
+    <link rel="preload" as="image" href="/img/home/alex.webp" fetchpriority="high" />
+    <script>
+      // ?reel (or ?reel=0.75): to record the screen with a phone. Lowers only the white of the letters (default 0.82, between 0.5 and
+      // 1) and hides the scrollbar; the rest of the page stays the same.
+      (function () {
+        var r = new URLSearchParams(location.search).get('reel');
+        if (r === null) return;
+        var k = Math.min(1, Math.max(0.5, parseFloat(r) || 0.82));
+        document.documentElement.classList.add('reel');
+        document.documentElement.style.setProperty('--reel', k);
+      })();
+    </script>
+    <script>
+      // "build": the agents build the page in front of the viewer. "ready": the page opens already built
+      // (?ready in the URL or reduced motion). If the motion does not load within 5 s, the page shows up ready.
+      (function () {
+        var r = document.documentElement;
+        var NO_AGENTS = false; // true: the site always opens built, with no cursors and no bottom bar
+        var ready = NO_AGENTS || /[?&]ready\b/.test(location.search) || matchMedia('(prefers-reduced-motion: reduce)').matches;
+        r.classList.add('js', ready ? 'ready' : 'build');
+        if (NO_AGENTS) r.classList.add('without-agents');
+        if (matchMedia('(hover: none)').matches) r.classList.add('touch');
+        if (!ready) setTimeout(function () { if (!window.__swarm) { r.classList.remove('build'); r.classList.add('ready'); } }, 5000);
+      })();
+    </script>
+  </head>
+  <body>
+    <!-- @section icons -->
+    <!-- @section nav -->
+    <main>
+      <!-- @section hero -->
+      <!-- @section projects -->
+      <!-- @section about -->
+      <!-- @section experience -->
+      <!-- @section contact -->
+    </main>
+    <!-- @section bar -->
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

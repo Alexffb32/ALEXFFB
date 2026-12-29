@@ -1,0 +1,90 @@
+/* Kairo: tokens. No loose color, font or curve in the sections: everything comes from here. */
+:root {
+  /* page: near-black with fine grain on top (base.css) */
+  --page: #0b0909;
+  --text: #f3eeec;
+  --white: #fff;              /* white letter on red (buttons, play, handle) */
+  --text-2: #b3abaa;          /* paragraphs */
+  --text-3: #807877;          /* labels, captions */
+  --wire: rgba(255, 255, 255, 0.09);
+  --wire-strong: rgba(255, 255, 255, 0.16);
+
+  /* accent: pure red as a block, as the brand asks */
+  --red: #e8261c;         /* button, square period, closer card */
+  --red-text: #ff4a3d;   /* numbers, labels and words in red on black */
+  --red-shadow: rgba(255, 46, 30, 0.45);
+  --title-top: #c9241b;      /* PORTFOLIO: red that darkens downward */
+  --title-pe: #4d0e0b;
+  --card-top: #8e1a14;        /* red card in About */
+  --card-pe: #4e0e0b;
+
+  /* surfaces */
+  --card: #121010;
+  --card-edge: rgba(255, 255, 255, 0.1);
+
+  /* agents' tool (selection, measurement label, placeholder) */
+  --sel: #3ea2ff;
+  --sel-tag: #1b8cf2;
+  --marker: rgba(158, 164, 178, 0.2);          /* small box (text, button) */
+  --marker-large: rgba(158, 164, 178, 0.05);  /* large box (photo, title, card): does not gray out the screen */
+  --marker-frame: rgba(128, 134, 150, 0.025);  /* the sketch background: just one shade above black */
+
+  /* typefaces (all OFL, via Fontsource) */
+  --display: 'Anton', 'Bebas Neue', 'Arial Narrow', Impact, sans-serif;
+  --hand: 'Caveat Variable', 'Segoe Script', cursive;
+  --sans: 'Manrope Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* scene scale (hero): 1 = 1 px in a 1440×900 frame; follows the screen width and height, whichever comes
+     first, so the whole hero fits on the first screen. On a wide, short screen (768-tall laptop) it does not
+     shrink below 80% of what the width asks for. */
+  --u: max(100vw / 1440 * 0.8, min(100vw / 1440, 100svh / 900));
+  --margin: calc(56 * var(--u));
+
+  /* site scale (sections below the hero): 1 px from 1280 up, only shrinks below; never grows */
+  --su: min(1px, 100vw / 1280);
+  --s-h2: calc(64 * var(--su));
+  --s-h2-grot: calc(48 * var(--su));
+  --s-finale: calc(80 * var(--su));
+  --s-h3: calc(22 * var(--su));
+  --s-body: calc(18 * var(--su));
+  --s-small: calc(15 * var(--su));
+  --s-label: 13px;
+  --s-number: calc(44 * var(--su));
+  --s-slack: calc(120 * var(--su));
+  --s-title-content: calc(48 * var(--su));
+  --s-width: 1280px;
+  --s-margin: calc(48 * var(--su));
+
+  /* motion */
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-swap: cubic-bezier(0.77, 0, 0.175, 1);
+  --t-micro: 0.16s;
+}
+
+@media (max-width: 760px) {
+  :root {
+    --u: calc(100vw / 390);
+    --margin: 20px;
+    --su: min(1px, 100vw / 390);
+    --s-h2: calc(40 * var(--su));
+    --s-h2-grot: calc(32 * var(--su));
+    --s-finale: calc(46 * var(--su));
+    --s-h3: calc(20 * var(--su));
+    --s-body: calc(16 * var(--su));
+    --s-small: calc(15 * var(--su));
+    --s-label: 12px;
+    --s-number: calc(32 * var(--su));
+    --s-slack: calc(88 * var(--su));
+    --s-title-content: calc(32 * var(--su));
+    --s-margin: 20px;
+  }
+}
+
+/* ?reel (or ?reel=0.75): to record the screen with a phone. Only the white of the letters goes down (phones blow out whites);
+   reds, photo, project screens and grays stay as they are. --reel comes from the script in index.html. */
+html.reel {
+  --text: rgb(calc(243 * var(--reel)) calc(238 * var(--reel)) calc(236 * var(--reel)));
+  --white: rgb(calc(255 * var(--reel)) calc(255 * var(--reel)) calc(255 * var(--reel)));
+  scrollbar-width: none;
+}
+html.reel::-webkit-scrollbar { display: none; }

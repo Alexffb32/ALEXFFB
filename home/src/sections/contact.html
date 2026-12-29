@@ -1,0 +1,68 @@
+<!-- 04 Contact: the closer. Title and call to action on the left, channels in the middle, the tilted replay card on the
+     right (the play button rebuilds the page); below, the accordion form and the footer. When the build finishes
+     (data-finale), the agents line up in a queue that wanders freely across the screen, away from the copy. -->
+<section class="section contact" id="contact" data-assembly="contact" data-reinforce="1" data-finale>
+  <div class="contact__frame" data-layer="frame" aria-hidden="true"></div>
+  <div class="section__inside">
+    <div class="contact__grid">
+      <div class="contact__call">
+        <span class="section__label" data-layer="text">04 / Contacto</span>
+        <h2 class="title-cond contact__title"><span data-layer="text" data-adjust="-52,0">Vamos</span><br /><span data-layer="text">conectar<span class="pq">.</span></span></h2>
+        <p class="contact__text" data-layer="text">Um negócio que queiras construir, uma parceria ou só dizer olá. Leio tudo pessoalmente e respondo em 24 horas.</p>
+        <a class="contact__cta" href="mailto:contacto@alexffb.com">
+          <span class="ring" data-layer="block" aria-hidden="true"><svg class="ico"><use href="#u-ne"/></svg></span>
+          <span data-layer="text">Começar uma conversa</span>
+        </a>
+      </div>
+
+      <ul class="contact__channels" data-duplicate>
+        <li><a class="channel" href="mailto:contacto@alexffb.com"><span class="ring" data-layer="block" aria-hidden="true"><svg class="ico"><use href="#u-email"/></svg></span><span class="channel__txt"><span data-layer="text">Email</span><strong data-layer="text">contacto@alexffb.com</strong></span><svg class="ico channel__arrow" aria-hidden="true"><use href="#u-ne"/></svg></a></li>
+        <li><a class="channel" href="https://wa.me/447441488100" target="_blank" rel="noopener"><span class="ring" data-layer="block" aria-hidden="true"><svg class="ico"><use href="#u-whatsapp"/></svg></span><span class="channel__txt"><span data-layer="text">WhatsApp</span><strong data-layer="text">Enviar mensagem</strong></span><svg class="ico channel__arrow" aria-hidden="true"><use href="#u-ne"/></svg></a></li>
+        <li><a class="channel" href="https://instagram.com/alexffb_" target="_blank" rel="noopener"><span class="ring" data-layer="block" aria-hidden="true"><svg class="ico"><use href="#u-instagram"/></svg></span><span class="channel__txt"><span data-layer="text">Instagram</span><strong data-layer="text">@alexffb_</strong></span><svg class="ico channel__arrow" aria-hidden="true"><use href="#u-ne"/></svg></a></li>
+        <li><a class="channel" href="https://youtube.com/@alexffb" target="_blank" rel="noopener"><span class="ring" data-layer="block" aria-hidden="true"><svg class="ico"><use href="#u-youtube"/></svg></span><span class="channel__txt"><span data-layer="text">YouTube</span><strong data-layer="text">@alexffb</strong></span><svg class="ico channel__arrow" aria-hidden="true"><use href="#u-ne"/></svg></a></li>
+        <li><a class="channel" href="/loja/"><span class="ring" data-layer="block" aria-hidden="true"><svg class="ico"><use href="#u-ne"/></svg></span><span class="channel__txt"><span data-layer="text">Loja</span><strong data-layer="text">Anti University</strong></span><svg class="ico channel__arrow" aria-hidden="true"><use href="#u-ne"/></svg></a></li>
+        <li><p class="channel"><span class="ring" data-layer="block" aria-hidden="true"><svg class="ico"><use href="#u-local"/></svg></span><span class="channel__txt"><span data-layer="text">Onde</span><strong data-layer="text">Portugal · Europa</strong></span></p></li>
+      </ul>
+
+      <figure class="replay" data-target>
+        <div class="replay__card" data-layer="block">
+          <span class="replay__brand" data-layer="text">alexffb</span>
+          <span class="replay__type" data-layer="text" data-with-agents>Repetir</span>
+          <span class="replay__type" data-without-agents>Ao vivo</span>
+          <p class="replay__large" data-with-agents><span data-layer="text">Feito</span><br /><span class="red" data-layer="text">ao vivo.</span></p>
+          <p class="replay__large" data-without-agents><span>Feito à</span><br /><span class="red">medida.</span></p>
+          <button class="replay__play" type="button" aria-label="Reconstruir a página" data-layer="block" data-with-agents><svg class="ico" aria-hidden="true"><use href="#u-play"/></svg></button>
+          <a class="replay__play" href="#projects" aria-label="Ver os projetos" data-without-agents><svg class="ico" aria-hidden="true"><use href="#u-ne"/></svg></a>
+        </div>
+        <figcaption class="replay__caption" data-layer="text" data-with-agents>Esta página · montada por agentes</figcaption>
+        <figcaption class="replay__caption" data-without-agents>Esta página · feita à medida</figcaption>
+      </figure>
+    </div>
+
+    <details class="form">
+      <summary class="form__head"><span data-layer="text">Envia a tua mensagem</span><i class="accordion__signal" aria-hidden="true"></i></summary>
+      <form class="form__body" action="/api/contact" method="post">
+        <label><span>Nome</span><input name="name" type="text" autocomplete="name" minlength="2" maxlength="100" required /></label>
+        <label><span>Email</span><input name="email" type="email" autocomplete="email" maxlength="254" required /></label>
+        <label class="form__wide"><span>Mensagem</span><textarea name="message" rows="3" maxlength="5000" required></textarea></label>
+        <label class="form__wide form__consent"><input name="consent" type="checkbox" required /><span>Li e aceito a <a href="/privacidade/">Política de Privacidade</a> e os <a href="/termos/">Termos e Condições</a>.</span></label>
+        <input class="form__trap" name="company" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <button class="form__send" type="submit">Enviar <svg class="ico" aria-hidden="true"><use href="#u-dir"/></svg></button>
+        <p class="form__status form__wide" role="status"></p>
+      </form>
+    </details>
+  </div>
+
+  <footer class="footer">
+    <a class="footer__brand sel" href="#top" data-layer="text">ALEXFFB<span class="pq">.</span></a>
+    <p class="footer__text" data-layer="text">© 2026 Alexandre Bento · A construir algo novo, sempre.</p>
+    <ul class="footer__links">
+      <li><a class="sel" href="https://instagram.com/alexffb_" target="_blank" rel="noopener" aria-label="Instagram" data-layer="block"><svg class="ico" aria-hidden="true"><use href="#u-instagram"/></svg></a></li>
+      <li><a class="sel" href="https://youtube.com/@alexffb" target="_blank" rel="noopener" aria-label="YouTube" data-layer="block"><svg class="ico" aria-hidden="true"><use href="#u-youtube"/></svg></a></li>
+      <li><a class="sel" href="mailto:contacto@alexffb.com" aria-label="Email" data-layer="block"><svg class="ico" aria-hidden="true"><use href="#u-email"/></svg></a></li>
+      <li><a class="sel" href="#top" aria-label="Voltar ao topo" data-layer="block"><svg class="ico" aria-hidden="true"><use href="#u-top"/></svg></a></li>
+    </ul>
+    <nav class="footer__legal" aria-label="Mais páginas"><a href="/loja/">Loja</a><a href="/newsletter/">Newsletter</a><a href="/privacidade/">Privacidade</a><a href="/termos/">Termos</a><a href="/cookies/">Cookies</a></nav>
+  </footer>
+  <p class="sr-only" aria-live="polite" data-notice></p>
+</section>

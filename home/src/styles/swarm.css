@@ -1,0 +1,184 @@
+/* Build by agents.
+   While the page builds (html.build), whatever has not been built yet is invisible, but in place: the layout is already the
+   final one and the agents measure each block before drawing its box. */
+html.build [data-layer]:not([data-layer='frame']):not([data-layer='brand']):not(.c-built):not(.c-alive):not(:has([data-layer])),
+html.build [data-layer='text']:not(.c-built):not(.c-alive) {
+  opacity: 0;
+}
+/* layer with others inside (the red name block, the chip, the button): only its background and border disappear */
+html.build [data-layer]:not(.c-built):has([data-layer]) {
+  background-color: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+html.build [data-layer]:has([data-layer]) {
+  transition: background-color 0.35s var(--ease), border-color 0.35s var(--ease), box-shadow 0.5s var(--ease), scale 0.14s var(--ease), opacity 0.35s var(--ease), translate 0.14s var(--ease);
+}
+html.build [data-layer='frame']:not(.c-built)::before { opacity: 0; }
+html.build [data-layer='title'].c-alive .letter { opacity: 0; }
+.ch { opacity: 0; }
+.ch.on { opacity: 1; }
+.c-ja,
+.c-ja::before,
+.c-ja::after { transition: none !important; }
+
+/* agents' stage: covers the whole body, scrolls with the page and does not add scroll length */
+.swarm {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  overflow: clip;
+  pointer-events: none;
+}
+
+/* cursors: colored arrow (walking), crosshair (drawing a box), text bar (typing) */
+.ag { position: absolute; left: 0; top: 0; will-change: transform; }
+.ag svg {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  max-width: none;               /* the .ag has no width: without this the reset shrinks the SVG to zero */
+  overflow: visible;
+  filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.6));
+}
+.ag__arrow { left: -3.6px; top: -2.4px; }
+.ag__arrow path { fill: var(--c); stroke: #fff; stroke-width: 1.3; stroke-linejoin: round; }
+.ag__aim,
+.ag__ibeam { left: -10px; top: -10px; display: none; }
+.ag__aim path { fill: none; stroke: var(--c); stroke-width: 2.4; stroke-linecap: round; }
+.ag__aim path.f { stroke: #fff; stroke-width: 4.8; }
+.ag__ibeam path { fill: none; stroke: #fff; stroke-width: 1.6; stroke-linecap: round; }
+.ag__ibeam path.f { stroke: rgba(0, 0, 0, 0.75); stroke-width: 3.8; }
+.ag.is-aim .ag__arrow,
+.ag.is-text .ag__arrow { display: none; }
+.ag.is-aim .ag__aim,
+.ag.is-text .ag__ibeam { display: block; }
+
+/* an agent's click when applying a layer */
+.click {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 28px;
+  height: 28px;
+  margin: -14px 0 0 -14px;
+  border: 1.5px solid var(--c);
+  border-radius: 50%;
+}
+
+/* selection box: blue line, four handles, measurement label below and the gray placeholder */
+.cx {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border: 1px solid var(--sel);
+}
+.cx__fill {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--marker);
+  opacity: 0;
+}
+.cx__fill--large { background: var(--marker-large); }
+.cx__fill--bg { background: var(--marker-frame); } /* after the large one: the hero background is large too */
+.cx__fill svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.5);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cx__h {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: #fff;
+  border: 1px solid var(--sel);
+  opacity: 0;
+}
+.cx__h:nth-of-type(1) { left: -3.5px; top: -3.5px; }
+.cx__h:nth-of-type(2) { right: -3.5px; top: -3.5px; }
+.cx__h:nth-of-type(3) { left: -3.5px; bottom: -3.5px; }
+.cx__h:nth-of-type(4) { right: -3.5px; bottom: -3.5px; }
+.cx.fixed .cx__h { opacity: 1; }
+.cx__dims {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 6px);
+  translate: -50% 0;
+  padding: 3px 5px;
+  border-radius: 3px;
+  background: var(--sel-tag);
+  color: var(--white);
+  font: 600 12px / 1 var(--sans);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.cx.typing .cx__dims,
+.cx.typing .cx__h,
+.cx.without-measure .cx__dims { opacity: 0; }
+
+/* text cursor blinking while an agent types */
+.caret {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2px;
+  background: #fff;
+  animation: caret 0.9s steps(1) infinite;
+}
+@keyframes caret { 50% { opacity: 0; } }
+
+/* the symbol the agents circle while they scan the page */
+.swarm-logo {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 60px;
+  height: 60px;
+  margin: -30px 0 0 -30px;
+  border-radius: 15px;
+  background: #000;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1), 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* copy: the arrow gets the little square with "+" from alt-drag */
+.ag.is-copy::after {
+  content: '+';
+  position: absolute;
+  left: 13px;
+  top: 15px;
+  display: grid;
+  place-items: center;
+  width: 13px;
+  height: 13px;
+  border-radius: 3px;
+  background: var(--c);
+  box-shadow: 0 0 0 1px #fff;
+  font: 700 12px / 1 var(--sans);
+  color: #111;
+}
+
+/* the copy an agent drags to the new item's spot */
+.ghost {
+  outline: 1px solid var(--sel);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  opacity: 0.94;
+}
+
+/* alignment guide line that flashes when an element snaps */
+.guide {
+  position: absolute;
+  background: #ff3e9a;
+  box-shadow: 0 0 6px rgba(255, 62, 154, 0.6);
+}
+
+/* rules that are not a layer (number rows and hero footer): they only show once something inside them has been built */
+.hero__numbers li,
+.hero__pe { transition: border-color 0.4s var(--ease); }
+html.build .hero__numbers li:not(:has(.c-built)),
+html.build .hero__pe:not(:has(.c-built)) { border-color: transparent; }

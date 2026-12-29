@@ -1,0 +1,52 @@
+<!-- 03 Experience: accordion of jobs (one open at a time; year in red on the open one) and, beside it, the milestones.
+     Once built, an agent opens the second and goes back to the first. -->
+<section class="section experience" id="experience" data-assembly="experience" data-reinforce="2">
+  <div class="section__inside">
+    <div class="section__top">
+      <div>
+        <span class="section__label" data-layer="text">03 / Percurso</span>
+        <h2 class="title-grot" data-layer="text" data-adjust="0,34">Sempre a construir<span class="pq">.</span></h2>
+      </div>
+      <p class="experience__side" data-layer="text">Percurso e marcos</p>
+    </div>
+
+    <div class="experience__grid">
+      <ul class="accordion" data-test="1,0">
+        <li class="accordion__item">
+          <button class="accordion__head" type="button" aria-expanded="true" aria-controls="exp-1" data-layer="block">
+            <span class="accordion__year" data-layer="text">Hoje</span>
+            <span class="accordion__who"><strong data-layer="text">Vice-Presidente</strong><span data-layer="text">Associação Selfmade</span></span>
+            <i class="accordion__signal" aria-hidden="true"></i>
+          </button>
+          <div class="accordion__body" id="exp-1"><p data-layer="text">Trabalho com jovens empreendedores por Portugal e pela Europa.</p></div>
+        </li>
+        <li class="accordion__item">
+          <button class="accordion__head" type="button" aria-expanded="false" aria-controls="exp-2" data-layer="block">
+            <span class="accordion__year" data-layer="text">Hoje</span>
+            <span class="accordion__who"><strong data-layer="text">Project Manager</strong><span data-layer="text">Aeternus Progressus</span></span>
+            <i class="accordion__signal" aria-hidden="true"></i>
+          </button>
+          <div class="accordion__body" id="exp-2" hidden><p>Conduzo grandes projetos que vão ajudar a moldar o futuro da Europa.</p></div>
+        </li>
+        <li class="accordion__item">
+          <button class="accordion__head" type="button" aria-expanded="false" aria-controls="exp-3" data-layer="block">
+            <span class="accordion__year" data-layer="text">Aos 16</span>
+            <span class="accordion__who"><strong data-layer="text">Co-Fundador</strong><span data-layer="text">Layout Agency</span></span>
+            <i class="accordion__signal" aria-hidden="true"></i>
+          </button>
+          <div class="accordion__body" id="exp-3" hidden><p>Co-fundei a agência aos 16 e levei-a a mais de 10 mil euros de receita antes de fazer 18.</p></div>
+        </li>
+      </ul>
+
+      <div class="marks">
+        <span class="section__label" data-layer="text">Marcos</span>
+        <p class="title-cond marks__title"><span data-layer="text">Para lá</span><br /><span class="red" data-layer="text">do ecrã.</span></p>
+        <ul class="marks__list" data-duplicate>
+          <li><a class="mark sel" href="#projects"><span class="mark__n" data-layer="text">01</span><span class="mark__name"><strong data-layer="text">Anti University</strong><span data-layer="text">Marca · 2026</span></span><svg class="ico" aria-hidden="true"><use href="#u-ne"/></svg></a></li>
+          <li><a class="mark sel" href="#projects"><span class="mark__n" data-layer="text">02</span><span class="mark__name"><strong data-layer="text">Layout Agency</strong><span data-layer="text">Co-fundador</span></span><svg class="ico" aria-hidden="true"><use href="#u-ne"/></svg></a></li>
+          <li><a class="mark sel" href="#projects"><span class="mark__n" data-layer="text">03</span><span class="mark__name"><strong data-layer="text">Aeternus Progressus</strong><span data-layer="text">Project Manager</span></span><svg class="ico" aria-hidden="true"><use href="#u-ne"/></svg></a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
