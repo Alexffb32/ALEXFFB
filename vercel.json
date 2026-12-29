@@ -7,18 +7,6 @@
     }
   },
   "redirects": [
-    { "source": "/loja/anti-university-social-club", "destination": "/loja/product/serac/#anti-university-social-club", "permanent": false },
-    { "source": "/loja/anti-university-social-club/", "destination": "/loja/product/serac/#anti-university-social-club", "permanent": false },
-    { "source": "/loja/o-mundo-real", "destination": "/loja/product/serac/#o-mundo-real", "permanent": false },
-    { "source": "/loja/o-mundo-real/", "destination": "/loja/product/serac/#o-mundo-real", "permanent": false },
-    { "source": "/loja/gente-qualificada", "destination": "/loja/product/serac/#gente-qualificada", "permanent": false },
-    { "source": "/loja/gente-qualificada/", "destination": "/loja/product/serac/#gente-qualificada", "permanent": false },
-    { "source": "/loja/no-degree-required", "destination": "/loja/product/serac/#no-degree-required", "permanent": false },
-    { "source": "/loja/no-degree-required/", "destination": "/loja/product/serac/#no-degree-required", "permanent": false },
-    { "source": "/loja/colecao-completa", "destination": "/loja/product/zero/", "permanent": false },
-    { "source": "/loja/colecao-completa/", "destination": "/loja/product/zero/", "permanent": false },
-    { "source": "/loja/carrinho", "destination": "/loja/checkout.html", "permanent": false },
-    { "source": "/loja/carrinho/", "destination": "/loja/checkout.html", "permanent": false },
     {
       "source": "/loja/produto",
       "has": [
@@ -117,12 +105,12 @@
     },
     {
       "source": "/merch",
-      "destination": "/loja/",
+      "destination": "/loja",
       "permanent": false
     },
     {
       "source": "/merch/",
-      "destination": "/loja/",
+      "destination": "/loja",
       "permanent": false
     },
     {
