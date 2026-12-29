@@ -12,7 +12,7 @@ export function fixLinks() {
     if (h.startsWith('#') && h.length > 1 && !document.getElementById(h.slice(1))) {
       a.setAttribute('href', `${r}index.html${h}`);
       a.dataset.swap = '';
-      a.dataset.label ||= 'Loja';
+      a.dataset.label ||= 'Merch';
     }
   }
 }

@@ -6,7 +6,7 @@
 // when the circle passes it), the camera gives a short jolt, a snow gust crosses the screen and the model swaps
 // behind its core, coming out of the blur; the price rolls and the new title flips upright.
 import { gsap, ScrollTrigger } from './ease.js';
-import { COLORS, money } from '../config.js';
+import { COLORS } from '../config.js';
 import { snow as makeSnow } from './snow.js';
 import { gust as makeGust } from './gust.js';
 import { depthLayers } from './depth.js';
@@ -20,19 +20,15 @@ const VARS = {
 };
 const PERSP = 700; // perspective of the flipping letters
 
-export function hero({ bag }) {
+export function hero() {
   const el = document.querySelector('[data-hero]');
   const header = document.querySelector('[data-header]');
   const scene = el.querySelector('[data-scene]');
   const ink = el.querySelector('[data-ink]');
   const footNew = el.querySelector('[data-foot-new]'); // mobile: the bottom gradient in the new color, clipped along with the background
   const name = el.querySelector('[data-name]');
-  const price = el.querySelector('[data-price]');
   const line = el.querySelector('[data-line]');
   const chips = [...el.querySelectorAll('[data-color]')];
-  const sizeBtns = [...el.querySelectorAll('[data-size]')];
-  const hintEl = el.querySelector('[data-hint]');
-  const add = el.querySelector('[data-add]');
   const details = el.querySelector('[data-details]');
   const modelsBox = el.querySelector('.hero__models');
   const models = Object.fromEntries([...el.querySelectorAll('[data-model]')].map((i) => [i.dataset.model, i]));
@@ -44,7 +40,6 @@ export function hero({ bag }) {
   gsap.set(modelsBox, { xPercent: -50, x: 0 }); // GSAP takes ownership of the model box's transform
 
   let current = 0;
-  let sizeLabel = null;
   let tl = null;
   let pending = null;
 
@@ -96,15 +91,6 @@ export function hero({ bag }) {
     gsap.fromTo(chips, { opacity: 0, x: 42, filter: 'blur(6px)' }, { opacity: 1, x: 0, filter: 'blur(0px)', duration: 1.1, ease: 'n-out', stagger: 0.075, delay: 0.56, clearProps: 'transform,filter,opacity' });
     gsap.fromTo(header.children, { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 1, ease: 'n-out', stagger: 0.07, delay: 0.5, clearProps: 'transform,opacity' });
   }
-
-  // the button price rolls: the old one rises and fades, the new one comes from below
-  const rollPrice = (txt) => {
-    const s = price.firstElementChild;
-    gsap.to(s, {
-      yPercent: -100, opacity: 0, duration: 0.2, ease: 'n-in', overwrite: true,
-      onComplete: () => { s.textContent = txt; gsap.fromTo(s, { yPercent: 100, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.5, ease: 'n-out' }); },
-    });
-  };
 
   // COLOR SWAP
   // Everything moves with the circle's edge: the snow cloud rides on it (covering the border between the old and the new color) and
@@ -166,7 +152,6 @@ export function hero({ bag }) {
     gsap.killTweensOf(name.children);
     gsap.to([...name.children], { yPercent: -100, rotationX: 78, opacity: 0, filter: 'blur(8px)', transformPerspective: PERSP, duration: 0.28, ease: 'n-in', stagger: 0.02 });
     gsap.to(line, { opacity: 0, y: -6, filter: 'blur(4px)', duration: 0.18, ease: 'n-in', overwrite: true });
-    rollPrice(money(toColor.price));
     snowBack.puff(-1300, 1);
     snowFront.puff(-1800, 1);
     wind.blow({ center: () => cx - st.r, isActive: () => st.r < end - 1, midY: 0.55 });
@@ -213,46 +198,6 @@ export function hero({ bag }) {
       chips[k].focus();
       swap(k, chips[k]);
     });
-  });
-
-  // SIZE
-  const markSize = (b) => {
-    sizeLabel = b.dataset.size;
-    sizeBtns.forEach((t) => { t.setAttribute('aria-checked', String(t === b)); t.tabIndex = t === b ? 0 : -1; });
-    hintEl.textContent = 'Tamanho';
-    hintEl.classList.remove('is-hint');
-  };
-  sizeBtns.forEach((b, i) => {
-    b.tabIndex = i === 0 ? 0 : -1;
-    b.addEventListener('click', () => markSize(b));
-    b.addEventListener('keydown', (e) => {
-      const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
-      if (!step) return;
-      e.preventDefault();
-      const k = (i + step + sizeBtns.length) % sizeBtns.length;
-      sizeBtns[k].focus();
-      markSize(sizeBtns[k]);
-    });
-  });
-  let hintTimer = 0;
-  const hint = () => {
-    hintEl.textContent = 'Escolhe o tamanho';
-    hintEl.classList.add('is-hint');
-    gsap.fromTo(sizeBtns, { x: -5 }, { x: 0, duration: 0.7, ease: 'elastic.out(1, 0.32)', stagger: 0.035, clearProps: 'transform' });
-    sizeBtns[0].focus({ preventScroll: true });
-    clearTimeout(hintTimer);
-    hintTimer = setTimeout(() => { if (!sizeLabel) { hintEl.textContent = 'Tamanho'; hintEl.classList.remove('is-hint'); } }, 2600);
-  };
-
-  // ADD: the card is born on the model's chest and flies to the bag
-  add.addEventListener('click', () => {
-    if (!sizeLabel) { hint(); return; }
-    const c = COLORS[current];
-    const m = models[c.id].getBoundingClientRect();
-    bag.addItem(
-      { key: `serac-${c.id}-${sizeLabel}`, name: `${c.product} ${c.title}`, detail: `${c.kind} · ${sizeLabel}`, price: c.price, img: c.img, bg: c.bg, kind: 'clothing' },
-      { fromColor: { x: m.left + m.width * 0.5, y: m.top + m.height * 0.5 } },
-    );
   });
 
   // covered by the collection, the hero stops drawing (snow and depth); it resumes when the collection scrolls down

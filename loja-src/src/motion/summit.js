@@ -8,7 +8,7 @@ import { RIDGE, WIDTH, HEIGHT } from '../data/ridge.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const el = (tag, at = {}) => { const n = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(at)) n.setAttribute(k, v); return n; };
-const feet = (m) => `${m.toLocaleString('en-US')} m`;
+const feet = (m) => `${m.toLocaleString('pt-PT')} m`;
 const flakes = (n) => '✱'.repeat(n) + '<span style="opacity:.3">' + '✱'.repeat(5 - n) + '</span>';
 
 export function summit() {

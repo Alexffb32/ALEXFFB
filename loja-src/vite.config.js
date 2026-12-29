@@ -44,7 +44,6 @@ export default defineConfig({
     rollupOptions: {
       input: {
         index: resolve(import.meta.dirname, 'index.html'),
-        checkout: resolve(import.meta.dirname, 'checkout.html'),
         // one page per product, built by scripts/pages.mjs
         ...Object.fromEntries((existsSync(resolve(import.meta.dirname, 'product')) ? readdirSync(resolve(import.meta.dirname, 'product')) : [])
           .map((s) => [`product-${s}`, resolve(import.meta.dirname, `product/${s}/index.html`)])),

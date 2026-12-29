@@ -3,6 +3,9 @@
 Não é aconselhamento jurídico. Precisa de revisão por advogado.
 Pressupostos: o site não vende (decisão do dono, 29-12-2026); público em Portugal; pessoa singular.
 
+## Merch
+A versão Nix está publicada como montra: sem preços, carrinho nem encomendas (29-12-2026).
+
 ## Fontes lidas em 29-12-2026 (versões consolidadas)
 - Lei 41/2004, art. 13.º-A (marketing por email: consentimento prévio e expresso de pessoas singulares): https://www.pgdlisboa.pt/leis/lei_mostra_articulado.php?nid=707&tabela=leis
 - DL 7/2004, art. 10.º (identificação: nome, endereço geográfico, email, registos, NIF): https://www.pgdlisboa.pt/leis/lei_mostra_articulado.php?nid=1399&tabela=leis
