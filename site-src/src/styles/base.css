@@ -165,3 +165,9 @@ main { position: relative; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0s !important; transition-delay: 0s !important; animation: none !important; scroll-behavior: auto !important; }
 }
+
+/* o rasto do rato (src/blob/): atrás do texto e do personagem; nos painéis escuros, entre o fundo e o texto */
+.blob { position: fixed; left: 0; top: 0; z-index: 0; display: block; pointer-events: none; }
+.sheet { clip-path: inset(0); }
+.sheet > .blob { z-index: -1; }
+.schedule .session { isolation: auto; }

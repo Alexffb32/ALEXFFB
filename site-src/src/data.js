@@ -64,6 +64,24 @@ export const styleName = (id) => STYLES.find((m) => m.id === id)?.name ?? id;
 // a coluna da esquerda do percurso é o número do marco
 export const hour12 = (n) => n;
 
+// a fotografia que aparece dentro do rasto ao passar em cada linha do percurso (nome em public/img/cards/)
+export const PHOTOS = {
+  'Layout Agency': 'trabalho',
+  'Primeiro negócio': 'sunset',
+  'Média de 18': 'campo',
+  Desporto: 'praia',
+  'Ginásio': 'praia',
+  'Sem candidaturas': 'barco',
+  Construir: 'paris',
+  '+10k€': 'trabalho',
+  'Vice-Presidente': 'fato',
+  'Project Manager': 'reuniao',
+  'Anti University': 'ausc',
+  'Conteúdo': 'mundo-real',
+  'alexffb.com': 'colecao',
+  Parcerias: 'sunset',
+};
+
 export const CATEGORIES = [
   { id: 'all', name: 'Tudo' },
   { id: 'classes', name: 'Negócios' },
