@@ -1,38 +1,13 @@
-// Bag (Nix, sobre o ShopCart): the state (items, quantities) lives in localStorage, which the checkout also reads. The drawer comes in from the right
+// Bag: the state (items, quantities) lives in localStorage, which the checkout also reads. The drawer comes in from the right
 // with the veil; Esc, the veil and the X close it; focus stays trapped in it while open and returns to whoever opened it. "Goes with"
 // suggests the first two accessories not yet in the bag and adds them with one click, without closing anything.
 import { gsap } from './ease.js';
-import { money } from '../config.js';
+import { ACCESSORIES, BRAND, money, moneyCents } from '../config.js';
 import { lock, release } from './scroll.js';
 import { path } from './pages.js';
 
-const cart = () => window.ShopCart;
-const C = () => window.ShopCatalog;
-export const photoOf = (slug) => `img/${C().findDesign(slug)?.bundle ? 'prod' : 'mini'}-${slug}.webp`;
-
-// uma linha do carrinho (gaveta e página do carrinho desenham com esta)
-export function itemHTML(i, isNew) {
-  const d = C().findDesign(i.designSlug), f = C().FORMATS[i.format];
-  const sig = C().normalizeSignature(i.signature);
-  const name = d?.name || i.designSlug;
-  return `<li class="item${i.id === isNew ? ' is-new' : ''}" data-key="${i.id}">
-        <img class="item__img" src="${path(photoOf(i.designSlug))}" alt="" style="--item-bg:#e6e8eb">
-        <div>
-          <p class="item__name">${name}</p>
-          <p class="item__detail">${f?.label || i.format} · ${i.color === 'branco' ? 'Branco' : 'Preto'} · ${i.size}</p>
-          ${sig ? `<p class="item__detail">Assinada: <a href="${C().mockupUrl(i.designSlug, sig)}" target="_blank" rel="noopener">${C().signaturePlace(sig)}</a></p>` : ''}
-          <div class="item__qty">
-            <button type="button" data-minus aria-label="Menos um ${name}">−</button>
-            <output aria-live="polite">${i.qty}</output>
-            <button type="button" data-plus aria-label="Mais um ${name}">+</button>
-          </div>
-        </div>
-        <div class="item__right">
-          <span class="item__price">${money((f?.price || 0) * i.qty)}</span>
-          <button class="item__remove" type="button" data-remove>Remover</button>
-        </div>
-      </li>`;
-}
+const KEY = 'nix-bag';
+const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } };
 
 export function bag() {
   const root = document.querySelector('[data-bag]');
@@ -43,31 +18,56 @@ export function bag() {
   const pairs = root.querySelector('[data-pairs]');
   const suggestions = root.querySelector('[data-suggestions]');
   const n = root.querySelector('[data-bag-n]');
+  const shippingTxt = root.querySelector('[data-shipping-txt]');
+  const shippingBar = root.querySelector('[data-shipping-bar]');
   const subtotal = root.querySelector('[data-subtotal]');
+  const installments = root.querySelector('[data-installments]');
   const checkoutBtn = root.querySelector('[data-checkout]');
   const btnBag = document.querySelector('[data-open-bag]');
-  const count = document.querySelector('.header__count');
+  const count = document.querySelector('[data-count]');
 
+  let items = read();
   let isOpen = false;
   let opener = null;
-  const pieces = () => cart().count();
+  const write = () => { try { localStorage.setItem(KEY, JSON.stringify(items)); } catch { /* private mode */ } };
+  const total = () => items.reduce((s, i) => s + i.price * i.qty, 0);
+  const pieces = () => items.reduce((s, i) => s + i.qty, 0);
 
   function draw(isNew) {
-    const items = cart().read();
-    list.innerHTML = items.map((i) => itemHTML(i, isNew)).join('');
+    list.innerHTML = items.map((i) => `
+      <li class="item${i.key === isNew ? ' is-new' : ''}" data-key="${i.key}">
+        <img class="item__img" src="${path(i.img)}" alt="" style="--item-bg:${i.bg}">
+        <div>
+          <p class="item__name">${i.name}</p>
+          <p class="item__detail">${i.detail}</p>
+          <div class="item__qty">
+            <button type="button" data-minus aria-label="Menos um ${i.name}">−</button>
+            <output aria-live="polite">${i.qty}</output>
+            <button type="button" data-plus aria-label="Mais um ${i.name}">+</button>
+          </div>
+        </div>
+        <div class="item__right">
+          <span class="item__price">${moneyCents(i.price * i.qty)}</span>
+          <button class="item__remove" type="button" data-remove>Remover</button>
+        </div>
+      </li>`).join('');
     empty.hidden = items.length > 0;
-    const pack = C().findDesign('colecao-completa');
-    const show = items.length > 0 && !items.some((i) => i.designSlug === pack.slug);
-    pairs.hidden = !show;
-    suggestions.innerHTML = show ? `
+    const sugg = ACCESSORIES.filter((a) => !items.some((i) => i.key === `acc-${a.id}`)).slice(0, 2);
+    pairs.hidden = !items.length || !sugg.length;
+    suggestions.innerHTML = sugg.map((a) => `
       <li class="suggestion">
-        <img class="suggestion__img" src="${path(photoOf(pack.slug))}" alt="">
-        <div><p class="suggestion__name">${pack.name}</p><p class="suggestion__price">4 t-shirts · ${money(C().FORMATS.pack4.price)}</p></div>
-        <a class="suggestion__add" href="${path('colecao-completa/')}" data-swap data-label="${pack.name}">Ver</a>
-      </li>` : '';
-    const q = pieces();
+        <img class="suggestion__img" src="${path(a.img)}" alt="">
+        <div><p class="suggestion__name">${a.name}</p><p class="suggestion__price">${money(a.price)}</p></div>
+        <button class="suggestion__add" type="button" data-suggests="${a.id}" aria-label="${a.name}">Em breve</button>
+      </li>`).join('');
+
+    const t = total(), q = pieces();
     n.textContent = `(${q})`;
-    subtotal.textContent = money(cart().totals().total);
+    const missing = BRAND.freeShipping - t;
+    shippingTxt.innerHTML = '<strong>Portes grátis</strong> para Portugal Continental';
+    shippingBar.style.setProperty('--p', Math.min(1, t / BRAND.freeShipping).toFixed(3));
+    subtotal.textContent = moneyCents(t);
+    installments.textContent = '';
     checkoutBtn.classList.toggle('is-off', !q);
     checkoutBtn.setAttribute('aria-disabled', String(!q));
     count.textContent = q;
@@ -75,11 +75,14 @@ export function bag() {
     btnBag.setAttribute('aria-label', q ? `Carrinho, ${q} ${q === 1 ? 'peça' : 'peças'}` : 'Carrinho, vazio');
   }
 
-  function addItem({ slug, format, color, size, signature = null }, { source = null, openUp = true } = {}) {
-    cart().add(slug, format, color, size, 1, signature);
-    const id = cart().itemId(slug, format, color, size, C().normalizeSignature(signature));
-    const end = () => { draw(id); bump(); if (openUp && !isOpen) open(); };
-    if (source && !matchMedia('(prefers-reduced-motion: reduce)').matches) fly(source, { img: photoOf(slug), bg: '#e6e8eb' }).then(end);
+  function addItem(item, { source = null, openUp = true } = {}) {
+    if (!item.price) return; // "em breve": ainda não está à venda
+    const already = items.find((i) => i.key === item.key);
+    if (already) already.qty++;
+    else items.push({ ...item, qty: 1 });
+    write();
+    const end = () => { draw(item.key); bump(); if (openUp && !isOpen) open(); };
+    if (source && !matchMedia('(prefers-reduced-motion: reduce)').matches) fly(source, item).then(end);
     else end();
   }
 
@@ -156,19 +159,29 @@ export function bag() {
     if (!target) return;
     if (target.hasAttribute('data-close-bag')) { close(); return; }
     const li = target.closest('.item');
-    if (!li) return;
-    const item = cart().read().find((i) => i.id === li.dataset.key);
-    if (!item) return;
-    if (target.hasAttribute('data-remove') || (target.hasAttribute('data-minus') && item.qty <= 1)) {
-      gsap.to(li, { height: 0, opacity: 0, paddingTop: 0, paddingBottom: 0, duration: 0.38, ease: 'n-in', onComplete: () => cart().remove(item.id) });
+    if (target.dataset.suggests) {
+      const a = ACCESSORIES.find((x) => x.id === target.dataset.suggests);
+      addItem({ key: `acc-${a.id}`, name: a.name, detail: a.detail, price: a.price, img: a.img, bg: '#1d2127', kind: 'accessory' }, { openUp: false });
       return;
     }
-    cart().setQty(item.id, item.qty + (target.hasAttribute('data-plus') ? 1 : -1));
+    if (!li) return;
+    const item = items.find((i) => i.key === li.dataset.key);
+    if (!item) return;
+    if (target.hasAttribute('data-plus')) item.qty++;
+    else if (target.hasAttribute('data-minus')) item.qty--;
+    if (target.hasAttribute('data-remove') || item.qty <= 0) {
+      gsap.to(li, {
+        height: 0, opacity: 0, paddingTop: 0, paddingBottom: 0, duration: 0.38, ease: 'n-in',
+        onComplete: () => { items = items.filter((i) => i !== item); write(); draw(); },
+      });
+      return;
+    }
+    write();
+    draw();
   });
-  document.addEventListener('abwl:cart-changed', () => draw());
-  addEventListener('storage', () => draw());
   btnBag.addEventListener('click', open);
   checkoutBtn.addEventListener('click', (e) => { if (!pieces()) e.preventDefault(); });
+  checkoutBtn.dataset.label = 'Checkout';
 
   draw();
   return { addItem, open, close };

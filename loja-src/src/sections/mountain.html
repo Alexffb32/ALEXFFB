@@ -1,6 +1,9 @@
-<!-- Foto a todo o ecrã, com as duas linhas do título a subir (motion/mountain.js). -->
+<!-- Mountain: the peak full screen with the snow logo behind it (between the sky and the rock); each layer moves at its own
+     speed with the scroll and the two title lines rise on a step (motion/mountain.js). -->
 <section class="mountain" aria-labelledby="mountain-title" data-scene>
-  <img class="mountain__peak" src="/img/peak.webp" alt="A coleção vestida" width="1800" height="1200" loading="lazy" decoding="async">
+  <div class="mountain__sky" aria-hidden="true"></div>
+  <img class="mountain__brand" src="img/brand-snow.webp" alt="" width="2052" height="1053" loading="lazy" decoding="async">
+  <img class="mountain__peak" src="img/peak.webp" alt="Pico nevado" width="1800" height="1200" loading="lazy" decoding="async">
   <p class="mountain__rating mountain__rating--left" data-enter-sec>Não é contra estudar.</p>
   <p class="mountain__rating mountain__rating--right" data-enter-sec>É contra a ideia de que só existe um caminho.</p>
   <h2 class="mountain__title" id="mountain-title" data-reveal>Constrói o teu<br>próprio caminho.</h2>

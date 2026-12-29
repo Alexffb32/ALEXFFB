@@ -5,6 +5,6 @@ import { resolve } from 'node:path';
 
 const root = resolve(import.meta.dirname, '../..');
 const dist = resolve(import.meta.dirname, '../dist');
-for (const d of ['assets', 'img']) rmSync(resolve(root, 'loja', d), { recursive: true, force: true });
+for (const d of ['assets', 'img', 'product']) rmSync(resolve(root, 'loja', d), { recursive: true, force: true });
 cpSync(dist, resolve(root, 'loja'), { recursive: true });
 console.log('loja/ atualizada');

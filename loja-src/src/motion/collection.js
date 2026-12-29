@@ -21,9 +21,11 @@ export function collection({ bag }) {
       const b = e.target.closest('button[data-size]');
       if (!b) return;
       e.stopPropagation();
+      const d = card.dataset;
+      const option = b.dataset.size;
       const r = photo.getBoundingClientRect();
       bag.addItem(
-        { slug: card.dataset.slug, format: card.dataset.format, color: 'branco', size: b.dataset.size },
+        { key: `${d.product}-${option}`, name: d.name, detail: option === 'Em breve' ? d.kind : `${d.kind} · ${option}`, price: Number(d.price.replace('.', '')), img: d.img, bg: d.bg, kind: 'clothing' },
         { source: { x: r.left + r.width / 2, y: r.top + r.height * 0.45 }, openUp: false },
       );
       panel.classList.add('is-done');

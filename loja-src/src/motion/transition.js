@@ -24,7 +24,7 @@ export function transition() {
     gsap.set(screen, { yPercent: 0 });
     gsap.set(screen.children, { opacity: 0, y: 10 });
     const st = { r: 0 };
-    gsap.timeline({ onComplete: () => { try { sessionStorage.setItem('loja-transition', '1'); } catch { /* no storage */ } location.href = url.href; } })
+    gsap.timeline({ onComplete: () => { try { sessionStorage.setItem('nix-transition', '1'); } catch { /* no storage */ } location.href = url.href; } })
       .to(st, { r: R, duration: 0.6, ease: 'n-io', onUpdate: () => { screen.style.clipPath = `circle(${st.r}px at ${cx}px ${cy}px)`; } })
       .to(screen.children, { opacity: 1, y: 0, duration: 0.35, ease: 'n-out', stagger: 0.05 }, '-=0.2')
       .to({}, { duration: 0.12 });

@@ -1,6 +1,6 @@
 import { defineConfig } from 'vite';
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { resolve, dirname, relative } from 'node:path';
 
 // One section per file: <!-- @section hero --> in the HTML becomes the content of src/sections/hero.html (works inside the
 // sections themselves). <!-- @svg logo --> puts public/logo.svg inline (the intro and header mark arrives in the HTML,
@@ -8,13 +8,19 @@ import { resolve } from 'node:path';
 const SECTION = /<!--\s*@section\s+([\w-]+)\s*-->/g;
 const SVG = /<!--\s*@svg\s+([\w-]+)(?:\s+([\w-]+))?\s*-->/g;
 const read = (p) => readFileSync(resolve(import.meta.dirname, p), 'utf8');
-// (os caminhos das secções são absolutos: /img/…, /loja/…)
-const include = (html) =>
+// Pages in subfolders (product/<slug>/index.html): the relative paths of the included sections (img/…, checkout.html)
+// get the path up to the root and point to the same file as on the home. The anchor links (#collection) are fixed by
+// motion/pages.js, which knows which sections exist on the page.
+const RELATIVE = /(\s(?:src|href|poster|data-img)=")(?![a-z][\w+.-]*:|\/|#|\.\.?\/)([^"]+")/g;
+const rootOf = (htmlFile) => {
+  const r = htmlFile ? relative(dirname(htmlFile), import.meta.dirname).split('\\').join('/') : '';
+  return r ? `${r}/` : '';
+};
+const include = (html, root = '') =>
   html
-    .replace(/<!--\s*@seo\s+([\w-]+)\s*-->/g, (_, k) => read(`seo/${k}.html`))
     .replace(SECTION, (_, sectionName) => {
-      const section = include(read(`src/sections/${sectionName}.html`));
-      return section;
+      const section = include(read(`src/sections/${sectionName}.html`), root);
+      return root ? section.replace(RELATIVE, `$1${root}$2`) : section;
     })
     .replace(SVG, (_, sectionName, cls) => {
       const svg = read(`public/${sectionName}.svg`).trim();
@@ -22,17 +28,15 @@ const include = (html) =>
     });
 const sections = () => ({
   name: 'sections',
-  transformIndexHtml: { order: 'pre', handler: (html) => include(html) },
+  transformIndexHtml: { order: 'pre', handler: (html, ctx) => include(html, rootOf(ctx.filename)) },
   handleHotUpdate({ file, server }) {
     if ((file.includes('/src/sections/') && file.endsWith('.html')) || file.endsWith('.svg')) server.ws.send({ type: 'full-reload' });
   },
 });
 
-const SLUGS = ['anti-university-social-club', 'o-mundo-real', 'gente-qualificada', 'no-degree-required', 'colecao-completa'];
-
 export default defineConfig({
   plugins: [sections()],
-  // a loja vive em alexffb.com/loja/
+  // relative base: the dist/ opens in any folder of the hosting, not just the domain root
   base: '/loja/',
   build: {
     target: 'es2022',
@@ -40,8 +44,10 @@ export default defineConfig({
     rollupOptions: {
       input: {
         index: resolve(import.meta.dirname, 'index.html'),
-        // peças e carrinho, escritos por scripts/pages.mjs
-        ...Object.fromEntries([...SLUGS, 'carrinho'].map((s) => [s, resolve(import.meta.dirname, `${s}/index.html`)])),
+        checkout: resolve(import.meta.dirname, 'checkout.html'),
+        // one page per product, built by scripts/pages.mjs
+        ...Object.fromEntries((existsSync(resolve(import.meta.dirname, 'product')) ? readdirSync(resolve(import.meta.dirname, 'product')) : [])
+          .map((s) => [`product-${s}`, resolve(import.meta.dirname, `product/${s}/index.html`)])),
       },
     },
   },

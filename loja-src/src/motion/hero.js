@@ -13,10 +13,10 @@ import { depthLayers } from './depth.js';
 
 // what changes along with the background in each color
 const VARS = {
-  'anti-university-social-club': { glass: 'rgb(18 20 24 / 0.06)', isActive: 'rgb(255 255 255 / 0.7)', header: 'rgb(18 20 24 / 0.07)', light: 'rgb(255 255 255 / 0.62)', range: 'rgb(112 124 142 / 0.38)', fog: 'rgb(246 247 249 / 0.92)', front: 'rgb(246 247 249 / 0.55)', brand: 0.96 },
-  'o-mundo-real': { glass: 'rgb(247 248 250 / 0.14)', isActive: 'rgb(247 248 250 / 0.32)', header: 'rgb(247 248 250 / 0.16)', light: 'rgb(255 255 255 / 0.3)', range: 'rgb(58 70 90 / 0.34)', fog: 'rgb(230 235 242 / 0.6)', front: 'rgb(230 235 242 / 0.34)', brand: 0.62 },
-  'gente-qualificada': { glass: 'rgb(247 248 250 / 0.08)', isActive: 'rgb(247 248 250 / 0.2)', header: 'rgb(247 248 250 / 0.1)', light: 'rgb(178 192 212 / 0.24)', range: 'rgb(160 175 196 / 0.18)', fog: 'rgb(160 175 196 / 0.26)', front: 'rgb(160 175 196 / 0.14)', brand: 0.32 },
-  'no-degree-required': { glass: 'rgb(247 248 250 / 0.07)', isActive: 'rgb(247 248 250 / 0.18)', header: 'rgb(247 248 250 / 0.09)', light: 'rgb(178 192 212 / 0.17)', range: 'rgb(160 175 196 / 0.13)', fog: 'rgb(160 175 196 / 0.2)', front: 'rgb(160 175 196 / 0.11)', brand: 0.25 },
+  pitch: { glass: 'rgb(18 20 24 / 0.06)', isActive: 'rgb(255 255 255 / 0.7)', header: 'rgb(18 20 24 / 0.07)', light: 'rgb(255 255 255 / 0.62)', range: 'rgb(112 124 142 / 0.38)', fog: 'rgb(246 247 249 / 0.92)', front: 'rgb(246 247 249 / 0.55)', brand: 0.96 },
+  ice: { glass: 'rgb(247 248 250 / 0.14)', isActive: 'rgb(247 248 250 / 0.32)', header: 'rgb(247 248 250 / 0.16)', light: 'rgb(255 255 255 / 0.3)', range: 'rgb(58 70 90 / 0.34)', fog: 'rgb(230 235 242 / 0.6)', front: 'rgb(230 235 242 / 0.34)', brand: 0.62 },
+  chrome: { glass: 'rgb(247 248 250 / 0.08)', isActive: 'rgb(247 248 250 / 0.2)', header: 'rgb(247 248 250 / 0.1)', light: 'rgb(178 192 212 / 0.24)', range: 'rgb(160 175 196 / 0.18)', fog: 'rgb(160 175 196 / 0.26)', front: 'rgb(160 175 196 / 0.14)', brand: 0.32 },
+  signal: { glass: 'rgb(247 248 250 / 0.07)', isActive: 'rgb(247 248 250 / 0.18)', header: 'rgb(247 248 250 / 0.09)', light: 'rgb(178 192 212 / 0.17)', range: 'rgb(160 175 196 / 0.13)', fog: 'rgb(160 175 196 / 0.2)', front: 'rgb(160 175 196 / 0.11)', brand: 0.25 },
 };
 const PERSP = 700; // perspective of the flipping letters
 
@@ -81,9 +81,11 @@ export function hero({ bag }) {
       snowAt(COLORS[0].snow, 0.01);
       return;
     }
-    const brandImg = el.querySelector('.hero__word');
+    const brandImg = el.querySelector('.hero__brand img');
+    const range = el.querySelector('.hero__range');
     const fogs = el.querySelectorAll('.hero__fog');
     gsap.fromTo(scene, { scale: 1.13 }, { scale: 1, duration: 2, ease: 'n-out', clearProps: 'transform' });
+    gsap.fromTo(range, { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 1.8, ease: 'n-out', delay: 0.1, clearProps: 'transform,opacity' });
     gsap.fromTo(brandImg, { opacity: 0, scale: 1.1, filter: 'blur(16px)' }, { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 1.6, ease: 'n-out', delay: 0.12, clearProps: 'all' });
     gsap.fromTo(fogs, { opacity: 0 }, { opacity: 1, duration: 1.6, ease: 'n-out', delay: 0.2, clearProps: 'opacity' });
     gsap.fromTo(modelsBox, { y: 54, scale: 1.05 }, { y: 0, scale: 1, duration: 1.8, ease: 'n-out', delay: 0.04 });
@@ -158,8 +160,8 @@ export function hero({ bag }) {
 
     ink.style.background = toColor.bg;
     footNew.style.setProperty('--foot-color', toColor.bg);
-    details.setAttribute('href', `/loja/${toColor.id}/`);
-    details.dataset.label = toColor.name;
+    details.setAttribute('href', `product/serac/#${toColor.id}`);
+    details.dataset.label = toColor.title;
     const st = { r: 0 };
     gsap.killTweensOf(name.children);
     gsap.to([...name.children], { yPercent: -100, rotationX: 78, opacity: 0, filter: 'blur(8px)', transformPerspective: PERSP, duration: 0.28, ease: 'n-in', stagger: 0.02 });
@@ -247,7 +249,10 @@ export function hero({ bag }) {
     if (!sizeLabel) { hint(); return; }
     const c = COLORS[current];
     const m = models[c.id].getBoundingClientRect();
-    bag.addItem({ slug: c.id, format: 'tshirt', color: 'branco', size: sizeLabel }, { source: { x: m.left + m.width * 0.5, y: m.top + m.height * 0.45 } });
+    bag.addItem(
+      { key: `serac-${c.id}-${sizeLabel}`, name: `${c.product} ${c.title}`, detail: `${c.kind} · ${sizeLabel}`, price: c.price, img: c.img, bg: c.bg, kind: 'clothing' },
+      { fromColor: { x: m.left + m.width * 0.5, y: m.top + m.height * 0.5 } },
+    );
   });
 
   // covered by the collection, the hero stops drawing (snow and depth); it resumes when the collection scrolls down

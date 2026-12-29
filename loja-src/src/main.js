@@ -1,4 +1,4 @@
-// Loja (Nix): sets up the scroll, the custom scrollbar, the bag, the hero, the header and the intro (which releases the hero once
+// Nix: sets up the scroll, the custom scrollbar, the bag, the hero, the header and the intro (which releases the hero once
 // the first-screen photos have arrived).
 import { createScroll, goTo } from './motion/scroll.js';
 import { scrollbar } from './motion/scrollbar.js';
@@ -15,15 +15,16 @@ import { climb } from './motion/climb.js';
 import { anatomy } from './motion/anatomy.js';
 import { rail } from './motion/rail.js';
 import { lookbook } from './motion/lookbook.js';
+import { summit } from './motion/summit.js';
+import { drop } from './motion/drop.js';
 import { lists } from './motion/waitlist.js';
 import { footer } from './motion/footer.js';
 import { anchors } from './motion/anchors.js';
 import { transition } from './motion/transition.js';
 import './motion/scrolling.js';
-import { fixLinks } from './motion/pages.js';
 
 const html = document.documentElement;
-window.__lojaAlive = true;
+window.__nixAlive = true;
 // no transitions on the first frame (the lock comes off after two frames)
 requestAnimationFrame(() => requestAnimationFrame(() => html.classList.add('settled')));
 history.scrollRestoration = 'manual';
@@ -31,7 +32,6 @@ history.scrollRestoration = 'manual';
 const lenis = createScroll();
 scrollbar({ lenis });
 const s = bag();
-fixLinks();
 const h = hero({ bag: s });
 header({ lenis });
 reveals();
@@ -42,6 +42,8 @@ climb();
 anatomy();
 rail();
 lookbook();
+summit();
+drop();
 lists();
 footer();
 anchors({ hero: h });

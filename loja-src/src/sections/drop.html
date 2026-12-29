@@ -1,19 +1,19 @@
-<!-- Próxima coleção: sem contagem decrescente nem data. -->
-<section class="drop" id="drop" aria-labelledby="drop-title" data-scene>
+<!-- Next drop: dark camp photo, live countdown and the waitlist (motion/drop.js). -->
+<section class="drop" aria-labelledby="drop-title" data-scene>
   <div class="drop__stage">
-  <img class="drop__photo" src="/img/drop.webp" alt="" aria-hidden="true" width="1800" height="1200" loading="lazy" decoding="async">
+  <img class="drop__photo" src="img/drop.webp" alt="" aria-hidden="true" width="1800" height="1200" loading="lazy" decoding="async">
   <div class="wrap drop__txt">
     <p class="label">Próxima coleção · ainda sem data</p>
-    <h2 class="title" id="drop-title" data-reveal>Vêm mais<br>peças.</h2>
-    <p class="drop__rating">Mais cores, mais opções de roupa e mais artigos. Quem está na lista sabe primeiro.</p>
+    <h2 class="title" id="drop-title" data-reveal>Vêm mais<br>peças</h2>
     <form class="list" data-list novalidate>
-        <label class="sr" for="waitlist-drop">O teu email</label>
-        <input class="list__field" id="waitlist-drop" name="email" type="email" placeholder="O teu email" autocomplete="email" required>
-        <button class="btn list__btn" type="submit"><span class="btn__txt">Avisem-me</span><span class="btn__arrow" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M6 14 14 6M7.5 6H14v6.5"/></svg></span></button>
-        <input class="list__trap" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="sr" for="waitlist-drop">O teu email</label>
+      <input class="list__field" id="waitlist-drop" name="email" type="email" placeholder="O teu email" autocomplete="email" required>
+      <button class="btn list__btn" type="submit"><span class="btn__txt">Avisem-me</span><span class="btn__arrow" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M6 14 14 6M7.5 6H14v6.5"/></svg></span></button>
+      <input class="list__trap" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
         <label class="list__consent"><input type="checkbox" name="consent"><span>Li e aceito a <a href="/privacidade/">Política de Privacidade</a> e os <a href="/termos/">Termos</a>.</span></label>
         <p class="list__msg" data-msg aria-live="polite"></p>
-      </form>
+    </form>
+    <p class="drop__rating">Quem está na lista sabe primeiro.</p>
   </div>
   </div>
 </section>

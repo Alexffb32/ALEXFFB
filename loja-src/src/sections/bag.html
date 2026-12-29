@@ -1,21 +1,35 @@
-<!-- Carrinho (Nix): gaveta à direita. O estado é o do ShopCart (localStorage), o mesmo da página do carrinho. -->
+<!-- Bag: drawer on the right with free shipping, the items, "goes with" and checkout. The state lives in
+     localStorage (checkout reads the same one). Opens and closes through motion/bag.js. -->
 <div class="bag" data-bag hidden>
   <div class="bag__veil" data-close-bag></div>
   <aside class="bag__panel" role="dialog" aria-modal="true" aria-labelledby="bag-title" tabindex="-1" data-panel>
     <header class="bag__top">
       <h2 class="bag__title" id="bag-title">O teu carrinho <span class="bag__n" data-bag-n>(0)</span></h2>
-      <button class="bag__close" type="button" aria-label="Fechar o carrinho" data-close-bag><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5.5 5.5 9 9m0-9-9 9"/></svg></button>
+      <button class="bag__close" type="button" aria-label="Fechar o carrinho" data-close-bag>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5.5 5.5 9 9m0-9-9 9"/></svg>
+      </button>
     </header>
-    <div class="bag__shipping"><p class="bag__shipping-text"><strong>Portes grátis</strong> para Portugal Continental</p></div>
+    <div class="bag__shipping" data-shipping>
+      <p class="bag__shipping-text" data-shipping-txt>Portes grátis</p>
+      <div class="bag__bar"><span data-shipping-bar></span></div>
+    </div>
     <div class="bag__body" data-body>
       <ul class="bag__items" data-items></ul>
-      <p class="bag__empty" data-empty>O carrinho está vazio. Escolhe um design e um tamanho.</p>
-      <section class="bag__pairs" data-pairs aria-labelledby="pairs-title"><h3 class="bag__label" id="pairs-title">Leva a coleção</h3><ul class="bag__suggestions" data-suggestions></ul></section>
+      <p class="bag__empty" data-empty>O carrinho está vazio. Escolhe um design e um tamanho no topo.</p>
+      <section class="bag__pairs" data-pairs aria-labelledby="pairs-title">
+        <h3 class="bag__label" id="pairs-title">Em breve</h3>
+        <ul class="bag__suggestions" data-suggestions></ul>
+      </section>
     </div>
     <footer class="bag__foot">
-      <div class="bag__sub"><span>Total</span><strong data-subtotal>0,00 €</strong></div>
-      <p class="bag__eta">Morada e pagamento combinam-se pelo WhatsApp.</p>
-      <a class="btn btn--dark bag__checkout" href="/loja/carrinho/" data-checkout data-label="Carrinho"><span class="btn__txt">Finalizar</span><span class="btn__arrow" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M6 14 14 6M7.5 6H14v6.5"/></svg></span></a>
+      <div class="bag__sub"><span>Subtotal</span><strong data-subtotal>0,00 €</strong></div>
+      <p class="bag__inst" data-installments></p>
+      <p class="bag__eta">Demonstração: não se cobra nada</p>
+      <a class="btn btn--dark bag__checkout" href="checkout.html" data-checkout>
+        <span class="btn__txt">Finalizar</span>
+        <span class="btn__arrow" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M6 14 14 6M7.5 6H14v6.5"/></svg></span>
+      </a>
+      <p class="bag__methods">Troca de tamanho grátis até 14 dias</p>
     </footer>
   </aside>
 </div>

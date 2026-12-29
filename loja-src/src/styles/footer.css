@@ -25,6 +25,7 @@
 .person--jumping { width: calc(var(--u) * 168); left: calc(50% - var(--u) * 232); bottom: calc(100% + var(--u) * 22); }
 .person--crouching { width: calc(var(--u) * 112); left: calc(50% - var(--u) * 36); bottom: calc(100% - var(--u) * 7); }
 .person--lying { width: calc(var(--u) * 200); left: calc(50% + var(--u) * 274); bottom: calc(100% - var(--u) * 10); }
+.footer__range { position: relative; height: calc(var(--u) * 170); margin-top: calc(var(--u) * -48); background: url('/img/range-photo.webp') 50% 70% / cover no-repeat; -webkit-mask: linear-gradient(to bottom, transparent 0%, #000 45%, #000 80%, transparent 100%); mask: linear-gradient(to bottom, transparent 0%, #000 45%, #000 80%, transparent 100%); }
 .footer__foot { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 18px 0 22px; font-size: 12.5px; color: var(--muted); }
 .footer__foot nav { display: flex; gap: 18px; }
 .footer__foot a { font-size: 12.5px; }

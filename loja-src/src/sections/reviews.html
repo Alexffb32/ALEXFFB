@@ -1,0 +1,22 @@
+<!-- Reviews ("who's been up there"): pinned scene in the dark. The scroll moves a point of light up the mountain ridge,
+     drawing the line; at each altitude a flag goes in and the card beside it switches to that review; the rating
+     counts up to 4.9. The line is tied to the scroll; flags, cards and rating come in on a step (motion/summit.js). -->
+<section class="summit cover" id="reviews" aria-labelledby="summit-title" data-scene>
+  <div class="summit__stage">
+    <div class="summit__mountain">
+      <img class="summit__photo" src="img/summit.webp" alt="Montanha ao anoitecer" width="1800" height="1200" loading="lazy" decoding="async">
+      <svg class="summit__trail" data-trail aria-hidden="true"></svg>
+    </div>
+    <div class="summit__side">
+      <p class="label">Saíram. Construíram o mundo.</p>
+      <h2 class="title" id="summit-title" data-reveal>Quem saiu<br>e subiu</h2>
+      <p class="summit__rating"><strong data-rating>0</strong><span>histórias de quem largou o curso</span></p>
+      <div class="summit__cards" data-cards aria-live="polite">
+        <article class="quote is-active" data-base>
+          <p class="quote__alt">Base</p>
+          <p class="quote__quote">Cada bandeira é alguém que saiu da universidade. Desce a página para subir a montanha.</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>

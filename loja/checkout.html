@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Finalizar · Anti University Social Club</title>
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Demonstração do fecho de compra. Não se cobra nada.">
+  <meta name="theme-color" content="#3b4454">
+  <link rel="icon" href="/loja/favicon.svg" type="image/svg+xml">
+  <!-- arriving from the bag: the transition screen (slate with the logo) is already in the first paint and slides up
+       when the page mounts (src/checkout.js) -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      try { if (sessionStorage.getItem('nix-transition')) { d.classList.add('arriving'); sessionStorage.removeItem('nix-transition'); } } catch (e) {}
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('reduced');
+      if (matchMedia('(hover: none)').matches) d.classList.add('touch');
+      setTimeout(function () { if (!window.__nixAlive) d.classList.remove('js', 'arriving'); }, 4000);
+    })();
+  </script>
+  <style>html{color:#121418;background:#e6e8eb}html.arriving{background:#3b4454}body{margin:0}html:not(.settled) *,html:not(.settled) :before,html:not(.settled) :after{transition:none!important}</style>
+  <link rel="preload" href="/loja/assets/archivo-latin-wdth-normal-DY7AcnAa.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/loja/assets/geist-latin-wght-normal-BgDaEnEv.woff2" as="font" type="font/woff2" crossorigin>
+  <script type="module" crossorigin src="/loja/assets/checkout-B20NiyBU.js"></script>
+  <link rel="modulepreload" crossorigin href="/loja/assets/scrolling-kdJpHZwu.js">
+  <link rel="stylesheet" crossorigin href="/loja/assets/checkout-DHgqh2bS.css">
+</head>
+<body class="page-checkout">
+  <div class="transition" data-transition aria-hidden="true">
+    <svg class="transition__logo" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 34"><text x="60" y="27" text-anchor="middle" font-family="'Archivo Variable', Arial Black, sans-serif" font-weight="900" font-size="33" letter-spacing="-1" fill="currentColor">AUSC</text></svg>
+    <p class="transition__txt">Carrinho</p>
+  </div>
+
+  <!-- Checkout header: the same dark bar as the shop, already scrolled, with links back to the home page. -->
+<header class="header is-bar header--fixed">
+  <nav class="header__nav" aria-label="Loja">
+    <a class="header__link" href="index.html#collection" data-swap data-label="Coleção">Loja</a>
+    <a class="header__link" href="index.html#collection" data-swap data-label="Coleção">Coleção</a>
+    <a class="header__link" href="index.html#accessories" data-swap data-label="Em breve">Em breve</a>
+    <a class="header__link" href="index.html#lookbook" data-swap data-label="Lookbook">Lookbook</a>
+  </nav>
+  <a class="header__brand" href="index.html" data-swap data-label="Anti University Social Club" aria-label="Anti University Social Club, voltar à loja"><svg class="header__logo" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 34"><text x="60" y="27" text-anchor="middle" font-family="'Archivo Variable', Arial Black, sans-serif" font-weight="900" font-size="33" letter-spacing="-1" fill="currentColor">AUSC</text></svg></a>
+  <div class="header__actions">
+    <a class="header__link header__help" href="index.html#help">Ajuda</a>
+    <a class="header__icon header__bag" href="index.html" aria-label="Voltar à loja" data-count-bag>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.6 8.4h12.8l-.9 11.2H6.5L5.6 8.4Z"/><path d="M9 8.4V7a3 3 0 0 1 6 0v1.4"/></svg>
+      <span class="header__count" data-count>0</span>
+    </a>
+  </div>
+</header>
+
+
+  <main class="checkout" id="content">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Estás aqui"><a href="index.html">Loja</a><span aria-hidden="true">/</span><a href="index.html">Carrinho</a><span aria-hidden="true">/</span><span aria-current="page">Finalizar</span></nav>
+      <div class="checkout__top">
+        <h1 class="checkout__title">Finalizar</h1>
+        <p class="checkout__secure"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4.5" y="9" width="11" height="8" rx="2"/><path d="M7 9V7a3 3 0 0 1 6 0v2"/></svg>Demonstração: não escrevas dados reais. Nada é cobrado nem enviado.</p>
+      </div>
+
+      <div class="checkout__grid" data-grid-checkout>
+        <form class="order" data-order novalidate>
+          <section class="block block--express" aria-labelledby="express-title">
+            <h2 class="block__label" id="express-title">Pagamento rápido</h2>
+            <div class="express">
+              <button class="express__b express__b--bank" type="button" data-express="bank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9 12 4.5 20.5 9Z"/><path d="M6.5 11.5v5M10.2 11.5v5M13.8 11.5v5M17.5 11.5v5M4 19.5h16"/></svg>Banco</button>
+              <button class="express__b" type="button" data-express="apple">Apple Pay</button>
+              <button class="express__b express__b--light" type="button" data-express="google">Google Pay</button>
+            </div>
+            <p class="block__or"><span>ou preenche os dados</span></p>
+          </section>
+
+          <fieldset class="block">
+            <legend class="block__title"><span class="block__n">01</span>Contacto</legend>
+            <div class="fields">
+              <div class="field field--full"><input id="c-email" name="email" type="email" autocomplete="email" placeholder=" " required><label for="c-email">Email</label><p class="field__error">Confirma o email.</p></div>
+              <label class="checkmark"><input type="checkbox" name="news" checked><span class="checkmark__box" aria-hidden="true"></span>Avisem-me das próximas coleções</label>
+            </div>
+          </fieldset>
+
+          <fieldset class="block">
+            <legend class="block__title"><span class="block__n">02</span>Envio</legend>
+            <div class="fields">
+              <div class="field field--full"><input id="c-name" name="name" autocomplete="name" placeholder=" " required><label for="c-name">Nome completo</label><p class="field__error">Escreve o nome de quem recebe.</p></div>
+              <div class="field"><input id="c-company" name="company" autocomplete="organization" placeholder=" "><label for="c-company">Empresa (opcional)</label></div>
+              <div class="field"><input id="c-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder=" " required><label for="c-phone">Telemóvel</label><p class="field__error">Escreve um número de telemóvel.</p></div>
+              <div class="field field--full"><input id="c-address" name="address" autocomplete="address-line1" placeholder=" " required><label for="c-address">Morada</label><p class="field__error">Escreve a morada.</p></div>
+              <div class="field"><input id="c-apt" name="apt" autocomplete="address-line2" placeholder=" "><label for="c-apt">Andar, porta (opcional)</label></div>
+              <div class="field"><input id="c-city" name="city" autocomplete="address-level2" placeholder=" " required><label for="c-city">Localidade</label><p class="field__error">Escreve a localidade.</p></div>
+              <div class="field"><input id="c-state" name="state" autocomplete="address-level1" placeholder=" " maxlength="2" required data-mask="state"><label for="c-state">Distrito</label><p class="field__error">Duas letras.</p></div>
+              <div class="field"><input id="c-zip" name="zip" inputmode="numeric" autocomplete="postal-code" placeholder=" " maxlength="5" required data-mask="zip"><label for="c-zip">Código postal</label><p class="field__error">Código postal de 5 dígitos.</p></div>
+            </div>
+            <div class="options" role="radiogroup" aria-label="Envio" data-shipping-options>
+              <label class="option"><input type="radio" name="shipping" value="express" checked><span class="option__txt"><strong>Expresso</strong><span>2–4 dias úteis</span></span><span class="option__price" data-shipping-price="express">Grátis</span></label>
+              <label class="option"><input type="radio" name="shipping" value="standard"><span class="option__txt"><strong>Normal</strong><span>6–9 dias úteis</span></span><span class="option__price" data-shipping-price="standard">Grátis</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="block">
+            <legend class="block__title"><span class="block__n">03</span>Pagamento</legend>
+            <div class="tabs" role="tablist" aria-label="Método de pagamento">
+              <button class="tab is-active" type="button" role="tab" aria-selected="true" aria-controls="pay-card" id="tab-card" data-tab="card">Cartão</button>
+              <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="pay-bank" id="tab-bank" data-tab="bank" tabindex="-1">Banco </button>
+              <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="pay-paypal" id="tab-paypal" data-tab="paypal" tabindex="-1">PayPal</button>
+              <span class="tabs__brand" aria-hidden="true"></span>
+            </div>
+            <div class="panel" id="pay-card" role="tabpanel" aria-labelledby="tab-card">
+              <div class="fields">
+                <div class="field field--full"><input id="c-card" name="card" inputmode="numeric" autocomplete="cc-number" placeholder=" " maxlength="19" data-mask="card" data-payment="card" required><label for="c-card">Número do cartão</label><p class="field__error">Confirma o número do cartão.</p></div>
+                <div class="field"><input id="c-expiry" name="expiry" inputmode="numeric" autocomplete="cc-exp" placeholder=" " maxlength="5" data-mask="expiry" data-payment="card" required><label for="c-expiry">Validade (MM/AA)</label><p class="field__error">Mês e ano.</p></div>
+                <div class="field"><input id="c-cvv" name="cvv" inputmode="numeric" autocomplete="cc-csc" placeholder=" " maxlength="4" data-mask="cvv" data-payment="card" required><label for="c-cvv">CVV</label><p class="field__error">3 ou 4 dígitos.</p></div>
+                <div class="field field--full"><input id="c-holder" name="holder" autocomplete="cc-name" placeholder=" " data-payment="card" required><label for="c-holder">Nome no cartão</label><p class="field__error">Como aparece no cartão.</p></div>
+              </div>
+              <div class="installments" role="radiogroup" aria-label="Prestações" data-installment-options></div>
+            </div>
+            <div class="panel" id="pay-bank" role="tabpanel" aria-labelledby="tab-bank" hidden>
+              <p class="panel__info">Demonstração: o pagamento por banco não está ligado.</p>
+            </div>
+            <div class="panel" id="pay-paypal" role="tabpanel" aria-labelledby="tab-paypal" hidden>
+              <p class="panel__info">Demonstração: o PayPal não está ligado.</p>
+            </div>
+          </fieldset>
+
+          <button class="btn btn--dark order__checkout" type="submit" data-place-order><span class="btn__txt">Concluir demonstração</span><span class="btn__price" data-total-btn>0,00 €</span><span class="btn__arrow" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M6 14 14 6M7.5 6H14v6.5"/></svg></span></button>
+          <p class="order__rating">Demonstração: nada é cobrado nem enviado.</p>
+        </form>
+
+        <aside class="summary" aria-labelledby="summary-title">
+          <img class="summary__img" src="img/box.webp" alt="Caixa de envio" width="900" height="600">
+          <div class="summary__body">
+            <div class="summary__top"><h2 class="summary__title" id="summary-title">O teu carrinho</h2><a class="summary__edit" href="index.html">Editar</a></div>
+            <ul class="summary__items" data-summary-items></ul>
+            <p class="summary__empty" data-summary-empty hidden>O carrinho está vazio. <a href="index.html#collection">Voltar à loja</a></p>
+            <form class="coupon" data-coupon novalidate><label class="sr" for="c-coupon">Código de desconto</label><input id="c-coupon" placeholder="Código de desconto" autocomplete="off"><button type="submit">Aplicar</button><p class="coupon__msg" data-coupon-msg aria-live="polite"></p></form>
+            <dl class="totals">
+              <div><dt>Subtotal</dt><dd data-sum-sub>0,00 €</dd></div>
+              <div><dt>Envio</dt><dd data-sum-shipping>Grátis</dd></div>
+              <div data-line-discount hidden><dt>Desconto</dt><dd data-sum-discount>− 0,00 €</dd></div>
+              <div class="totals__total"><dt>Total</dt><dd data-sum-total>0,00 €</dd></div>
+            </dl>
+            <p class="summary__inst" data-sum-installments></p>
+          </div>
+        </aside>
+      </div>
+
+      <section class="done" data-done hidden aria-labelledby="done-title" tabindex="-1">
+        <p class="label">Encomenda <span data-done-n></span></p>
+        <h2 class="done__title" id="done-title">Demonstração<br>concluída.</h2>
+        <p class="done__txt">Nada foi cobrado nem enviado.<strong data-done-email hidden></strong></p>
+        <a class="btn" href="index.html"><span class="btn__txt">Voltar à loja</span><span class="btn__arrow" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M6 14 14 6M7.5 6H14v6.5"/></svg></span></a>
+      </section>
+    </div>
+  </main>
+
+</body>
+</html>

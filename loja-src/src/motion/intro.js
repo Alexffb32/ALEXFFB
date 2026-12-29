@@ -9,12 +9,12 @@ import { lock, release } from './scroll.js';
 
 const MIN = 1.3; // s
 const ANG = 7; // band angle in degrees (the doors rotate -ANG: the band rises to the right)
-const DIGITS = 2;
+const DIGITS = 5;
 
 export function intro({ entry }) {
   const html = document.documentElement;
   const el = document.querySelector('[data-intro]');
-  const imgs = [...document.querySelectorAll('.hero__model, .chip__img')];
+  const imgs = [...document.querySelectorAll('.hero__model, .chip__img, .hero__swatches img, .hero__brand img')];
   const load = preload(imgs);
   if (!html.classList.contains('js')) html.classList.remove('opening');
   if (!html.classList.contains('opening')) {
@@ -58,7 +58,7 @@ export function intro({ entry }) {
     tl.addLabel('open', '-=0.06');
     tl.to(top, { y: -half, duration: 1, ease: 'n-io' }, 'open');
     tl.to(bottom, { y: half, duration: 1, ease: 'n-io' }, 'open');
-    tl.add(() => performance.mark('loja-open'), 'open');
+    tl.add(() => performance.mark('nix-open'), 'open');
     tl.add(() => entry(false), 'abre+=0.08');
     tl.add(() => { html.classList.remove('opening'); el.remove(); release(); }, 'abre+=1.05');
   }
@@ -76,6 +76,13 @@ function wheels(root) {
     c.innerHTML = strip;
     root.append(c);
     digits[k] = { el: c, strip: c.firstChild };
+    if (k === 3) {
+      const p = document.createElement('span');
+      p.className = 'odo__dot';
+      p.textContent = '.';
+      root.append(p);
+      digits.dot = p;
+    }
   }
   let last = -1;
   return (v) => {
@@ -94,5 +101,6 @@ function wheels(root) {
       digits[k].strip.style.transform = `translate3d(0, ${(-pos).toFixed(4)}em, 0)`;
       digits[k].el.classList.toggle('is-dim', v < base && k > 0);
     }
+    digits.dot.classList.toggle('is-dim', v < 1000);
   };
 }

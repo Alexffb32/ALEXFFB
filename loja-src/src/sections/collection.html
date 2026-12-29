@@ -1,125 +1,172 @@
-<!-- Coleção (Nix): destaque do pack e os cartões. -->
+<!-- New collection: the featured color (a shortcut to it in the hero) and eight cards. On hover the photo zooms into a
+     detail and the size panel slides up; picking a size adds it and sends the card flying to the bag
+     (motion/collection.js). -->
 <section class="section collection cover" id="collection" aria-labelledby="collection-title">
   <div class="wrap">
     <header class="section__top">
       <h2 class="title" id="collection-title" data-reveal>A coleção</h2>
-      <a class="pill" href="/loja/colecao-completa/" data-swap data-label="Coleção completa">Levar os 4</a>
+      <a class="pill" href="#collection">Ver tudo</a>
     </header>
     <ul class="grid" data-grid>
       <li class="grid__featured">
         <article class="featured">
-          <img class="featured__img" src="/img/featured.webp" alt="Três pessoas de costas com as t-shirts da coleção, à noite, em frente à Faculdade de Ciências" width="1200" height="800" loading="lazy" decoding="async">
+          <img class="featured__img" src="img/featured-chrome.webp" alt="Coleção 01" width="1200" height="800" loading="lazy" decoding="async">
+          <span class="featured__brand" aria-hidden="true"></span>
           <div class="featured__txt">
-            <h3 class="featured__name">Coleção completa</h3>
-            <a class="pill featured__link" href="/loja/colecao-completa/" data-swap data-label="Coleção completa">4 t-shirts <span class="pill__price">54,99 €</span><span class="btn__arrow" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M6 14 14 6M7.5 6H14v6.5"/></svg></span></a>
+            <h3 class="featured__name">AUSC</h3>
+            <a class="pill featured__link" href="product/serac/" data-swap data-label="Coleção 01">Ver a t-shirt <span class="pill__price">17,99 €</span><span class="btn__arrow" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M6 14 14 6M7.5 6H14v6.5"/></svg></span></a>
           </div>
         </article>
       </li>
       <li class="grid__item">
-        <article class="card" data-slug="anti-university-social-club" data-format="tshirt">
+        <article class="card" data-product="serac" data-name="Anti University" data-kind="T-shirt oversized" data-price="17.99" data-img="img/prod-serac.webp" data-bg="#d9dde3">
           <div class="card__photo">
-            <a class="card__link" href="/loja/anti-university-social-club/" data-swap data-label="Anti University Social Club" aria-label="Anti University Social Club, 17,99 €"></a>
-            <img class="card__img" src="/img/prod-anti-university-social-club.webp" alt="T-shirt Anti University Social Club, vista de costas" width="720" height="900" loading="lazy" decoding="async">
+            <a class="card__link" href="product/serac/" data-swap data-label="Anti University" aria-label="Anti University, 17,99 €"></a>
+            <img class="card__img" src="img/prod-serac.webp" alt="Anti University" width="720" height="900" loading="lazy" decoding="async">
             
-            <div class="card__size" role="group" aria-label="Adicionar Anti University Social Club ao carrinho">
-              <p class="card__hint">Adicionar · branca, escolhe o tamanho</p>
-              <div class="card__sizes"><button type="button" data-size="XS">XS</button><button type="button" data-size="S">S</button><button type="button" data-size="M">M</button><button type="button" data-size="L">L</button><button type="button" data-size="XL">XL</button><button type="button" data-size="XXL">XXL</button></div>
+            <button class="fav" type="button" aria-pressed="false" aria-label="Guardar Anti University aos favoritos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.6s-7.2-4.3-7.2-9.4A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7.2 2.2c0 5.1-7.2 9.4-7.2 9.4Z"/></svg></button>
+            <div class="card__size" role="group" aria-label="Guardar Anti University ao carrinho">
+              <p class="card__hint">Adicionar · escolhe o tamanho</p>
+              <div class="card__sizes"><button type="button" data-size="XS">XS</button><button type="button" data-size="S">S</button><button type="button" data-size="M">M</button><button type="button" data-size="L">L</button><button type="button" data-size="XL">XL</button></div>
             </div>
           </div>
           <div class="card__info">
-            <h3 class="card__name">Anti University Social Club</h3><span class="card__price">17,99 €</span>
+            <h3 class="card__name">Anti University</h3><span class="card__price">17,99 €</span>
             <p class="card__type">T-shirt oversized</p>
-            <p class="card__colors"><span class="dot" style="--c:#f5f4ef"></span><span class="dot" style="--c:#0a0a0a"></span><span>2 cores</span></p>
+            <p class="card__colors"><span class="dot" style="--c:#f5f4ef"></span><span class="dot" style="--c:#121418"></span><span>2 cores</span></p>
           </div>
         </article>
       </li>
       <li class="grid__item">
-        <article class="card" data-slug="o-mundo-real" data-format="tshirt">
+        <article class="card" data-product="firn" data-name="Hoodie O Mundo Real" data-kind="Hoodie oversized" data-price="27.99" data-img="img/prod-firn.webp" data-bg="#d9dde3">
           <div class="card__photo">
-            <a class="card__link" href="/loja/o-mundo-real/" data-swap data-label="O Mundo Real" aria-label="O Mundo Real, 17,99 €"></a>
-            <img class="card__img" src="/img/prod-o-mundo-real.webp" alt="T-shirt O Mundo Real, vista de costas" width="720" height="900" loading="lazy" decoding="async">
-            
-            <div class="card__size" role="group" aria-label="Adicionar O Mundo Real ao carrinho">
-              <p class="card__hint">Adicionar · branca, escolhe o tamanho</p>
-              <div class="card__sizes"><button type="button" data-size="XS">XS</button><button type="button" data-size="S">S</button><button type="button" data-size="M">M</button><button type="button" data-size="L">L</button><button type="button" data-size="XL">XL</button><button type="button" data-size="XXL">XXL</button></div>
-            </div>
-          </div>
-          <div class="card__info">
-            <h3 class="card__name">O Mundo Real</h3><span class="card__price">17,99 €</span>
-            <p class="card__type">T-shirt oversized</p>
-            <p class="card__colors"><span class="dot" style="--c:#f5f4ef"></span><span class="dot" style="--c:#0a0a0a"></span><span>2 cores</span></p>
-          </div>
-        </article>
-      </li>
-      <li class="grid__item">
-        <article class="card" data-slug="gente-qualificada" data-format="tshirt">
-          <div class="card__photo">
-            <a class="card__link" href="/loja/gente-qualificada/" data-swap data-label="Gente Qualificada" aria-label="Gente Qualificada, 17,99 €"></a>
-            <img class="card__img" src="/img/prod-gente-qualificada.webp" alt="T-shirt Gente Qualificada, vista de costas" width="720" height="900" loading="lazy" decoding="async">
-            
-            <div class="card__size" role="group" aria-label="Adicionar Gente Qualificada ao carrinho">
-              <p class="card__hint">Adicionar · branca, escolhe o tamanho</p>
-              <div class="card__sizes"><button type="button" data-size="XS">XS</button><button type="button" data-size="S">S</button><button type="button" data-size="M">M</button><button type="button" data-size="L">L</button><button type="button" data-size="XL">XL</button><button type="button" data-size="XXL">XXL</button></div>
-            </div>
-          </div>
-          <div class="card__info">
-            <h3 class="card__name">Gente Qualificada</h3><span class="card__price">17,99 €</span>
-            <p class="card__type">T-shirt oversized</p>
-            <p class="card__colors"><span class="dot" style="--c:#f5f4ef"></span><span class="dot" style="--c:#0a0a0a"></span><span>2 cores</span></p>
-          </div>
-        </article>
-      </li>
-      <li class="grid__item">
-        <article class="card" data-slug="no-degree-required" data-format="tshirt">
-          <div class="card__photo">
-            <a class="card__link" href="/loja/no-degree-required/" data-swap data-label="No Degree Required" aria-label="No Degree Required, 17,99 €"></a>
-            <img class="card__img" src="/img/prod-no-degree-required.webp" alt="T-shirt No Degree Required, vista de costas" width="720" height="900" loading="lazy" decoding="async">
-            
-            <div class="card__size" role="group" aria-label="Adicionar No Degree Required ao carrinho">
-              <p class="card__hint">Adicionar · branca, escolhe o tamanho</p>
-              <div class="card__sizes"><button type="button" data-size="XS">XS</button><button type="button" data-size="S">S</button><button type="button" data-size="M">M</button><button type="button" data-size="L">L</button><button type="button" data-size="XL">XL</button><button type="button" data-size="XXL">XXL</button></div>
-            </div>
-          </div>
-          <div class="card__info">
-            <h3 class="card__name">No Degree Required</h3><span class="card__price">17,99 €</span>
-            <p class="card__type">T-shirt oversized</p>
-            <p class="card__colors"><span class="dot" style="--c:#f5f4ef"></span><span class="dot" style="--c:#0a0a0a"></span><span>2 cores</span></p>
-          </div>
-        </article>
-      </li>
-      <li class="grid__item">
-        <article class="card" data-slug="anti-university-social-club" data-format="combo">
-          <div class="card__photo">
-            <a class="card__link" href="/loja/anti-university-social-club/" data-swap data-label="Combo Anti University" aria-label="Combo Anti University, 36,99 €"></a>
-            <img class="card__img" src="/img/prod-anti-university-social-club.webp" alt="T-shirt Combo Anti University, vista de costas" width="720" height="900" loading="lazy" decoding="async">
-            <span class="badge">Combo</span>
-            <div class="card__size" role="group" aria-label="Adicionar Combo Anti University ao carrinho">
-              <p class="card__hint">Adicionar · branco, escolhe o tamanho</p>
-              <div class="card__sizes"><button type="button" data-size="XS">XS</button><button type="button" data-size="S">S</button><button type="button" data-size="M">M</button><button type="button" data-size="L">L</button><button type="button" data-size="XL">XL</button><button type="button" data-size="XXL">XXL</button></div>
-            </div>
-          </div>
-          <div class="card__info">
-            <h3 class="card__name">Combo Anti University</h3><span class="card__price">36,99 €</span>
-            <p class="card__type">Hoodie + T-shirt</p>
-            <p class="card__colors"><span class="dot" style="--c:#f5f4ef"></span><span class="dot" style="--c:#0a0a0a"></span><span>2 cores</span></p>
-          </div>
-        </article>
-      </li>
-      <li class="grid__item">
-        <article class="card" data-slug="o-mundo-real" data-format="hoodie">
-          <div class="card__photo">
-            <a class="card__link" href="/loja/o-mundo-real/" data-swap data-label="Hoodie O Mundo Real" aria-label="Hoodie O Mundo Real, 27,99 €"></a>
-            <img class="card__img" src="/img/prod-o-mundo-real.webp" alt="T-shirt Hoodie O Mundo Real, vista de costas" width="720" height="900" loading="lazy" decoding="async">
-            <span class="badge">Hoodie</span>
-            <div class="card__size" role="group" aria-label="Adicionar Hoodie O Mundo Real ao carrinho">
-              <p class="card__hint">Adicionar · branca, escolhe o tamanho</p>
-              <div class="card__sizes"><button type="button" data-size="XS">XS</button><button type="button" data-size="S">S</button><button type="button" data-size="M">M</button><button type="button" data-size="L">L</button><button type="button" data-size="XL">XL</button><button type="button" data-size="XXL">XXL</button></div>
+            <a class="card__link" href="product/firn/" data-swap data-label="Hoodie O Mundo Real" aria-label="Hoodie O Mundo Real, 27,99 €"></a>
+            <img class="card__img" src="img/prod-firn.webp" alt="Hoodie O Mundo Real" width="720" height="900" loading="lazy" decoding="async">
+            <span class="badge">Novo</span>
+            <button class="fav" type="button" aria-pressed="false" aria-label="Guardar Hoodie O Mundo Real aos favoritos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.6s-7.2-4.3-7.2-9.4A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7.2 2.2c0 5.1-7.2 9.4-7.2 9.4Z"/></svg></button>
+            <div class="card__size" role="group" aria-label="Guardar Hoodie O Mundo Real ao carrinho">
+              <p class="card__hint">Adicionar · escolhe o tamanho</p>
+              <div class="card__sizes"><button type="button" data-size="XS">XS</button><button type="button" data-size="S">S</button><button type="button" data-size="M">M</button><button type="button" data-size="L">L</button><button type="button" data-size="XL">XL</button></div>
             </div>
           </div>
           <div class="card__info">
             <h3 class="card__name">Hoodie O Mundo Real</h3><span class="card__price">27,99 €</span>
             <p class="card__type">Hoodie oversized</p>
-            <p class="card__colors"><span class="dot" style="--c:#f5f4ef"></span><span class="dot" style="--c:#0a0a0a"></span><span>2 cores</span></p>
+            <p class="card__colors"><span class="dot" style="--c:#f5f4ef"></span><span class="dot" style="--c:#121418"></span><span>2 cores</span></p>
+          </div>
+        </article>
+      </li>
+      <li class="grid__item">
+        <article class="card" data-product="blizzard" data-name="Hoodie No Degree" data-kind="Hoodie oversized" data-price="27.99" data-img="img/prod-blizzard.webp" data-bg="#d9dde3">
+          <div class="card__photo">
+            <a class="card__link" href="product/blizzard/" data-swap data-label="Hoodie No Degree" aria-label="Hoodie No Degree, 27,99 €"></a>
+            <img class="card__img" src="img/prod-blizzard.webp" alt="Hoodie No Degree" width="720" height="900" loading="lazy" decoding="async">
+            
+            <button class="fav" type="button" aria-pressed="false" aria-label="Guardar Hoodie No Degree aos favoritos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.6s-7.2-4.3-7.2-9.4A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7.2 2.2c0 5.1-7.2 9.4-7.2 9.4Z"/></svg></button>
+            <div class="card__size" role="group" aria-label="Guardar Hoodie No Degree ao carrinho">
+              <p class="card__hint">Adicionar · escolhe o tamanho</p>
+              <div class="card__sizes"><button type="button" data-size="XS">XS</button><button type="button" data-size="S">S</button><button type="button" data-size="M">M</button><button type="button" data-size="L">L</button><button type="button" data-size="XL">XL</button></div>
+            </div>
+          </div>
+          <div class="card__info">
+            <h3 class="card__name">Hoodie No Degree</h3><span class="card__price">27,99 €</span>
+            <p class="card__type">Hoodie oversized</p>
+            <p class="card__colors"><span class="dot" style="--c:#f5f4ef"></span><span class="dot" style="--c:#121418"></span><span>2 cores</span></p>
+          </div>
+        </article>
+      </li>
+      <li class="grid__item">
+        <article class="card" data-product="cornice" data-name="Hoodie Gente Qualificada" data-kind="Hoodie oversized" data-price="27.99" data-img="img/prod-cornice.webp" data-bg="#d9dde3">
+          <div class="card__photo">
+            <a class="card__link" href="product/cornice/" data-swap data-label="Hoodie Gente Qualificada" aria-label="Hoodie Gente Qualificada, 27,99 €"></a>
+            <img class="card__img" src="img/prod-cornice.webp" alt="Hoodie Gente Qualificada" width="720" height="900" loading="lazy" decoding="async">
+            <span class="badge">Novo</span>
+            <button class="fav" type="button" aria-pressed="false" aria-label="Guardar Hoodie Gente Qualificada aos favoritos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.6s-7.2-4.3-7.2-9.4A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7.2 2.2c0 5.1-7.2 9.4-7.2 9.4Z"/></svg></button>
+            <div class="card__size" role="group" aria-label="Guardar Hoodie Gente Qualificada ao carrinho">
+              <p class="card__hint">Adicionar · escolhe o tamanho</p>
+              <div class="card__sizes"><button type="button" data-size="XS">XS</button><button type="button" data-size="S">S</button><button type="button" data-size="M">M</button><button type="button" data-size="L">L</button><button type="button" data-size="XL">XL</button></div>
+            </div>
+          </div>
+          <div class="card__info">
+            <h3 class="card__name">Hoodie Gente Qualificada</h3><span class="card__price">27,99 €</span>
+            <p class="card__type">Hoodie oversized</p>
+            <p class="card__colors"><span class="dot" style="--c:#f5f4ef"></span><span class="dot" style="--c:#121418"></span><span>2 cores</span></p>
+          </div>
+        </article>
+      </li>
+      <li class="grid__item">
+        <article class="card" data-product="ridge" data-name="Hoodie Anti University" data-kind="Hoodie oversized" data-price="27.99" data-img="img/prod-ridge.webp" data-bg="#d9dde3">
+          <div class="card__photo">
+            <a class="card__link" href="product/ridge/" data-swap data-label="Hoodie Anti University" aria-label="Hoodie Anti University, 27,99 €"></a>
+            <img class="card__img" src="img/prod-ridge.webp" alt="Hoodie Anti University" width="720" height="900" loading="lazy" decoding="async">
+            
+            <button class="fav" type="button" aria-pressed="false" aria-label="Guardar Hoodie Anti University aos favoritos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.6s-7.2-4.3-7.2-9.4A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7.2 2.2c0 5.1-7.2 9.4-7.2 9.4Z"/></svg></button>
+            <div class="card__size" role="group" aria-label="Guardar Hoodie Anti University ao carrinho">
+              <p class="card__hint">Adicionar · escolhe o tamanho</p>
+              <div class="card__sizes"><button type="button" data-size="XS">XS</button><button type="button" data-size="S">S</button><button type="button" data-size="M">M</button><button type="button" data-size="L">L</button><button type="button" data-size="XL">XL</button></div>
+            </div>
+          </div>
+          <div class="card__info">
+            <h3 class="card__name">Hoodie Anti University</h3><span class="card__price">27,99 €</span>
+            <p class="card__type">Hoodie oversized</p>
+            <p class="card__colors"><span class="dot" style="--c:#f5f4ef"></span><span class="dot" style="--c:#121418"></span><span>2 cores</span></p>
+          </div>
+        </article>
+      </li>
+      <li class="grid__item">
+        <article class="card" data-product="couloir" data-name="Combo Anti University" data-kind="Hoodie + T-shirt" data-price="36.99" data-img="img/prod-couloir.webp" data-bg="#d9dde3">
+          <div class="card__photo">
+            <a class="card__link" href="product/couloir/" data-swap data-label="Combo Anti University" aria-label="Combo Anti University, 36,99 €"></a>
+            <img class="card__img" src="img/prod-couloir.webp" alt="Combo Anti University" width="720" height="900" loading="lazy" decoding="async">
+            
+            <button class="fav" type="button" aria-pressed="false" aria-label="Guardar Combo Anti University aos favoritos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.6s-7.2-4.3-7.2-9.4A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7.2 2.2c0 5.1-7.2 9.4-7.2 9.4Z"/></svg></button>
+            <div class="card__size" role="group" aria-label="Guardar Combo Anti University ao carrinho">
+              <p class="card__hint">Adicionar · escolhe o tamanho</p>
+              <div class="card__sizes"><button type="button" data-size="XS">XS</button><button type="button" data-size="S">S</button><button type="button" data-size="M">M</button><button type="button" data-size="L">L</button><button type="button" data-size="XL">XL</button></div>
+            </div>
+          </div>
+          <div class="card__info">
+            <h3 class="card__name">Combo Anti University</h3><span class="card__price">36,99 €</span>
+            <p class="card__type">Hoodie + T-shirt</p>
+            <p class="card__colors"><span class="dot" style="--c:#f5f4ef"></span><span class="dot" style="--c:#121418"></span><span>2 cores</span></p>
+          </div>
+        </article>
+      </li>
+      <li class="grid__item">
+        <article class="card" data-product="plateau" data-name="Combo O Mundo Real" data-kind="Hoodie + T-shirt" data-price="36.99" data-img="img/prod-plateau.webp" data-bg="#d9dde3">
+          <div class="card__photo">
+            <a class="card__link" href="product/plateau/" data-swap data-label="Combo O Mundo Real" aria-label="Combo O Mundo Real, 36,99 €"></a>
+            <img class="card__img" src="img/prod-plateau.webp" alt="Combo O Mundo Real" width="720" height="900" loading="lazy" decoding="async">
+            <span class="badge">Novo</span>
+            <button class="fav" type="button" aria-pressed="false" aria-label="Guardar Combo O Mundo Real aos favoritos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.6s-7.2-4.3-7.2-9.4A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7.2 2.2c0 5.1-7.2 9.4-7.2 9.4Z"/></svg></button>
+            <div class="card__size" role="group" aria-label="Guardar Combo O Mundo Real ao carrinho">
+              <p class="card__hint">Adicionar · escolhe o tamanho</p>
+              <div class="card__sizes"><button type="button" data-size="XS">XS</button><button type="button" data-size="S">S</button><button type="button" data-size="M">M</button><button type="button" data-size="L">L</button><button type="button" data-size="XL">XL</button></div>
+            </div>
+          </div>
+          <div class="card__info">
+            <h3 class="card__name">Combo O Mundo Real</h3><span class="card__price">36,99 €</span>
+            <p class="card__type">Hoodie + T-shirt</p>
+            <p class="card__colors"><span class="dot" style="--c:#f5f4ef"></span><span class="dot" style="--c:#121418"></span><span>2 cores</span></p>
+          </div>
+        </article>
+      </li>
+      <li class="grid__item">
+        <article class="card" data-product="zero" data-name="Coleção Completa" data-kind="4 t-shirts" data-price="54.99" data-img="img/prod-zero.webp" data-bg="#d9dde3">
+          <div class="card__photo">
+            <a class="card__link" href="product/zero/" data-swap data-label="Coleção Completa" aria-label="Coleção Completa, 54,99 €"></a>
+            <img class="card__img" src="img/prod-zero.webp" alt="Coleção Completa" width="720" height="900" loading="lazy" decoding="async">
+            
+            <button class="fav" type="button" aria-pressed="false" aria-label="Guardar Coleção Completa aos favoritos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.6s-7.2-4.3-7.2-9.4A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7.2 2.2c0 5.1-7.2 9.4-7.2 9.4Z"/></svg></button>
+            <div class="card__size" role="group" aria-label="Guardar Coleção Completa ao carrinho">
+              <p class="card__hint">Adicionar · escolhe o tamanho</p>
+              <div class="card__sizes"><button type="button" data-size="XS">XS</button><button type="button" data-size="S">S</button><button type="button" data-size="M">M</button><button type="button" data-size="L">L</button><button type="button" data-size="XL">XL</button></div>
+            </div>
+          </div>
+          <div class="card__info">
+            <h3 class="card__name">Coleção Completa</h3><span class="card__price">54,99 €</span>
+            <p class="card__type">4 t-shirts</p>
+            <p class="card__colors"><span class="dot" style="--c:#f5f4ef"></span><span class="dot" style="--c:#121418"></span><span>2 cores</span></p>
           </div>
         </article>
       </li>

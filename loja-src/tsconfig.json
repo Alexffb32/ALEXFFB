@@ -1,1 +1,0 @@
-{ "compilerOptions": { "jsx": "react-jsx", "strict": true, "noEmit": true, "module": "esnext", "moduleResolution": "bundler", "target": "es2022" }, "include": ["src", "components"] }

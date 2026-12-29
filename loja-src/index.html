@@ -3,27 +3,33 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <!-- @seo home -->
-  <meta name="theme-color" content="#dcd9d2">
+  <title>Merch Anti University Social Club — Alexandre Bento</title>
+  <link rel="canonical" href="https://alexffb.com/loja/">
+  <meta name="description" content="A primeira coleção de merch do Alexandre Bento: t-shirts e hoodies oversized para quem constrói o próprio caminho. Portes grátis para Portugal Continental.">
+  <meta name="theme-color" content="#dcdfe3">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <!-- first paint: the background already in the hero color and the intro (logo and altitude) in place. The site stylesheet comes in a
        <link> (it holds the paint until it arrives), never through the JS. What enters on a step only hides once the JS is up
        (.js class); if it doesn't load within 4 s, the lock drops and the page shows in full. -->
   <script>
     (function () {
       var d = document.documentElement, q = new URLSearchParams(location.search);
+      if (!/(\/|\.html)$/.test(location.pathname)) history.replaceState(null, '', location.pathname + '/' + location.search + location.hash);
       d.classList.add('js');
+      var theme = q.get('theme');
+      if (theme && /^(graphite|night)$/.test(theme)) d.dataset.theme = theme;
       if (q.has('ready')) d.classList.add('ready');
       // coming back from another page through the transition: no intro, the transition screen slides up
-      try { if (sessionStorage.getItem('loja-transition')) { d.classList.add('arriving', 'ready'); sessionStorage.removeItem('loja-transition'); } } catch (e) {}
+      try { if (sessionStorage.getItem('nix-transition')) { d.classList.add('arriving', 'ready'); sessionStorage.removeItem('nix-transition'); } } catch (e) {}
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('reduced');
       if (matchMedia('(hover: none)').matches) d.classList.add('touch');
       // opening: the intro is on screen and the hero waits hidden (motion/intro.js removes the class at the end)
       if (!d.classList.contains('ready') && !d.classList.contains('reduced')) d.classList.add('opening');
-      setTimeout(function () { if (!window.__lojaAlive) d.classList.remove('js', 'opening'); }, 4000);
+      setTimeout(function () { if (!window.__nixAlive) d.classList.remove('js', 'opening'); }, 4000);
     })();
   </script>
   <style>
-    html { background: #dcd9d2; color: #121418; }
+    html { background: #dcdfe3; color: #121418; }
     html.arriving { background: #3b4454; }
     body { margin: 0; }
     html:not(.settled) *, html:not(.settled) *::before, html:not(.settled) *::after { transition: none !important; }
@@ -31,8 +37,6 @@
   <link rel="preload" href="/node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/src/styles/site.css">
-  <script vite-ignore src="/assets/shop-catalog.js"></script>
-  <script vite-ignore src="/assets/shop-cart-core.js"></script>
 </head>
 <body>
   <a class="skip" href="#collection">Saltar para o conteúdo</a>
@@ -48,8 +52,6 @@
 
     <!-- @section numbers -->
 
-    <!-- @section story -->
-
     <!-- @section mountain -->
 
     <!-- @section climb -->
@@ -60,8 +62,9 @@
 
     <!-- @section lookbook -->
 
-    <!-- @section drop -->
+    <!-- @section reviews -->
 
+    <!-- @section drop -->
   </main>
 
   <!-- @section footer -->
@@ -70,10 +73,9 @@
 
   <div class="transition" data-transition aria-hidden="true">
     <!-- @svg logo transition__logo -->
-    <p class="transition__txt">Loja</p>
+    <p class="transition__txt">Carrinho</p>
   </div>
 
-  <script vite-ignore src="/assets/shop-story-stats.js" defer></script>
   <script type="module" src="/src/main.js"></script>
 </body>
 </html>
