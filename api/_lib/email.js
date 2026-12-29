@@ -8,7 +8,7 @@ const CONFIRMATION_COPY = {
   newsletter: {
     subject: "Estás na newsletter!",
     html: (firstName) =>
-      `<p>Olá ${escapeHtml(firstName)},</p><p>Obrigado por entrares na newsletter. Aviso-te por aqui sempre que houver novidades — Merch, Comunidade, Produtos Digitais, Apps & Software, ou o que vier a seguir.</p><p>Alexandre Bento</p>`,
+      `<p>Olá ${escapeHtml(firstName)},</p><p>Obrigado por entrares na newsletter. Aviso-te por aqui sempre que houver novidades — Merch, Comunidade, Produtos Digitais, Apps & Software, ou o que vier a seguir.</p><p>Alexandre Bento</p><p style="font-size:12px;color:#777">Recebes este email porque te inscreveste em alexffb.com/newsletter. Para cancelar, responde com "Cancelar" ou escreve para contacto@alexffb.com.</p>`,
   },
 };
 
@@ -51,6 +51,8 @@ async function subscribeToWaitlist({ name, email, list }) {
   await resend.emails.send({
     from: fromEmail,
     to: email,
+    replyTo: "contacto@alexffb.com",
+    headers: { "List-Unsubscribe": "<mailto:contacto@alexffb.com?subject=Cancelar>" },
     subject: copy.subject,
     html: copy.html(firstName || "aí"),
   });
