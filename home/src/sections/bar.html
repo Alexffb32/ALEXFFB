@@ -1,0 +1,22 @@
+<!-- Agents bar: fixed at the bottom. Scanning → count of built layers; Tour scrolls the page by itself, building
+     each section; speed cycles between 1×, 2× and 4×; the last button rebuilds everything. -->
+<div class="bar" data-state="scanning" role="group" aria-label="Agentes a montar a página">
+  <div class="bar__scan" aria-hidden="true">
+    <span>A analisar a página…</span>
+    <i class="bar__rail"><i></i></i>
+  </div>
+  <div class="bar__info">
+    <span class="bar__avatars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+    <span class="bar__agents"><b>18</b> agentes</span>
+    <span class="bar__layers"><b class="bar__done">0</b> / <span class="bar__total">0</span><span class="bar__word"> camadas</span></span>
+    <span class="bar__end"><span class="bar__word">Feito por </span><b class="bar__end-n">18</b> agentes em <b class="bar__end-t">0 s</b></span>
+    <i class="bar__rail bar__progress" aria-hidden="true"><i></i></i>
+  </div>
+  <span class="bar__actions">
+    <button class="bar__btn bar__tour" type="button" aria-pressed="false">Tour</button>
+    <button class="bar__btn bar__vel" type="button" aria-label="Velocidade dos agentes: 1×">1×</button>
+    <button class="bar__btn bar__redo" type="button" aria-label="Reconstruir a página">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15.6 10.4a5.6 5.6 0 1 1-1.7-4.6" /><path d="M14.4 2.9v3.4H11" /></svg>
+    </button>
+  </span>
+</div>

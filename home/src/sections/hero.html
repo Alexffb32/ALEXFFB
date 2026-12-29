@@ -1,0 +1,52 @@
+<!-- Hero (one screen, scene scale). Each block with data-layer is a layer the agents build: frame (the background),
+     title, text (typed), block (a box that appears; if it has layers inside, only its background and border) and photo.
+     data-part splits the hero into separate builds on mobile, where it is more than one screen tall. -->
+<section class="hero" id="top" data-assembly="hero">
+  <div class="hero__frame" data-layer="frame" aria-hidden="true"></div>
+
+  <div class="hero__a" data-part>
+    <p class="hero__paper">
+      <span class="hero__paper-1" data-layer="text">Empreendedor</span>
+      <span class="hero__paper-2" data-layer="text">Negócios · Projetos</span>
+    </p>
+    <p class="hero__status" data-layer="text"><i class="point" aria-hidden="true"></i>Aberto a parcerias</p>
+
+    <p class="hero__title" data-layer="title" aria-hidden="true"><span>PORTEFÓLIO</span></p>
+
+    <figure class="hero__photo">
+      <span class="hero__portrait" data-layer="photo" data-adjust="96,-34"><img src="/img/home/alex.webp" width="900" height="1078" alt="Alexandre Bento de fato escuro e óculos de sol" fetchpriority="high" decoding="async" /></span>
+    </figure>
+
+    <div class="hero__left">
+      <h1 class="hero__who">
+        <span class="hero__hello" data-layer="text">Olá, sou o</span>
+        <span class="hero__name" data-layer="text">ALEX<span class="pq">.</span></span>
+      </h1>
+      <p class="hero__role" data-layer="text">Empreendedor<br />aos 18</p>
+      <p class="hero__text" data-layer="text">Disciplina todos os dias, no ginásio, no desporto e no trabalho. Co-fundei a Layout Agency aos 16 e escolhi não ir para a universidade.</p>
+      <a class="hero__button sel" href="#projects" data-layer="block"><span data-layer="text"><span>Ver projetos</span><svg class="ico" aria-hidden="true"><use href="#u-down"/></svg></span></a>
+      <p class="hero__local" data-layer="text"><svg class="ico" aria-hidden="true"><use href="#u-local"/></svg><span>Portugal · Europa</span></p>
+    </div>
+  </div>
+
+  <div class="hero__dir" data-part>
+    <p class="hero__motto">
+      <span class="hero__aster ring" data-layer="block" aria-hidden="true"><svg class="ico"><use href="#u-aster"/></svg></span>
+      <span data-layer="text">Sem diploma.<br />Com trabalho.</span>
+    </p>
+    <ul class="hero__numbers" data-duplicate>
+      <li><strong data-layer="text">16</strong><span data-layer="text">Anos na primeira<br />empresa</span></li>
+      <li><strong data-layer="text">10k<span class="more">+</span></strong><span data-layer="text">Euros de receita<br />antes dos 18</span></li>
+      <li><a class="hero__num-link sel" href="/loja/"><strong data-layer="text">18</strong><span data-layer="text">De média no<br />secundário<svg class="ico" aria-hidden="true"><use href="#u-ne"/></svg></span></a></li>
+    </ul>
+  </div>
+
+  <div class="hero__pe" data-part>
+    <a class="hero__case sel" href="/loja/">
+      <span class="hero__play ring" data-layer="block" aria-hidden="true"><svg class="ico"><use href="#u-play"/></svg></span>
+      <span data-layer="text">Ver a minha loja</span>
+      <span class="hero__case-type" data-layer="text">Anti University Social Club</span>
+    </a>
+    <p class="hero__years" data-layer="text">Projetos selecionados</p>
+  </div>
+</section>

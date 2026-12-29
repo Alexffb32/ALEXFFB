@@ -1,0 +1,251 @@
+/* 04 Contact: the closer. Call to action, channels and the tilted replay card; accordion form; footer. */
+.contact { padding-bottom: 0; overflow: clip; }
+.contact__frame { position: absolute; inset: 0; pointer-events: none; }
+.contact__frame::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 40% 50% at 8% 18%, rgba(120, 30, 18, 0.22), transparent 70%),
+    radial-gradient(ellipse 36% 46% at 86% 52%, rgba(150, 24, 14, 0.14), transparent 70%);
+  transition: opacity 1s var(--ease);
+}
+.contact .section__inside { position: relative; }
+.contact__grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1fr 0.95fr;
+  gap: calc(56 * var(--su));
+  align-items: center;
+}
+.contact__title { font-size: var(--s-finale); line-height: 0.95; }
+.contact__title span { white-space: nowrap; }
+.contact__text {
+  margin-top: calc(28 * var(--su));
+  max-width: 400px;
+  font: 400 var(--s-body) / 1.65 var(--sans);
+  color: var(--text-2);
+}
+.contact__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: calc(36 * var(--su));
+  font: 600 14px / 1 var(--sans);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--red-text);
+  transition: scale 0.14s var(--ease);
+}
+.contact__cta .ring { width: 54px; height: 54px; }
+.contact__cta:active { scale: 0.97; }
+@media (hover: hover) and (pointer: fine) {
+  html:not(.scrolling) .contact__cta:hover .ring { background-color: var(--red); color: var(--white); }
+}
+
+.contact__channels li { border-bottom: 1px solid var(--wire-strong); }
+.channel {
+  display: grid;
+  grid-template-columns: 46px 1fr 20px;
+  column-gap: 20px;
+  align-items: center;
+  padding: 13px 0;
+}
+.channel__txt span {
+  display: block;
+  font: 500 12px / 1.3 var(--sans);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+.channel__txt strong { display: block; margin-top: 4px; font: 500 18px / 1.3 var(--sans); letter-spacing: -0.01em; }
+.channel__arrow { width: 18px; height: 18px; color: var(--text-2); transition: translate 0.25s var(--ease), color var(--t-micro) var(--ease); }
+a.channel:focus-visible { outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) {
+  html:not(.scrolling) a.channel:hover .ring { background-color: var(--red); color: var(--white); }
+  html:not(.scrolling) a.channel:hover .channel__arrow { translate: 3px -3px; color: var(--text); }
+}
+
+/* replay card: tilted, like a loose cover on a table; the play button rebuilds the page */
+.replay { justify-self: end; width: 100%; max-width: 380px; margin-right: 14px; rotate: 4deg; } /* tilted, does not go past the container edge */
+.replay__card {
+  position: relative;
+  aspect-ratio: 1.3;
+  padding: 24px;
+  border: 3px solid #2d2828;
+  background: linear-gradient(160deg, #181414, #0f0c0c);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+}
+.replay__brand,
+.replay__type {
+  position: absolute;
+  top: 22px;
+  font: 600 13px / 1 var(--sans);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.replay__brand { left: 24px; }
+.replay__type { right: 24px; color: var(--text-2); }
+.replay__large {
+  position: absolute;
+  left: 24px;
+  top: 27%;
+  font: 400 58px / 0.92 var(--display);
+  text-transform: uppercase;
+  rotate: -2deg;
+}
+.replay__play {
+  position: absolute;
+  right: 22px;
+  bottom: 22px;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background-color: var(--red);
+  color: var(--white);
+  box-shadow: 0 8px 24px rgba(232, 38, 28, 0.35);
+  transition: scale 0.2s var(--ease), background-color var(--t-micro) var(--ease);
+}
+.replay__play svg { width: 26px; height: 26px; translate: 2px 0; }
+.replay__play:active { scale: 0.94; }
+.replay__play:focus-visible { outline: 2px solid var(--sel); outline-offset: 4px; }
+@media (hover: hover) and (pointer: fine) {
+  html:not(.scrolling) .replay__play:hover { scale: 1.07; background-color: #ff3a2e; }
+}
+/* without the agents (NO_AGENTS in index.html, or reduced motion) there is nothing to rebuild: the card swaps the replay
+   for the made-to-measure site, and the play becomes the arrow to the projects */
+html:not(.without-agents) .replay [data-without-agents],
+html.without-agents .replay [data-with-agents] { display: none; }
+.replay__caption {
+  margin-top: 16px;
+  text-align: right;
+  font: 500 13px / 1 var(--sans);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+
+/* accordion form */
+.form {
+  margin-top: calc(48 * var(--su));
+  border-top: 1px solid var(--wire-strong);
+  border-bottom: 1px solid var(--wire-strong);
+}
+.form__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 0;
+  font: 500 18px / 1 var(--sans);
+  cursor: pointer;
+  list-style: none;
+}
+.form__head::-webkit-details-marker { display: none; }
+.form__body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px 32px;
+  padding: 4px 0 34px;
+  animation: enter 0.35s var(--ease);
+}
+.form__body label span {
+  display: block;
+  font: 500 12px / 1 var(--sans);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+.form__body input,
+.form__body textarea {
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px 0 12px;
+  border: 0;
+  border-bottom: 1px solid var(--wire-strong);
+  background: none;
+  font: 400 17px / 1.4 var(--sans);
+  color: var(--text);
+  resize: vertical;
+  transition: border-color var(--t-micro) var(--ease);
+}
+.form__body input:focus,
+.form__body textarea:focus { border-color: var(--red); outline: none; }
+.form__wide { grid-column: 1 / -1; }
+.form__send {
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+  justify-self: start;
+  height: 52px;
+  padding: 0 24px;
+  background-color: var(--red);
+  font: 600 16px / 1 var(--sans);
+  color: var(--white);
+  transition: background-color var(--t-micro) var(--ease), scale 0.14s var(--ease);
+}
+.form__send svg { width: 18px; height: 18px; }
+.form__send:active { scale: 0.97; }
+@media (hover: hover) and (pointer: fine) {
+  .form__send:hover { background-color: #ff3a2e; }
+}
+
+/* footer */
+.footer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  max-width: var(--s-width);
+  margin: calc(64 * var(--su)) auto 0;
+  padding: 28px 0 110px;
+}
+.footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 100vw;
+  height: 1px;
+  translate: -50% 0;
+  background: var(--wire);
+}
+.footer__brand { font: 400 28px / 1 var(--display); }
+.footer__text {
+  font: 500 13px / 1.4 var(--sans);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+.footer__links { display: flex; gap: 14px; }
+.footer__links a { display: grid; place-items: center; width: 44px; height: 44px; color: var(--text-2); transition: color var(--t-micro) var(--ease); }
+.footer__links svg { width: 21px; height: 21px; }
+@media (hover: hover) and (pointer: fine) {
+  html:not(.scrolling) .footer__links a:hover { color: var(--text); }
+}
+
+@media (max-width: 960px) and (min-width: 761px) {
+  .contact__grid { grid-template-columns: 1fr 1fr; }
+  .replay { grid-column: 1 / -1; justify-self: center; }
+}
+@media (max-width: 760px) {
+  .contact__grid { grid-template-columns: 1fr; gap: 44px; }
+  .contact__text { font-size: 16px; }
+  .channel__txt strong { font-size: 17px; }
+  .replay { justify-self: center; max-width: 330px; rotate: 3deg; }
+  .replay__large { font-size: 54px; }
+  .form__body { grid-template-columns: 1fr; }
+  .form__send { justify-self: stretch; justify-content: space-between; }
+  .footer { flex-direction: column; align-items: flex-start; padding-bottom: 110px; }
+}
+.contact__title > span { display: inline-block; } /* the agent drags the first line (transform does not apply to inline) */
+
+.form__consent { display: flex; flex-direction: row; align-items: center; gap: 12px; min-height: 44px; }
+.form__consent input { width: 20px; height: 20px; min-height: 0; flex: none; accent-color: var(--red); }
+.form__consent a { color: var(--text); }
+.form__trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.form__status { margin: 0; min-height: 1.4em; color: var(--text-2); }
+.footer__legal { display: flex; flex-wrap: wrap; gap: 0 20px; width: 100%; justify-content: center; }
+.footer__legal a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text-3); font-size: 13px; text-decoration: none; }
+.footer__legal a:hover { color: var(--text); }

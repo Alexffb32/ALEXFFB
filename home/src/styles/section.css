@@ -1,0 +1,125 @@
+/* Sections below the hero: site scale (--su), a 1200 container, edge-to-edge rule between sections, the same
+   header (gray "01 / ..." label + title) and the same small pieces. */
+.section {
+  position: relative;
+  padding: var(--s-slack) var(--s-margin);
+  border-top: 1px solid var(--wire);
+  scroll-margin-top: 0;
+}
+.section__inside {
+  max-width: var(--s-width);
+  margin: 0 auto;
+}
+.section__label {
+  display: block;
+  font: 700 var(--s-label) / 1.3 var(--sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+.section__top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+/* two titles: condensed (Anton) and tight grotesque (Manrope); the last line or word in red */
+.title-cond {
+  margin-top: calc(18 * var(--su));
+  font: 400 var(--s-h2) / 0.98 var(--display);
+  text-transform: uppercase;
+  color: var(--text);
+}
+.title-grot {
+  margin-top: calc(16 * var(--su));
+  font: 800 var(--s-h2-grot) / 1 var(--sans);
+  letter-spacing: -0.06em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+.red { color: var(--red-text); }
+.pq { color: var(--red); }   /* the square period in red */
+
+/* uppercase link with arrow */
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 44px;
+  padding: 6px 0;
+  font: 600 14px / 1 var(--sans);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--text);
+  white-space: nowrap;
+}
+.link-arrow svg { width: 18px; height: 18px; transition: translate 0.2s var(--ease); }
+@media (hover: hover) and (pointer: fine) {
+  html:not(.scrolling) .link-arrow:hover svg { translate: 4px 0; }
+}
+
+/* arrows and stroke icons (drawn here) */
+.ico { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* tabs with red underline (project filter) */
+.tabs {
+  display: flex;
+  align-items: stretch;
+  gap: calc(8 * var(--su));
+}
+.tab {
+  position: relative;
+  padding: 18px 18px 17px;
+  font: 500 16px / 1 var(--sans);
+  color: var(--text-2);
+  transition: color var(--t-micro) var(--ease), scale 0.14s var(--ease);
+}
+.tab::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 3px;
+  background: var(--red);
+  scale: 0 1;
+  transition: scale 0.3s var(--ease);
+}
+.tab[aria-pressed='true'] { color: var(--text); }
+.tab[aria-pressed='true']::after { scale: 1 1; }
+.tab:active { scale: 0.96; }
+.tab:focus-visible { outline: 2px solid var(--sel); outline-offset: -4px; }
+@media (hover: hover) and (pointer: fine) {
+  html:not(.scrolling) .tab:not([aria-pressed='true']):hover { color: var(--text); }
+}
+
+/* tags in a thin-rule box */
+.tags { display: flex; flex-wrap: wrap; gap: 10px; }
+.tags li {
+  padding: 9px 13px;
+  border: 1px solid var(--wire-strong);
+  font: 500 14px / 1 var(--sans);
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
+/* icon in a red ring (contact, play button) */
+.ring {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1.5px solid var(--red);
+  border-radius: 50%;
+  color: var(--red-text);
+  transition: background-color var(--t-micro) var(--ease), color var(--t-micro) var(--ease);
+}
+.ring svg { width: 19px; height: 19px; }
+
+@media (max-width: 760px) {
+  .section__top { flex-direction: column; align-items: flex-start; }
+  .title-cond { margin-top: 14px; }
+  .tab { padding: 16px 12px 15px; font-size: 15px; }
+}
