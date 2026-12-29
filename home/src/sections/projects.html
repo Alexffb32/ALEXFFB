@@ -64,4 +64,57 @@
     </ul>
     <p class="projects__empty" hidden>Nenhum projeto com esse nome. <button type="button" class="projects__clear">Limpar pesquisa</button></p>
   </div>
+
+  <!-- tools: a strip that scrolls by itself (pause, arrows) and "see all" opens the grid with the names -->
+  <div class="section__inside tools" data-assembly="tools">
+    <div class="tools__top">
+      <p class="tools__title"><span data-layer="text">Feito com</span><strong data-layer="text">As ferramentas deste site.</strong></p>
+      <div class="tools__ctl">
+        <button class="tools__all" type="button" aria-expanded="false" data-layer="text"><span class="tools__all-t">Ver todas (12)</span> <svg class="ico" aria-hidden="true"><use href="#u-more"/></svg></button>
+        <button class="tools__btn tools__pause" type="button" aria-label="Parar a faixa" aria-pressed="false" data-layer="block"><svg class="ico" aria-hidden="true"><use href="#u-pause"/></svg></button>
+        <button class="tools__btn" type="button" aria-label="Anterior" data-step="-1" data-layer="block"><svg class="ico" aria-hidden="true"><use href="#u-left-v"/></svg></button>
+        <button class="tools__btn" type="button" aria-label="Seguinte" data-step="1" data-layer="block"><svg class="ico" aria-hidden="true"><use href="#u-dir-v"/></svg></button>
+      </div>
+    </div>
+    <div class="tools__window">
+      <ul class="tools__rail">
+        <li data-layer="block"><svg aria-hidden="true"><use href="#i-html5"/></svg><span>HTML</span></li>
+        <li data-layer="block"><svg aria-hidden="true"><use href="#i-css"/></svg><span>CSS</span></li>
+        <li data-layer="block"><svg aria-hidden="true"><use href="#i-javascript"/></svg><span>JavaScript</span></li>
+        <li data-layer="block"><svg aria-hidden="true"><use href="#i-nodedotjs"/></svg><span>Node.js</span></li>
+        <li data-layer="block"><svg aria-hidden="true"><use href="#i-vite"/></svg><span>Vite</span></li>
+        <li data-layer="block"><svg aria-hidden="true"><use href="#i-gsap"/></svg><span>GSAP</span></li>
+        <li data-layer="block"><svg aria-hidden="true"><use href="#i-vercel"/></svg><span>Vercel</span></li>
+        <li data-layer="block"><svg aria-hidden="true"><use href="#i-supabase"/></svg><span>Supabase</span></li>
+        <li data-layer="block"><svg aria-hidden="true"><use href="#i-resend"/></svg><span>Resend</span></li>
+        <li data-layer="block"><svg aria-hidden="true"><use href="#i-github"/></svg><span>GitHub</span></li>
+        <li data-layer="block"><svg aria-hidden="true"><use href="#i-claude"/></svg><span>Claude</span></li>
+        <li data-layer="block"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg><span>WhatsApp</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Behind the scenes: from sketch to launch. A draggable comparison between the wireframe and the final screen; once
+     built, an agent grabs the handle and drags it from one side to the other. -->
+<section class="section backstage" id="backstage" data-assembly="backstage">
+  <div class="section__inside backstage__grid">
+    <div class="backstage__text">
+      <span class="section__label" data-layer="text">Por dentro</span>
+      <h2 class="title-cond backstage__title"><span data-layer="text">Do esboço<span class="pq">.</span></span> <span class="red" data-layer="text">Ao ar.</span></h2>
+      <p class="backstage__p" data-layer="text">Um ecrã, cada decisão. Arrasta para veres o esboço em blocos cinzentos transformar-se neste site.</p>
+      <p class="backstage__meta"><span data-layer="text">alexffb.com · o meu site / 2026</span><span data-layer="text">Site · animação · loja</span></p>
+    </div>
+    <div class="backstage__piece">
+      <div class="comp" data-layer="photo" data-test="drag" data-adjust="-70,44" style="--p: 50%">
+        <img class="comp__after" src="/img/home/site-final.webp" width="1600" height="1000" alt="Versão final do alexffb.com" loading="lazy" decoding="async" />
+        <div class="comp__before"><img src="/img/home/site-wire.webp" width="1600" height="1000" alt="Esboço do mesmo ecrã em blocos cinzentos" loading="lazy" decoding="async" /></div>
+        <span class="comp__tag comp__tag--before">Esboço</span>
+        <span class="comp__tag comp__tag--after">No ar</span>
+        <span class="comp__handle" aria-hidden="true"><svg class="ico"><use href="#u-left-v"/></svg><svg class="ico"><use href="#u-dir-v"/></svg></span>
+        <input class="comp__range" type="range" min="0" max="100" step="1" value="50" aria-label="Comparar o esboço com a versão no ar" />
+      </div>
+      <p class="comp__caption"><span data-layer="text">Arrasta para ver o processo</span><span data-layer="text">Arrastar / setas</span></p>
+    </div>
+  </div>
 </section>

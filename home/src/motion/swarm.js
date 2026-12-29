@@ -725,7 +725,7 @@ export function swarm(bar) {
       // S: the curvature oscillates between the two sides; one or two waves
       const T = (2 * Math.PI * R * 1.25) / v;
       const tStart = t;
-      return { type: 'S', until: t + T * (Math.random() < 0.5 ? 1 : 2), k: (tt) => side * (v / (R * 1.25)) * Math.sin((2 * Math.PI * (tt - start)) / T) };
+      return { type: 'S', until: t + T * (Math.random() < 0.5 ? 1 : 2), k: (tt) => side * (v / (R * 1.25)) * Math.sin((2 * Math.PI * (tt - tStart)) / T) };
     }
     if (luck < 0.75) {
       // 8: a full turn to one side and another to the other

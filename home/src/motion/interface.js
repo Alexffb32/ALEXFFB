@@ -76,7 +76,7 @@ function tools(el) {
   pause.addEventListener('click', () => {
     stopped = !stopped;
     pause.setAttribute('aria-pressed', String(stopped));
-    pause.setAttribute('aria-label', stopped ? 'Resume the strip' : 'Pause the strip');
+    pause.setAttribute('aria-label', stopped ? 'Retomar a faixa' : 'Parar a faixa');
   });
   el.querySelectorAll('[data-step]').forEach((b) => b.addEventListener('click', () => {
     const o = { x };
@@ -93,7 +93,7 @@ function tools(el) {
     const open = !el.classList.contains('all');
     el.classList.toggle('all', open);
     all.setAttribute('aria-expanded', String(open));
-    all.querySelector('.tools__all-t').textContent = open ? 'See less' : 'See all (12)';
+    all.querySelector('.tools__all-t').textContent = open ? 'Ver menos' : 'Ver todas (12)';
     if (!open) put();
   });
 }
