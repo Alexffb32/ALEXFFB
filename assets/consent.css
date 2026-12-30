@@ -1,0 +1,6 @@
+.ck { position: fixed; z-index: 2147483000; left: 16px; bottom: 16px; width: min(380px, calc(100vw - 32px)); box-sizing: border-box; padding: 16px; border-radius: 16px; background: #111114; color: #f2f2ee; border: 1px solid #34343b; box-shadow: 0 12px 40px rgb(0 0 0 / .45); font: 400 14px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif; text-align: left; letter-spacing: normal; text-transform: none; }
+.ck p { margin: 0 0 12px; font: inherit; color: inherit; }
+.ck a { color: inherit; text-decoration: underline; }
+.ck div { display: flex; gap: 8px; }
+.ck button { flex: 1; min-height: 44px; border-radius: 999px; border: 1px solid #f2f2ee; background: transparent; color: inherit; font: 600 14px/1 inherit; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; cursor: pointer; }
+.ck button:hover, .ck button:focus-visible { background: #f2f2ee; color: #111114; }
