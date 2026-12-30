@@ -29,7 +29,10 @@ const dq = new THREE.Quaternion();
 const inv = new THREE.Quaternion();
 const vScreen = new THREE.Vector3();
 
-// The lenses of the glasses are three layers of the same surface, always drawn after the cards:
+// The lenses of the glasses are three layers of the same surface. No renderOrder here: three sorts them by distance along
+// with the cards, so the cards behind him come first and the see-through cards that pass in front come after the lens (a
+// lens drawn after those would fail the depth test and lose its colour). At the same distance the order is that of
+// creation, which is why the last layer is a clone:
 // 1. a colour filter (multiplies whatever is behind it, so the eyes stay sharp and dark behind the amber);
 // 2. the amber itself where there is nothing of the canvas behind it (the page shows through, tinted);
 // 3. the polished surface: a thin film with the bluish reflection and the light of the scene
@@ -45,11 +48,12 @@ function lensLayers(tint, lens) {
     ...flat, color: 0xf0a030, opacity: 0.52, premultipliedAlpha: true,
     blendSrc: THREE.OneMinusDstAlphaFactor, blendDst: THREE.OneFactor,
   });
-  tint.parent.add(fill);
   lens.material.depthWrite = false;
-  tint.renderOrder = 20;
-  fill.renderOrder = 21;
-  lens.renderOrder = 22;
+  const film = lens.clone();
+  film.raycast = lens.raycast;
+  tint.parent.add(fill, film);
+  lens.removeFromParent();
+  return film;
 }
 
 export async function loadMan(buffer, renderer) {
@@ -71,7 +75,8 @@ export async function loadMan(buffer, renderer) {
     o.raycast = acceleratedRaycast;
   });
   const named = (n) => meshes.find((o) => o.material.name === n);
-  if (named('tint') && named('lens')) lensLayers(named('tint'), named('lens'));
+  const lens = named('lens');
+  if (named('tint') && lens) meshes[meshes.indexOf(lens)] = lensLayers(named('tint'), lens);
   return new Man(body, meshes);
 }
 
