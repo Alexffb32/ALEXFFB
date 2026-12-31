@@ -7,6 +7,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { MeshBVH, acceleratedRaycast } from 'three-mesh-bvh';
+import { dressHair } from './hair.js';
 
 // underdamped spring, with short steps (stable with a large dt)
 class Spring {
@@ -62,13 +63,19 @@ export async function loadMan(buffer, renderer) {
   const meshes = [];
   body.traverse((o) => {
     if (!o.isMesh) return;
-    meshes.push(o);
     const m = o.material;
     if (m.map) {
       m.map.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
       m.map.colorSpace = THREE.SRGBColorSpace;
     }
     m.envMapIntensity = 1;
+    // the curls are out of the cursor test and of the silhouette: the scalp under them answers for both, at a tenth of the cost
+    if (m.name === 'hair') {
+      dressHair(o);
+      o.raycast = () => {};
+      return;
+    }
+    meshes.push(o);
     // the cursor tests the man every frame (a card behind him doesn't open): with the ray index, the test costs a
     // fraction of a millisecond instead of sweeping the 140k triangles
     o.geometry.boundsTree = new MeshBVH(o.geometry);
