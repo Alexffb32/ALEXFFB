@@ -1,7 +1,7 @@
 // The stage: a transparent WebGL canvas pinned to the screen, between the backdrop (src/backdrop.js) and the section text. A single scene,
 // with the man in the middle, the hero cards and the sign-up rings. The camera stays still; what moves with scrolling are
 // the groups of each section (pinned to its frame). Light: a studio environment (RoomEnvironment) and a rim
-// light from the top left.
+// light from the top left. The man has one more, orange, only his (src/gl/ember.js).
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 

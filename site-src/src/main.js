@@ -4,6 +4,7 @@
 // sign up at the end. A single requestAnimationFrame loop: scroll, backdrop, man, stage and interface.
 import { Stage } from './gl/stage.js';
 import { loadMan } from './gl/man.js';
+import { createEmber } from './gl/ember.js';
 import { createOrbit } from './gl/orbit.js';
 import { createRings } from './gl/rings.js';
 import { createTrail } from './gl/trail.js';
@@ -108,7 +109,7 @@ function measure() {
 // --- 2. downloads everything (man, photos and font), with the line showing the bytes ---
 const used = CARDS.filter((c) => !mobile || c.lite);
 const photos = used.filter((c) => c.img);
-let stage = null, man = null, orbit = null, rings = null, trail = null;
+let stage = null, man = null, ember = null, orbit = null, rings = null, trail = null;
 // with a class panel open, the mouse over it doesn't light the trail on the man below
 let panelOpen = false;
 try {
@@ -126,6 +127,7 @@ try {
   stage = new Stage(document.querySelector('.stage'), { mobile });
   man = await loadMan(await glb.arrayBuffer(), stage.renderer);
   stage.scene.add(man.root);
+  ember = createEmber({ stage, man, mobile, reduced });
   const width = mobile ? 512 : 768;
   const bitmaps = await Promise.all(photoBlobs.map((b) => (b ? createImageBitmap(b, { resizeWidth: width, resizeQuality: 'high' }) : null)));
   const cards = [];
@@ -336,6 +338,7 @@ function frame(now) {
     const covered = sheetTop <= 0 && sheetEnd >= vh;
     trail?.update(dt, elapsed, { can: isOpen && !covered && !panelOpen });
     if (!covered) {
+      ember.update(dt, elapsed, { pointer: stage.pointer });
       stage.draw();
       trail?.draw();
     }
@@ -364,4 +367,4 @@ const initialGoal = location.hash && document.getElementById(location.hash.slice
 if (initialGoal && initialGoal.id !== 'classes') scroller.go(initialGoal, { instant: true });
 
 // hook for the headless checks (screenshots, video preview)
-window.__bounce = { stage, man, orbit, rings, trail, scroller, sections, backdrop };
+window.__bounce = { stage, man, ember, orbit, rings, trail, scroller, sections, backdrop };
