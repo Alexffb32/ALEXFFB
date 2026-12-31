@@ -1,4 +1,4 @@
-// The anatomy jacket: pinned to the scroll, the Sérac flies in from below spinning and lands (only the piece is tied to the scroll, with
+// The loose t-shirt: pinned to the scroll, it flies in from below spinning and lands (only the piece is tied to the scroll, with
 // smoothing); by steps (time), the words light up one by one, the four labels pin on and the sticker slaps on. Scrolling
 // back above each step, the state goes back with it.
 import { gsap, ScrollTrigger } from './ease.js';

@@ -15,16 +15,17 @@
 .social svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 @media (hover: hover) { :where(html:not(.scrolling)) .social:hover { background: var(--signal); translate: 0 -2px; } }
 .social:active { scale: 0.92; }
-.footer__name { position: relative; margin-top: calc(var(--u) * 230); height: calc(var(--u) * 404); }
+.footer__name { position: relative; margin-top: calc(var(--u) * 296); height: calc(var(--u) * 404); }
 .footer__word { position: absolute; left: 50%; bottom: 0; translate: -50% 0; display: flex; font-family: var(--f-title); font-weight: 900; font-stretch: 112%; font-size: calc(var(--u) * 548); line-height: 0.74; letter-spacing: -0.02em; color: var(--steel); white-space: nowrap; }
 .footer__word span { display: block; }
 .person { position: absolute; height: auto; filter: drop-shadow(0 14px 18px rgb(18 20 24 / 0.18)); opacity: 0; }
 .person.is-on { opacity: 1; }
-/* the people on top of the letters, measured from the middle of the name (the name is centered and grows in --u) */
-.person--sitting { width: calc(var(--u) * 128); left: calc(50% - var(--u) * 545); bottom: calc(100% - var(--u) * 9); }
-.person--jumping { width: calc(var(--u) * 168); left: calc(50% - var(--u) * 232); bottom: calc(100% + var(--u) * 22); }
-.person--crouching { width: calc(var(--u) * 112); left: calc(50% - var(--u) * 36); bottom: calc(100% - var(--u) * 7); }
-.person--lying { width: calc(var(--u) * 200); left: calc(50% + var(--u) * 274); bottom: calc(100% - var(--u) * 10); }
+/* the four t-shirts floating over the letters, one each, at different heights (measured from the middle of the name:
+   the name is centered and grows in --u) */
+.person--pitch { width: calc(var(--u) * 162); left: calc(50% - var(--u) * 530); bottom: calc(100% + var(--u) * 4); }
+.person--ice { width: calc(var(--u) * 176); left: calc(50% - var(--u) * 262); bottom: calc(100% + var(--u) * 26); }
+.person--chrome { width: calc(var(--u) * 156); left: calc(50% + var(--u) * 58); bottom: calc(100% + var(--u) * 8); }
+.person--signal { width: calc(var(--u) * 172); left: calc(50% + var(--u) * 350); bottom: calc(100% + var(--u) * 20); }
 .footer__range { position: relative; height: calc(var(--u) * 170); margin-top: calc(var(--u) * -48); background: url('/img/range-photo.webp') 50% 70% / cover no-repeat; -webkit-mask: linear-gradient(to bottom, transparent 0%, #000 45%, #000 80%, transparent 100%); mask: linear-gradient(to bottom, transparent 0%, #000 45%, #000 80%, transparent 100%); }
 .footer__foot { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 18px 0 22px; font-size: 12.5px; color: var(--muted); }
 .footer__foot nav { display: flex; gap: 18px; }

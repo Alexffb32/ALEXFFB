@@ -5,7 +5,7 @@
 .anatomy__quote .w { color: rgb(18 20 24 / 0.16); transition: color 0.6s var(--c-out); }
 .anatomy__quote .w.is-lit { color: var(--ink); }
 .anatomy__test { position: absolute; right: var(--margin); top: calc(var(--u) * 124); font-size: 13px; line-height: 1.45; text-align: right; color: var(--muted); }
-.anatomy__piece { --w: min(46vw, calc(var(--u) * 640)); position: absolute; left: calc(50% - var(--w) * 0.42); top: calc(54% - var(--w) / 2); width: var(--w); aspect-ratio: 1; will-change: transform; }
+.anatomy__piece { --w: min(46vw, calc(var(--u) * 640)); position: absolute; left: calc(50% - var(--w) * 0.31); top: calc(54% - var(--w) / 2); width: var(--w); aspect-ratio: 1; will-change: transform; }
 .anatomy__img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 calc(var(--u) * 40) calc(var(--u) * 50) rgb(18 20 24 / 0.28)); }
 .pins { position: absolute; inset: 0; }
 .pin { position: absolute; left: var(--x); top: var(--y); display: flex; align-items: center; }

@@ -1,5 +1,5 @@
 // Generates, from src/data/products.js, one static page per product at product/<slug>/index.html (its own
-// address that opens directly on any host: /product/firn/ is a folder with index.html, no rewrite).
+// address that opens directly on any host: /product/o-mundo-real/ is a folder with index.html, no rewrite).
 // Runs on its own before dev and build (package.json: predev/prebuild). Manual use: node scripts/pages.mjs
 // Photos that don't exist yet in public/img are left off the page.
 import { writeFileSync, mkdirSync, rmSync, existsSync } from 'node:fs';
@@ -11,8 +11,8 @@ const exists = (n) => existsSync(`public/img/${n}.webp`);
 const ARROW = '<span class="btn__arrow" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M6 14 14 6M7.5 6H14v6.5"/></svg></span>';
 const FAV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.6s-7.2-4.3-7.2-9.4A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7.2 2.2c0 5.1-7.2 9.4-7.2 9.4Z"/></svg>';
 const total = String(PRODUCTS.length).padStart(2, '0');
-// the card photo: the Sérac uses the full-body one (the hero one is a cutout); the others, the first photo
-const cardPhoto = (p) => (p.slug === 'serac' ? 'prod-serac' : p.colors[0].photos[0][1]);
+// the card photo: the t-shirts have their own (the main one is a cutout); the others, the first photo
+const cardPhoto = (p) => p.card || p.colors[0].photos[0][1];
 
 const header = () => `<header class="header is-bar header--fixed" data-header>
   <nav class="header__nav" aria-label="Principal">
@@ -33,7 +33,7 @@ export const card = (p, root) => {
   const c = p.colors[0];
   const dark = p.group === 'accessory';
   const points = p.colors.map((k) => `<span class="dot" style="--c:${k.hex}"></span>`).join('');
-  const nColors = `${p.colors.length} ${p.colors.length === 1 ? 'cor' : 'cores'}`;
+  const nColors = p.colors.length === 1 ? p.colors[0].name : `${p.colors.length} cores`;
   return `<li class="related__item">
         <article class="card${dark ? ' card--dark' : ''}" data-product="${p.slug}" data-name="${esc(p.name)}" data-kind="${esc(p.kind)}" data-img="img/${cardPhoto(p)}.webp" data-bg="${c.bg}">
           <div class="card__photo">
@@ -57,7 +57,9 @@ const page = (p, i) => {
   const fs = photos(c);
   const others = PRODUCTS.filter((q) => q !== p);
   const same = others.filter((q) => q.group === p.group), other = others.filter((q) => q.group !== p.group);
-  const together = [...other.slice(i % Math.max(1, other.length - 1), (i % Math.max(1, other.length - 1)) + 2), ...same.slice(0, 2)].slice(0, 4);
+  // a t-shirt goes with the other designs; an accessory, with the t-shirts
+  const together = (p.group === 'clothing' ? [...same, ...other.slice(-1)] : other).slice(0, 4);
+  const designs = PRODUCTS.filter((q) => q.mini);
   const data = { slug: p.slug, name: p.name, kind: p.kind, group: p.group, colors: p.colors.map((k) => ({ ...k, photos: photos(k) })) };
   return `<!doctype html>
 <html lang="pt-PT">
@@ -127,7 +129,13 @@ ${fs.map(([kind, n, caption], k) => `        <figure class="photo photo--${kind}
 ${p.colors.map((k, j) => `            <button class="swatch${j === 0 ? ' is-active' : ''}" type="button" role="radio" aria-checked="${j === 0}" aria-label="${esc(k.name)}" data-color="${k.id}" style="--c:${k.hex}"${j === 0 ? '' : ' tabindex="-1"'}></button>`).join('\n')}
           </div>
         </div>
-        <a class="btn btn--dark product__add" href="${R}index.html#drop" data-swap data-label="Merch"><span class="btn__txt">Quero ser avisado</span>${ARROW}</a>
+${p.mini ? `        <div class="product__group">
+          <p class="product__lbl">Design <span>${esc(p.short)}</span></p>
+          <ul class="designs" aria-label="Designs">
+${designs.map((q) => `            <li><a class="design${q === p ? ' is-active' : ''}" href="${R}product/${q.slug}/"${q === p ? ' aria-current="page"' : ` data-swap data-label="${esc(q.name)}"`} aria-label="${esc(q.name)}"><img src="${R}img/${q.mini}.webp" alt="" width="176" height="176"></a></li>`).join('\n')}
+          </ul>
+        </div>
+` : ''}        <a class="btn btn--dark product__add" href="${R}index.html#drop" data-swap data-label="Merch"><span class="btn__txt">Quero ser avisado</span>${ARROW}</a>
         <p class="product__stock">Ainda não está à venda</p>
         <ul class="product__perks">
 ${PERKS[p.group].map((g) => `          <li>${esc(g)}</li>`).join('\n')}

@@ -7,9 +7,9 @@
   .title--closing { font-size: calc(46 * var(--su)); }
   .section__top { margin-bottom: 28px; }
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 10px; }
-  .grid__featured { grid-column: 1 / -1; }
-  .grid__item:nth-child(n + 6) { display: none; }
-  .featured { aspect-ratio: 4 / 3; height: auto; }
+  .grid__featured { grid-column: 1 / -1; grid-row: auto; }
+  .featured { aspect-ratio: 1; height: auto; }
+  .featured__img { object-position: 50% 100%; }
   .featured__name { font-size: 34px; }
   .card__name { font-size: 13.5px; }
   .card__price { font-size: 13px; }
@@ -35,6 +35,7 @@
   .pin { width: max-content; }
   .pin[data-side='left'] .pin__txt { max-width: 90px; }
   .pin__thread { width: 18px; }
+  .pin[data-side='left'] { --x: 31% !important; } /* the label has to fit between the piece and the edge of the screen */
   .anatomy__specs { bottom: 96px; font-size: 12px; }
   .anatomy__buy { top: auto; bottom: 24px; right: auto; left: var(--margin); }
   .accessories__top { flex-direction: column; align-items: flex-start; gap: 16px; }
@@ -63,6 +64,7 @@
   .tag--summit { translate: calc(-100% - 12px) calc(-100% - 8px); }
   .tag.is-on:not(.is-current) { opacity: 0; scale: 0.85; }
   .clock span { font-size: 34px; }
+  .drop__photo { object-position: 70% 50%; }
   .drop__stage::before { background: linear-gradient(0deg, rgb(14 16 20 / 0.86) 0%, rgb(14 16 20 / 0.55) 55%, rgb(14 16 20 / 0.2) 100%); }
   .list { height: 52px; }
   .list__field { font-size: 16px; }

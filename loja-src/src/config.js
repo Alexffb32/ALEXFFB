@@ -7,13 +7,12 @@ export const BRAND = {
 
 export const SIZES = ['XS', 'S', 'M', 'L', 'XL'];
 
-// The hero jacket in four colors. bg and ink: the screen color and the text color when the color is active.
+// The hero t-shirt in four designs (product = its page in product/<slug>/). bg and ink: the screen color and the text color when the color is active.
 export const COLORS = [
   {
     id: 'pitch',
     title: 'Anti Uni',
-    product: 'Coleção 01',
-    kind: 'Anti University',
+    product: 'anti-university-social-club',
     bg: '#dcdfe3',
     ink: '#121418',
     snow: 0.55,
@@ -24,38 +23,35 @@ export const COLORS = [
   {
     id: 'ice',
     title: 'Mundo Real',
-    product: 'Coleção 01',
-    kind: 'Anti University',
+    product: 'o-mundo-real',
     bg: '#8e9bb0',
     ink: '#f7f8fa',
     snow: 0.8,
     img: 'img/hero-ice.webp',
     mini: 'img/mini-ice.webp',
-    line: ['O mundo real não quer saber', 'do teu 1.º diploma'],
+    line: ['O mundo real não quer saber', 'do teu diploma'],
   },
   {
     id: 'chrome',
     title: 'Gente',
-    product: 'Coleção 01',
-    kind: 'Anti University',
+    product: 'gente-qualificada',
     bg: '#3b4454',
     ink: '#f7f8fa',
     snow: 1,
     img: 'img/hero-chrome.webp',
     mini: 'img/mini-chrome.webp',
-    line: ['Vou precisar de gente qualificada', 'a trabalhar para mim'],
+    line: ['Continuem a estudar…', 'Vou precisar de gente qualificada a trabalhar para mim'],
   },
   {
     id: 'signal',
     title: 'No Degree',
-    product: 'Coleção 01',
-    kind: 'Anti University',
+    product: 'no-degree-required',
     bg: '#23272e',
     ink: '#f7f8fa',
     snow: 1,
     img: 'img/hero-signal.webp',
     mini: 'img/mini-signal.webp',
-    line: ['Nenhum diploma', 'é necessário'],
+    line: ['Três homens de fato, três burros', 'e nenhum diploma'],
   },
 ];
 
