@@ -2,53 +2,53 @@
   "redirects": [
     {
       "source": "/loja/anti-university-social-club",
-      "destination": "/loja/product/serac/#anti-university-social-club",
+      "destination": "/loja/product/anti-university-social-club/",
       "permanent": true
     },
     {
       "source": "/loja/anti-university-social-club/",
-      "destination": "/loja/product/serac/#anti-university-social-club",
+      "destination": "/loja/product/anti-university-social-club/",
       "permanent": true
     },
     {
       "source": "/loja/o-mundo-real",
-      "destination": "/loja/product/serac/#o-mundo-real",
+      "destination": "/loja/product/o-mundo-real/",
       "permanent": true
     },
     {
       "source": "/loja/o-mundo-real/",
-      "destination": "/loja/product/serac/#o-mundo-real",
+      "destination": "/loja/product/o-mundo-real/",
       "permanent": true
     },
     {
       "source": "/loja/gente-qualificada",
-      "destination": "/loja/product/serac/#gente-qualificada",
+      "destination": "/loja/product/gente-qualificada/",
       "permanent": true
     },
     {
       "source": "/loja/gente-qualificada/",
-      "destination": "/loja/product/serac/#gente-qualificada",
+      "destination": "/loja/product/gente-qualificada/",
       "permanent": true
     },
     {
       "source": "/loja/no-degree-required",
-      "destination": "/loja/product/serac/#no-degree-required",
+      "destination": "/loja/product/no-degree-required/",
       "permanent": true
     },
     {
       "source": "/loja/no-degree-required/",
-      "destination": "/loja/product/serac/#no-degree-required",
+      "destination": "/loja/product/no-degree-required/",
       "permanent": true
     },
     {
       "source": "/loja/colecao-completa",
-      "destination": "/loja/product/zero/",
-      "permanent": true
+      "destination": "/loja/#collection",
+      "permanent": false
     },
     {
       "source": "/loja/colecao-completa/",
-      "destination": "/loja/product/zero/",
-      "permanent": true
+      "destination": "/loja/#collection",
+      "permanent": false
     },
     {
       "source": "/loja/produto",
@@ -118,6 +118,86 @@
     {
       "source": "/apps/",
       "destination": "/newsletter",
+      "permanent": false
+    },
+    {
+      "source": "/loja/product/serac",
+      "destination": "/loja/product/anti-university-social-club/",
+      "permanent": false
+    },
+    {
+      "source": "/loja/product/serac/",
+      "destination": "/loja/product/anti-university-social-club/",
+      "permanent": false
+    },
+    {
+      "source": "/loja/product/firn",
+      "destination": "/loja/product/o-mundo-real/",
+      "permanent": false
+    },
+    {
+      "source": "/loja/product/firn/",
+      "destination": "/loja/product/o-mundo-real/",
+      "permanent": false
+    },
+    {
+      "source": "/loja/product/blizzard",
+      "destination": "/loja/product/no-degree-required/",
+      "permanent": false
+    },
+    {
+      "source": "/loja/product/blizzard/",
+      "destination": "/loja/product/no-degree-required/",
+      "permanent": false
+    },
+    {
+      "source": "/loja/product/cornice",
+      "destination": "/loja/product/gente-qualificada/",
+      "permanent": false
+    },
+    {
+      "source": "/loja/product/cornice/",
+      "destination": "/loja/product/gente-qualificada/",
+      "permanent": false
+    },
+    {
+      "source": "/loja/product/ridge",
+      "destination": "/loja/product/anti-university-social-club/",
+      "permanent": false
+    },
+    {
+      "source": "/loja/product/ridge/",
+      "destination": "/loja/product/anti-university-social-club/",
+      "permanent": false
+    },
+    {
+      "source": "/loja/product/couloir",
+      "destination": "/loja/product/anti-university-social-club/",
+      "permanent": false
+    },
+    {
+      "source": "/loja/product/couloir/",
+      "destination": "/loja/product/anti-university-social-club/",
+      "permanent": false
+    },
+    {
+      "source": "/loja/product/plateau",
+      "destination": "/loja/product/o-mundo-real/",
+      "permanent": false
+    },
+    {
+      "source": "/loja/product/plateau/",
+      "destination": "/loja/product/o-mundo-real/",
+      "permanent": false
+    },
+    {
+      "source": "/loja/product/zero",
+      "destination": "/loja/#collection",
+      "permanent": false
+    },
+    {
+      "source": "/loja/product/zero/",
+      "destination": "/loja/#collection",
       "permanent": false
     }
   ],

@@ -1,6 +1,7 @@
 // The store catalog, in one place. Read by: scripts/pages.mjs (builds one static page per product in
 // product/<slug>/index.html) and the product pages' JS (colors and photos).
-// Photos in public/img (WebP): look = the main photo; detail- = detail; back- = from behind. The ones missing from
+// Photos in public/img (WebP): look = the main photo; detail- = the print up close; back- = from behind; card = the photo of
+// the card (the main one is a cutout); mini = the round thumbnail of the design. The ones missing from
 // public/img are left off the page (the generator checks).
 
 export const COLLECTION = 'Coleção 01';
@@ -14,70 +15,35 @@ const LETTERS = ['XS', 'S', 'M', 'L', 'XL'];
 
 export const PRODUCTS = [
   {
-    slug: 'serac', name: "Anti University", kind: "T-shirt oversized", group: 'clothing', sizes: LETTERS,
-    desc: "Quatro designs, a mesma ideia: o diploma é só uma das portas. Escolhe o teu.",
-    chip: [["Material", "100% algodão"], ["Corte", "Oversized"], ["Tamanhos", "XS a XL"]],
+    slug: 'anti-university-social-club', name: "Anti University", short: "Anti Uni", kind: "T-shirt oversized", group: 'clothing', sizes: LETTERS, card: 'prod-pitch', mini: 'mini-pitch',
+    desc: "Um burro de arreios dentro de um proibido. É o símbolo do clube, estampado nas costas.",
+    chip: [["Material", "100% algodão"], ["Corte", "Oversized"], ["Tamanhos", "XS a XL"], ["Estampa", "Nas costas"]],
     colors: [
-      { id: 'anti-university-social-club', name: 'Anti Uni', hex: '#121418', bg: '#dcdfe3', photos: [['look', 'hero-pitch', 'Vestida'], ['detail', 'detail-serac-pitch', 'Detalhe'], ['back', 'back-serac-pitch', 'Costas']] },
-      { id: 'o-mundo-real', name: 'Mundo Real', hex: '#eef1f4', bg: '#8e9bb0', photos: [['look', 'hero-ice', 'Vestida'], ['detail', 'detail-serac-ice', 'Detalhe'], ['back', 'back-serac-ice', 'Costas']] },
-      { id: 'gente-qualificada', name: 'Gente', hex: '#a9b0bb', bg: '#3b4454', photos: [['look', 'hero-chrome', 'Vestida'], ['detail', 'detail-serac-chrome', 'Detalhe'], ['back', 'back-serac-chrome', 'Costas']] },
-      { id: 'no-degree-required', name: 'No Degree', hex: '#ff5a1f', bg: '#23272e', photos: [['look', 'hero-signal', 'Vestida'], ['detail', 'detail-serac-signal', 'Detalhe'], ['back', 'back-serac-signal', 'Costas']] },
+      { id: 'branco', name: 'Branco', hex: '#f7f8fa', bg: '#dcdfe3', photos: [['look', 'hero-pitch', 'Vestida'], ['detail', 'detail-pitch', 'Estampa'], ['back', 'back-pitch', 'Costas']] },
     ],
   },
   {
-    slug: 'firn', name: "Hoodie O Mundo Real", kind: "Hoodie oversized", group: 'clothing', sizes: LETTERS, badge: 'Novo',
-    desc: "O mundo real não quer saber do teu 1.º diploma.",
-    chip: [["Material", "100% algodão"], ["Corte", "Oversized"], ["Tamanhos", "XS a XL"]],
+    slug: 'o-mundo-real', name: "O Mundo Real", short: "Mundo Real", kind: "T-shirt oversized", group: 'clothing', sizes: LETTERS, card: 'prod-ice', mini: 'mini-ice',
+    desc: "Um burro de capelo com o canudo na boca. O mundo real não quer saber do teu diploma.",
+    chip: [["Material", "100% algodão"], ["Corte", "Oversized"], ["Tamanhos", "XS a XL"], ["Estampa", "Nas costas"]],
     colors: [
-      { id: 'steel', name: 'Branco', hex: '#8e9bb0', bg: '#d9dde3', photos: [['look', 'prod-firn', 'Vestida'], ['detail', 'detail-firn', 'Detalhe'], ['back', 'back-firn', 'Costas']] },
+      { id: 'branco', name: 'Branco', hex: '#f7f8fa', bg: '#8e9bb0', photos: [['look', 'hero-ice', 'Vestida'], ['detail', 'detail-ice', 'Estampa'], ['back', 'back-ice', 'Costas']] },
     ],
   },
   {
-    slug: 'blizzard', name: "Hoodie No Degree", kind: "Hoodie oversized", group: 'clothing', sizes: LETTERS,
-    desc: "Nenhum diploma é necessário. A porta está aberta na mesma.",
-    chip: [["Material", "100% algodão"], ["Corte", "Oversized"], ["Tamanhos", "XS a XL"]],
+    slug: 'gente-qualificada', name: "Gente Qualificada", short: "Gente", kind: "T-shirt oversized", group: 'clothing', sizes: LETTERS, card: 'prod-chrome', mini: 'mini-chrome',
+    desc: "Uma mão mexe a peça de xadrez, que é um burro com uma bola de ferro. Continuem a estudar… vou precisar de gente qualificada a trabalhar para mim.",
+    chip: [["Material", "100% algodão"], ["Corte", "Oversized"], ["Tamanhos", "XS a XL"], ["Estampa", "Nas costas"]],
     colors: [
-      { id: 'graphite', name: 'Preto', hex: '#3b4454', bg: '#d9dde3', photos: [['look', 'prod-blizzard', 'Vestida'], ['detail', 'detail-blizzard', 'Detalhe'], ['back', 'back-blizzard', 'Costas']] },
+      { id: 'branco', name: 'Branco', hex: '#f7f8fa', bg: '#3b4454', photos: [['look', 'hero-chrome', 'Vestida'], ['detail', 'detail-chrome', 'Estampa'], ['back', 'back-chrome', 'Costas']] },
     ],
   },
   {
-    slug: 'cornice', name: "Hoodie Gente Qualificada", kind: "Hoodie oversized", group: 'clothing', sizes: LETTERS, badge: 'Novo',
-    desc: "Vou precisar de gente qualificada a trabalhar para mim.",
-    chip: [["Material", "100% algodão"], ["Corte", "Oversized"], ["Tamanhos", "XS a XL"]],
+    slug: 'no-degree-required', name: "No Degree Required", short: "No Degree", kind: "T-shirt oversized", group: 'clothing', sizes: LETTERS, card: 'prod-signal', mini: 'mini-signal',
+    desc: "Três homens de fato, três burros e nenhum diploma. A porta está aberta na mesma.",
+    chip: [["Material", "100% algodão"], ["Corte", "Oversized"], ["Tamanhos", "XS a XL"], ["Estampa", "Nas costas"]],
     colors: [
-      { id: 'bone', name: 'Branco', hex: '#ece8df', bg: '#d9dde3', photos: [['look', 'prod-cornice', 'Vestida'], ['detail', 'detail-cornice', 'Detalhe'], ['back', 'back-cornice', 'Costas']] },
-    ],
-  },
-  {
-    slug: 'ridge', name: "Hoodie Anti University", kind: "Hoodie oversized", group: 'clothing', sizes: LETTERS,
-    desc: "O símbolo da coleção: um burro de arreios dentro de um proibido.",
-    chip: [["Material", "100% algodão"], ["Corte", "Oversized"], ["Tamanhos", "XS a XL"]],
-    colors: [
-      { id: 'pitch', name: 'Preto', hex: '#121418', bg: '#d9dde3', photos: [['look', 'prod-ridge', 'Vestida'], ['detail', 'detail-ridge', 'Detalhe'], ['back', 'back-ridge', 'Costas']] },
-    ],
-  },
-  {
-    slug: 'couloir', name: "Combo Anti University", kind: "Hoodie + T-shirt", group: 'clothing', sizes: LETTERS,
-    desc: "O hoodie e a t-shirt do mesmo design, num só conjunto.",
-    chip: [["Material", "100% algodão"], ["Corte", "Oversized"], ["Tamanhos", "XS a XL"]],
-    colors: [
-      { id: 'ice', name: 'Branco', hex: '#eef1f4', bg: '#d9dde3', photos: [['look', 'prod-couloir', 'Vestida'], ['detail', 'detail-couloir', 'Detalhe'], ['back', 'back-couloir', 'Costas']] },
-    ],
-  },
-  {
-    slug: 'plateau', name: "Combo O Mundo Real", kind: "Hoodie + T-shirt", group: 'clothing', sizes: LETTERS, badge: 'Novo',
-    desc: "O hoodie e a t-shirt do mesmo design, num só conjunto.",
-    chip: [["Material", "100% algodão"], ["Corte", "Oversized"], ["Tamanhos", "XS a XL"]],
-    colors: [
-      { id: 'ice', name: 'Branco', hex: '#eef1f4', bg: '#d9dde3', photos: [['look', 'prod-plateau', 'Vestida'], ['detail', 'detail-plateau', 'Detalhe'], ['back', 'back-plateau', 'Costas']] },
-    ],
-  },
-  {
-    slug: 'zero', name: "Coleção Completa", kind: "4 t-shirts", group: 'clothing', sizes: LETTERS,
-    desc: "Os quatro designs num só pacote.",
-    chip: [["Material", "100% algodão"], ["Corte", "Oversized"], ["Tamanhos", "XS a XL"]],
-    colors: [
-      { id: 'graphite', name: 'Preto', hex: '#3d4148', bg: '#d9dde3', photos: [['look', 'prod-zero', 'Vestida'], ['detail', 'detail-zero', 'Detalhe'], ['back', 'back-zero', 'Costas']] },
+      { id: 'branco', name: 'Branco', hex: '#f7f8fa', bg: '#23272e', photos: [['look', 'hero-signal', 'Vestida'], ['detail', 'detail-signal', 'Estampa'], ['back', 'back-signal', 'Costas']] },
     ],
   },
   {

@@ -34,7 +34,8 @@
 .layer--wide .hero__fog { left: 0; right: 0; bottom: 70px; }
 .hero__fog--behind { height: 46%; background: radial-gradient(ellipse 60% 70% at 50% 100%, var(--fog) 0%, transparent 70%), linear-gradient(to top, var(--fog) 0%, transparent 62%); }
 .hero__fog--front { height: 24%; background: linear-gradient(to top, var(--fog-front) 0%, transparent 100%); }
-.hero__models { position: absolute; left: 50%; bottom: -16px; height: calc(100% - var(--u) * 112 + 16px); aspect-ratio: 1024 / 1536; transform: translateX(-50%); }
+/* the cut-out is the whole figure, arms open and feet off the ground: it hangs between the title and the designs, above the fog */
+.hero__models { position: absolute; left: calc(50% + var(--u) * 92); bottom: calc(var(--u) * -30); height: calc(100% - var(--u) * 48); aspect-ratio: 1024 / 1536; transform: translateX(-50%); }
 .hero__model { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; opacity: 0; }
 .hero__model.is-active { opacity: 1; }
 .hero__gust { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
@@ -44,8 +45,8 @@
 [data-tint] { color: var(--t, var(--hero-ink)); transition: color 0.35s var(--c-out); }
 .hero__info { left: var(--margin); top: calc(var(--u) * 150 + 24px); width: min(34vw, 470px); }
 .hero__kicker { display: flex; flex-wrap: wrap; gap: 6px 22px; font-family: var(--f-title); font-stretch: 125%; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.78; }
-.hero__title { margin-top: calc(var(--u) * 18); font-family: var(--f-title); font-weight: 800; font-stretch: 76%; font-size: clamp(64px, calc(var(--u) * 124), 140px); line-height: 0.86; letter-spacing: -0.012em; text-transform: uppercase; }
-.hero__name { display: inline-flex; overflow: hidden; padding: 0.12em 0.04em 0.06em; margin: -0.12em -0.04em -0.06em; }
+.hero__title { margin-top: calc(var(--u) * 18); font-family: var(--f-title); font-weight: 800; font-stretch: 76%; font-size: clamp(64px, calc(var(--u) * 124), 140px); line-height: 0.86; letter-spacing: -0.012em; text-transform: uppercase; display: flex; align-items: flex-end; height: 0.86em; }
+.hero__name { flex: none; font-size: calc(1em * var(--fit, 1)); display: inline-flex; overflow: hidden; padding: 0.12em 0.04em 0.06em; margin: -0.12em -0.04em -0.06em; }
 .hero__name .l { display: inline-block; transform-origin: 50% 100%; }
 .hero__sizes { margin-top: calc(var(--u) * 28); display: flex; align-items: center; gap: 4px; }
 .hero__label { min-width: 66px; margin-right: 6px; font-size: 12.5px; opacity: 0.72; transition: color 0.3s var(--c-out), opacity 0.3s; }
@@ -90,15 +91,15 @@
 .chip:active { scale: 0.97; }
 .hero__line { left: var(--margin); bottom: calc(var(--u) * 30 + 6px); font-size: 12.5px; line-height: 1.5; opacity: 0.86; }
 
-/* Mobile: the title at the top, the colors in a column to the right of the hood, the model in the middle (cutout at most 663 px
-   tall: the sleeves, at 9–90% of its width, fit in 390 px) and, at the bottom, the sizes and "Add" over the background:
+/* Mobile: the title at the top, the designs in a column to the right of the head, the model in the middle (its height follows the
+   screen width, so the open arms, at 2–97% of the cutout, always fit) and, at the bottom, the sizes and "Add" over the background:
    the model fades into a gradient of the background color (.hero__foot), which on a swap gets the layer of the new color clipped by the same
    background circle (motion/hero.js). */
 .hero__foot { display: none; }
 @media (max-width: 899px) {
   .hero__fixed { min-height: 520px; }
   .hero__brand { top: 40%; width: 150vw; }
-  .hero__models { top: 190px; bottom: auto; height: min(663px, calc(100% - 150px)); }
+  .hero__models { left: 50%; top: 196px; bottom: auto; height: min(153vw, calc(100% - 160px)); }
   .hero__foot {
     --foot-solid: 128px; --foot-end: clamp(188px, 34svh, 250px);
     display: block; position: absolute; inset: 0; pointer-events: none;

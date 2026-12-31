@@ -1,4 +1,4 @@
-// Hero: the jacket in four colors, in a layered scene (light, mountain range, snow logo, back snow, fog, model,
+// Hero: the t-shirt in four designs, in a layered scene (light, mountain range, snow logo, back snow, fog, model,
 // front fog, big flakes) that moves with the mouse (depth.js).
 // Entrance (when the intro doors open): the camera pulls back from close up, the range and the logo come out of the blur, the
 // model steps forward, the snow starts, the title flips upright letter by letter and the rest arrives in steps.
@@ -43,15 +43,27 @@ export function hero() {
   let tl = null;
   let pending = null;
 
+  // long names shrink to the text column (on a phone, up to the design buttons), so they never run over the open arms
+  const info = el.querySelector('.hero__info');
+  const fit = () => {
+    name.style.setProperty('--fit', '1');
+    const room = innerWidth < 900 ? chips[0].getBoundingClientRect().left - name.getBoundingClientRect().left - 8 : info.clientWidth;
+    name.style.setProperty('--fit', Math.min(1, room / name.offsetWidth).toFixed(3));
+  };
+  addEventListener('resize', fit);
+  document.fonts.ready.then(fit);
+
   const letters = (txt) => {
     name.textContent = '';
-    return [...txt].map((c) => {
+    const spans = [...txt].map((c) => {
       const s = document.createElement('span');
       s.className = 'l';
       s.textContent = c === ' ' ? ' ' : c;
       name.append(s);
       return s;
     });
+    fit();
+    return spans;
   };
   const paint = (c, { bg = true } = {}) => {
     const v = VARS[c.id];
@@ -146,7 +158,7 @@ export function hero() {
 
     ink.style.background = toColor.bg;
     footNew.style.setProperty('--foot-color', toColor.bg);
-    details.setAttribute('href', `product/serac/#${toColor.id}`);
+    details.setAttribute('href', `product/${toColor.product}/`);
     details.dataset.label = toColor.title;
     const st = { r: 0 };
     gsap.killTweensOf(name.children);
@@ -204,7 +216,7 @@ export function hero() {
   const pause = (yes) => { snowBack.pause(yes); snowFront.pause(yes); depth?.pause(yes); };
   ScrollTrigger.create({ trigger: '.collection', start: 'top top', onEnter: () => pause(true), onLeaveBack: () => pause(false) });
 
-  // picking a color from outside (the collection's "Shop Chrome", the anatomy jacket's "Shop Sérac")
+  // picking a color from outside
   const pick = (id) => { const i = COLORS.findIndex((c) => c.id === id); if (i >= 0) swap(i, chips[i]); };
 
   return { entry, pick };
