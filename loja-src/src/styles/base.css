@@ -49,3 +49,6 @@ html.locked, html.locked body { overflow: hidden; }
 .btn:active { translate: 0 0; scale: 0.97; transition-duration: 0.12s; }
 .btn--dark { --b-bg: var(--ink); --b-ink: var(--white); --b-circle: var(--white); --b-arrow: var(--ink); }
 .btn--dark .btn__price { color: rgb(247 248 250 / 0.55); }
+/* actions (notify me, see the t-shirt, send the email) are orange; switches and small choices stay black and white */
+.btn, .btn--dark { --b-bg: var(--signal); --b-ink: var(--ink); --b-circle: var(--ink); --b-arrow: var(--white); }
+.btn .btn__price, .btn--dark .btn__price { color: rgb(18 20 24 / 0.75); }
