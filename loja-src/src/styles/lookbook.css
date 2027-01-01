@@ -1,10 +1,11 @@
-/* Lookbook: pinned stage; three columns on the left run at different speeds, the text stays still on the right. */
+/* Lookbook: pinned stage; two columns on the left run at different speeds, the text stays still on the right. */
 .lookbook { position: relative; height: calc(230svh + var(--cover)); background: #74839a; color: var(--white); }
 .lookbook__stage { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; gap: calc(48 * var(--su)); padding-inline: max(var(--margin), (100vw - 1280px) / 2); }
-.lookbook__columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; height: 100svh; align-items: start; }
+.lookbook__columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; height: 100svh; align-items: start; }
 .column { display: flex; flex-direction: column; gap: 12px; will-change: transform; }
-.lk { margin: 0; aspect-ratio: 4 / 5; border-radius: 12px; overflow: hidden; background: var(--slate); }
-.lk img { width: 100%; height: 100%; object-fit: cover; transition: scale 0.9s var(--c-out); }
-@media (hover: hover) { :where(html:not(.scrolling)) .lk:hover img { scale: 1.05; } }
+.lk { margin: 0; aspect-ratio: 3 / 4; border-radius: 12px; overflow: hidden; background: var(--slate); }
+.lk img, .lk video { width: 100%; height: 100%; object-fit: cover; transition: scale 0.9s var(--c-out); }
+.lk .lk__low { object-position: 50% 92%; }
+@media (hover: hover) { :where(html:not(.scrolling)) .lk:hover :is(img, video) { scale: 1.05; } }
 .lookbook__txt { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; max-width: 460px; }
 .lookbook__body { font-size: 16px; line-height: 1.55; color: rgb(247 248 250 / 0.86); max-width: 38ch; }
