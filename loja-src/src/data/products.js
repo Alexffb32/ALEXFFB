@@ -18,8 +18,8 @@ export const PRODUCTS = [
     desc: "Um burro de arreios dentro de um proibido. É o símbolo do clube, estampado nas costas.",
     chip: [["Material", "100% algodão"], ["Corte", "Oversized"], ["Tamanhos", "XS a XL"], ["Estampa", "Nas costas"]],
     colors: [
-      { id: 'branco', name: 'Branco', hex: '#f7f8fa', bg: '#1f2530', photos: [['look', 'shirt-pitch-branco', 'Camisola'], ['detail', 'detail-pitch-branco', 'Estampa']] },
-      { id: 'preto', name: 'Preto', hex: '#17181b', bg: '#dcdfe3', photos: [['look', 'shirt-pitch', 'Camisola'], ['detail', 'detail-pitch', 'Estampa']] },
+      { id: 'branco', name: 'Branco', hex: '#f7f8fa', bg: '#1f2530', photos: [['detail', 'detail-pitch-branco', 'Estampa'], ['look', 'front-pitch-branco', 'Frente'], ['look', 'worn-pitch-branco', 'Vestida']] },
+      { id: 'preto', name: 'Preto', hex: '#17181b', bg: '#dcdfe3', photos: [['detail', 'detail-pitch', 'Estampa'], ['look', 'front-pitch', 'Frente'], ['look', 'worn-pitch', 'Vestida']] },
     ],
   },
   {
@@ -27,8 +27,8 @@ export const PRODUCTS = [
     desc: "Um burro de capelo com o canudo na boca. O mundo real não quer saber do teu diploma.",
     chip: [["Material", "100% algodão"], ["Corte", "Oversized"], ["Tamanhos", "XS a XL"], ["Estampa", "Nas costas"]],
     colors: [
-      { id: 'branco', name: 'Branco', hex: '#f7f8fa', bg: '#2b3547', photos: [['look', 'shirt-ice-branco', 'Camisola'], ['detail', 'detail-ice-branco', 'Estampa']] },
-      { id: 'preto', name: 'Preto', hex: '#17181b', bg: '#c9d2e0', photos: [['look', 'shirt-ice', 'Camisola'], ['detail', 'detail-ice', 'Estampa']] },
+      { id: 'branco', name: 'Branco', hex: '#f7f8fa', bg: '#2b3547', photos: [['detail', 'detail-ice-branco', 'Estampa'], ['look', 'front-ice-branco', 'Frente'], ['look', 'worn-ice-branco', 'Vestida']] },
+      { id: 'preto', name: 'Preto', hex: '#17181b', bg: '#c9d2e0', photos: [['detail', 'detail-ice', 'Estampa'], ['look', 'front-ice', 'Frente'], ['look', 'worn-ice', 'Vestida']] },
     ],
   },
   {
@@ -36,8 +36,8 @@ export const PRODUCTS = [
     desc: "Uma mão mexe a peça de xadrez, que é um burro com uma bola de ferro. Continuem a estudar… vou precisar de gente qualificada a trabalhar para mim.",
     chip: [["Material", "100% algodão"], ["Corte", "Oversized"], ["Tamanhos", "XS a XL"], ["Estampa", "Nas costas"]],
     colors: [
-      { id: 'branco', name: 'Branco', hex: '#f7f8fa', bg: '#3b4454', photos: [['look', 'shirt-chrome-branco', 'Camisola'], ['detail', 'detail-chrome-branco', 'Estampa']] },
-      { id: 'preto', name: 'Preto', hex: '#17181b', bg: '#e4e2de', photos: [['look', 'shirt-chrome', 'Camisola'], ['detail', 'detail-chrome', 'Estampa']] },
+      { id: 'branco', name: 'Branco', hex: '#f7f8fa', bg: '#3b4454', photos: [['detail', 'detail-chrome-branco', 'Estampa'], ['look', 'front-chrome-branco', 'Frente'], ['look', 'worn-chrome-branco', 'Vestida']] },
+      { id: 'preto', name: 'Preto', hex: '#17181b', bg: '#e4e2de', photos: [['detail', 'detail-chrome', 'Estampa'], ['look', 'front-chrome', 'Frente'], ['look', 'worn-chrome', 'Vestida']] },
     ],
   },
   {
@@ -45,8 +45,8 @@ export const PRODUCTS = [
     desc: "Três homens de fato, três burros e nenhum diploma. A porta está aberta na mesma.",
     chip: [["Material", "100% algodão"], ["Corte", "Oversized"], ["Tamanhos", "XS a XL"], ["Estampa", "Nas costas"]],
     colors: [
-      { id: 'branco', name: 'Branco', hex: '#f7f8fa', bg: '#191c23', photos: [['look', 'shirt-signal-branco', 'Camisola'], ['detail', 'detail-signal-branco', 'Estampa']] },
-      { id: 'preto', name: 'Preto', hex: '#17181b', bg: '#d3d8df', photos: [['look', 'shirt-signal', 'Camisola'], ['detail', 'detail-signal', 'Estampa']] },
+      { id: 'branco', name: 'Branco', hex: '#f7f8fa', bg: '#191c23', photos: [['detail', 'detail-signal-branco', 'Estampa'], ['look', 'front-signal-branco', 'Frente'], ['look', 'worn-signal-branco', 'Vestida']] },
+      { id: 'preto', name: 'Preto', hex: '#17181b', bg: '#d3d8df', photos: [['detail', 'detail-signal', 'Estampa'], ['look', 'front-signal', 'Frente'], ['look', 'worn-signal', 'Vestida']] },
     ],
   },
 ];
