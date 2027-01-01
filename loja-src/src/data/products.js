@@ -20,6 +20,7 @@ export const PRODUCTS = [
     chip: [["Material", "100% algodão"], ["Corte", "Oversized"], ["Tamanhos", "XS a XL"], ["Estampa", "Nas costas"]],
     colors: [
       { id: 'preto', name: 'Preto', hex: '#17181b', bg: '#dcdfe3', photos: [['look', 'hero-pitch', 'Vestida'], ['detail', 'detail-pitch', 'Estampa'], ['back', 'back-pitch', 'Costas']] },
+      { id: 'branco', name: 'Branco', hex: '#f7f8fa', bg: '#dcdfe3', photos: [['look', 'hero-pitch-branco', 'Vestida'], ['detail', 'detail-pitch-branco', 'Estampa'], ['back', 'back-pitch-branco', 'Costas']] },
     ],
   },
   {
@@ -28,6 +29,7 @@ export const PRODUCTS = [
     chip: [["Material", "100% algodão"], ["Corte", "Oversized"], ["Tamanhos", "XS a XL"], ["Estampa", "Nas costas"]],
     colors: [
       { id: 'preto', name: 'Preto', hex: '#17181b', bg: '#8e9bb0', photos: [['look', 'hero-ice', 'Vestida'], ['detail', 'detail-ice', 'Estampa'], ['back', 'back-ice', 'Costas']] },
+      { id: 'branco', name: 'Branco', hex: '#f7f8fa', bg: '#8e9bb0', photos: [['look', 'hero-ice-branco', 'Vestida'], ['detail', 'detail-ice-branco', 'Estampa'], ['back', 'back-ice-branco', 'Costas']] },
     ],
   },
   {
@@ -36,6 +38,7 @@ export const PRODUCTS = [
     chip: [["Material", "100% algodão"], ["Corte", "Oversized"], ["Tamanhos", "XS a XL"], ["Estampa", "Nas costas"]],
     colors: [
       { id: 'preto', name: 'Preto', hex: '#17181b', bg: '#3b4454', photos: [['look', 'hero-chrome', 'Vestida'], ['detail', 'detail-chrome', 'Estampa'], ['back', 'back-chrome', 'Costas']] },
+      { id: 'branco', name: 'Branco', hex: '#f7f8fa', bg: '#3b4454', photos: [['look', 'hero-chrome-branco', 'Vestida'], ['detail', 'detail-chrome-branco', 'Estampa'], ['back', 'back-chrome-branco', 'Costas']] },
     ],
   },
   {
@@ -44,6 +47,7 @@ export const PRODUCTS = [
     chip: [["Material", "100% algodão"], ["Corte", "Oversized"], ["Tamanhos", "XS a XL"], ["Estampa", "Nas costas"]],
     colors: [
       { id: 'preto', name: 'Preto', hex: '#17181b', bg: '#23272e', photos: [['look', 'hero-signal', 'Vestida'], ['detail', 'detail-signal', 'Estampa'], ['back', 'back-signal', 'Costas']] },
+      { id: 'branco', name: 'Branco', hex: '#f7f8fa', bg: '#23272e', photos: [['look', 'hero-signal-branco', 'Vestida'], ['detail', 'detail-signal-branco', 'Estampa'], ['back', 'back-signal-branco', 'Costas']] },
     ],
   },
   {
