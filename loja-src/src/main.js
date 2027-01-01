@@ -1,8 +1,6 @@
-// Nix: sets up the scroll, the custom scrollbar, the hero, the header and the intro (which releases the hero once
-// the first-screen photos have arrived).
+// Nix: sets up the scroll, the custom scrollbar, the hero, and the header.
 import { createScroll, goTo } from './motion/scroll.js';
 import { scrollbar } from './motion/scrollbar.js';
-import { intro } from './motion/intro.js';
 import { hero } from './motion/hero.js';
 import { header } from './motion/header.js';
 import { ScrollTrigger } from './motion/ease.js';
@@ -48,7 +46,7 @@ anchors({ hero: h });
 transition();
 // arriving from another page through a link to a section: go straight to it
 if (location.hash && document.querySelector(location.hash)) requestAnimationFrame(() => goTo(document.querySelector(location.hash).getBoundingClientRect().top + scrollY - 20, { instant: true }));
-intro({ entry: h.entry });
+h.entry(true); // no loading screen: the page is there from the first paint
 
 // fonts and photos that arrive change the page height: re-measure the pinned scenes
 let width = innerWidth;
