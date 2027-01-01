@@ -2,7 +2,6 @@
 import { createScroll, goTo } from './motion/scroll.js';
 import { scrollbar } from './motion/scrollbar.js';
 import { hero } from './motion/hero.js';
-import { header } from './motion/header.js';
 import { ScrollTrigger } from './motion/ease.js';
 import { reveals } from './motion/reveal.js';
 import { collection } from './motion/collection.js';
@@ -29,7 +28,6 @@ history.scrollRestoration = 'manual';
 const lenis = createScroll();
 scrollbar({ lenis });
 const h = hero();
-header({ lenis });
 reveals();
 collection();
 numbers();

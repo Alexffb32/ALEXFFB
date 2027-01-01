@@ -20,24 +20,7 @@ body.wl-body {
   flex-direction: column;
 }
 
-.wl-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 24px 32px;
-  border-bottom: 1px solid var(--line);
-}
 
-.wl-logo {
-  color: var(--ink);
-  text-decoration: none;
-  font-family: var(--font-title);
-  font-style: italic;
-  font-weight: 800;
-  letter-spacing: 0.02em;
-  font-size: 22px;
-  text-transform: uppercase;
-}
 
 .wl-back {
   color: var(--stone);
@@ -439,12 +422,11 @@ body.wl-body {
   color: var(--ink);
 }
 
-.wl-nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
-.wl-nav a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid rgba(190, 190, 190, 0.28); border-radius: 999px; color: var(--ink); text-decoration: none; font-size: 14px; }
-.wl-nav a:hover { border-color: var(--stone); }
 
-.wl-logo .brand-logo { display: block; height: 40px; width: auto; }
 
-@media (max-width: 420px) { .wl-header { padding-left: 16px; padding-right: 16px; } .wl-nav { flex-wrap: nowrap; gap: 6px; } .wl-nav a { padding: 0 10px; font-size: 13px; } .wl-logo .brand-logo { height: 30px; } }
 
 .wl-consent { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid currentColor; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+
+/* the shared bar (nav.css) is fixed: the page starts below it */
+.wl-body { padding-top: 76px; }
+@media (max-width: 1099px) { .wl-body { padding-top: 64px; } }

@@ -14,7 +14,6 @@ import { createScroll } from './scroll.js';
 import { download, nextFrame } from './loader.js';
 import { CARDS } from './data.js';
 import { pill } from './ui/pill.js';
-import { initNextClass } from './ui/next-class.js';
 import { initPanel } from './ui/panel.js';
 import { initClassesUI } from './ui/classes.js';
 import { initAbout } from './ui/about.js';
@@ -22,7 +21,6 @@ import { initWave } from './ui/wave.js';
 import { initSchedule } from './ui/schedule.js';
 import { initPlans } from './ui/plans.js';
 import { initGravity } from './ui/gravity.js';
-import { initMenu } from './ui/menu.js';
 import { createBlob } from './blob/blob.js';
 import { scrollbar } from './ui/scrollbar.js';
 
@@ -33,7 +31,7 @@ const mobile = matchMedia('(max-width: 760px)').matches;
 const portrait = matchMedia('(max-width: 760px), (max-width: 1100px) and (orientation: portrait)');
 const intro = document.querySelector('.intro');
 const line = document.querySelector('.intro__line i');
-const header = document.querySelector('.header');
+const header = document.querySelector('.sitenav');
 const RED = '#f01810';
 const PAPER = '#0b0b0d'; // the floor outside Styles (--paper)
 const TURN = Math.PI * 2;
@@ -42,8 +40,6 @@ const MAN_ASPECT = 0.83;
 const clampTo = (v, a, b) => Math.max(a, Math.min(b, v));
 
 // --- 1. what doesn't depend on WebGL ---
-initNextClass();
-initMenu();
 initPlans();
 const schedule = initSchedule({ reduced });
 const scroller = createScroll({ reduced });
@@ -65,7 +61,7 @@ const list = Object.values(sections);
 const heroTexts = [...document.querySelectorAll('.festivals, .filters, .classes__title, .classes__lede')];
 let heroZones = [];
 let headerZone = { x0: 0, x1: 0, y0: 0, y1: 0 };
-const links = [...document.querySelectorAll('.header__nav a, .menu__nav a')];
+const links = [...document.querySelectorAll('.sitenav__sections a, .sitenav-panel [data-sections] a')];
 
 function measure() {
   const vh = innerHeight;
@@ -264,9 +260,8 @@ function frame(now) {
   }
   backdrop.frame();
 
-  // the header gets a white background over the sheet; the link of the section on screen gets marked
+  // the link of the section on screen gets marked
   const sheetTop = sch.top - y, sheetEnd = pl.top + pl.h - y;
-  header.classList.toggle('on-sheet', sheetTop <= header.offsetHeight / 2 && sheetEnd >= header.offsetHeight / 2);
   if (onScreen.id !== navCurrent) {
     navCurrent = onScreen.id;
     for (const a of links) a.setAttribute('aria-current', a.getAttribute('href') === `#${navCurrent}` ? 'true' : 'false');

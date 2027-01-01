@@ -14,20 +14,36 @@ const total = String(PRODUCTS.length).padStart(2, '0');
 // the card photo: the t-shirts have their own (the main one is a cutout); the others, the first photo
 const cardPhoto = (p) => p.card || p.colors[0].photos[0][1];
 
-const header = () => `<header class="header is-bar header--fixed" data-header>
-  <nav class="header__nav" aria-label="Principal">
-    <a class="header__link header__link--site" href="/">Home</a>
-    <a class="header__link header__link--site" href="/portfolio/">Portfólio</a>
-    <a class="header__link header__link--site" href="${R}index.html" data-swap data-label="Merch">Merch</a>
-    <a class="header__link" href="${R}index.html#collection" data-swap data-label="Coleção">Coleção</a>
-    <a class="header__link" href="${R}index.html#lookbook" data-swap data-label="Lookbook">Lookbook</a>
+// the shared bar of the site (assets/nav.css and nav.js), same markup as src/sections/header.html
+const header = () => `<header class="sitenav sitenav--store" data-header>
+  <a class="sitenav__logo" href="/" aria-label="Alexandre Bento, início"><img src="/assets/brand/alexffb-escuro.webp" alt="" width="66" height="40"></a>
+  <nav class="sitenav__sections" aria-label="Secções">
+    <a href="${R}index.html#collection" data-swap data-label="Coleção">Coleção</a>
+    <a href="${R}index.html#lookbook" data-swap data-label="Lookbook">Lookbook</a>
+    <a href="${R}index.html#help" data-swap data-label="Ajuda">Ajuda</a>
   </nav>
-  <a class="header__brand" href="${R}index.html" data-swap data-label="Merch" aria-label="Voltar à merch"><img class="header__logo" src="${R}img/logo-alexffb.webp" alt="" width="678" height="397"></a>
-  <div class="header__actions">
+  <div class="sitenav__pages">
     <button type="button" class="lang" data-lang-toggle>EN</button>
-    <a class="header__link header__help" href="${R}index.html#help" data-swap data-label="Ajuda">Ajuda</a>
+    <a href="/loja/" aria-current="page">Merch</a>
+    <a href="/portfolio/">Portfólio</a>
+    <a href="/">Home</a>
+    <a class="sitenav__cta" href="/#signup">Contacto</a>
+    <button type="button" class="sitenav__menu" aria-expanded="false" aria-controls="sitenav-panel">Menu</button>
   </div>
-</header>`;
+</header>
+<div class="sitenav-panel" id="sitenav-panel" hidden>
+  <nav aria-label="Secções" data-sections>
+    <a href="${R}index.html#collection" data-swap data-label="Coleção">Coleção</a>
+    <a href="${R}index.html#lookbook" data-swap data-label="Lookbook">Lookbook</a>
+    <a href="${R}index.html#help" data-swap data-label="Ajuda">Ajuda</a>
+  </nav>
+  <nav aria-label="Páginas">
+    <a href="/loja/" aria-current="page">Merch</a>
+    <a href="/portfolio/">Portfólio</a>
+    <a href="/">Home</a>
+    <a class="sitenav__cta" href="/#signup">Contacto</a>
+  </nav>
+</div>`;
 
 // product card (the same as on the home page: hover with the options; the photo leads to the page)
 export const card = (p, root) => {
@@ -95,6 +111,7 @@ const page = (p, i) => {
   <link rel="preload" href="/node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/src/styles/product-site.css">
 <link rel="stylesheet" href="/assets/i18n.css">
+<link rel="stylesheet" href="/assets/nav.css">
 </head>
 <body class="page-product">
   <div class="transition" data-transition aria-hidden="true">
@@ -171,6 +188,7 @@ ${fs.map(([, , caption], k) => `          <li><a href="#photo-${k + 1}" data-go=
   <script type="application/json" id="product-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
   <script type="module" src="/src/product.js"></script>
 <script src="/assets/i18n.js"></script>
+<script src="/assets/nav.js"></script>
 <script src="/assets/consent.js" defer></script>
 </body>
 </html>
