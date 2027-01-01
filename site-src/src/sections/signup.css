@@ -2,7 +2,8 @@
    text line and the email on either side and the chrome rings floating around (src/gl/rings.js). The footer is the floor:
    with "Gravity" on, the rings fall and bounce on it. */
 .signup { position: relative; height: 100svh; }
-.signup__frame { z-index: 2; pointer-events: none; }
+/* above the 3D stage (z 3, earlier in the page), so the rings pass behind the buttons; under the plans sheet (z 4) */
+.signup__frame { z-index: 3; pointer-events: none; }
 .signup__frame > * { pointer-events: auto; }
 
 .signup__callout {
@@ -59,6 +60,39 @@
 }
 .contact__link:active { color: var(--red); }
 .contact__note { font-size: 13px; color: var(--text-2); }
+
+/* the two buttons: portfolio under the left column, contact under the right one */
+.signup__actions {
+  position: absolute;
+  top: calc(54% + 92px);
+  left: max(var(--margin), 5vw);
+  right: max(var(--margin), 5vw);
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.signup__btn {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 180px;
+  min-height: 50px;
+  padding: 0 28px;
+  border-radius: 999px;
+  background: var(--red);
+  color: #121418;
+  font-size: 14px;
+  font-weight: 760;
+  font-stretch: var(--wide);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  transition: transform 0.25s var(--ease), filter 0.2s;
+}
+@media (hover: hover) and (pointer: fine) {
+  .signup__btn:hover { transform: translateY(-2px); filter: brightness(1.1); }
+}
+.signup__btn:active { transform: scale(0.97); }
 
 /* footer: one line of micro text at the foot of the screen (the floor for the rings) */
 .footer {
@@ -157,14 +191,19 @@
   .contact--right .label { flex-direction: row; }
   .contact__note { display: none; }
   .contact__link { font-size: 30px; }
+  .signup__actions { top: auto; bottom: calc(108px + env(safe-area-inset-bottom)); left: var(--margin); right: var(--margin); justify-content: center; gap: 12px; }
+  .signup__btn { flex: 1; max-width: 200px; min-width: 0; min-height: 46px; padding: 0 12px; }
+  .contact--left { bottom: calc(248px + env(safe-area-inset-bottom)); }
+  .contact--right { bottom: calc(174px + env(safe-area-inset-bottom)); }
 }
 
 @media (max-width: 760px) {
   .signup__callout { top: calc(var(--header) + 12px); gap: 10px; }
   .signup__callout .title { font-size: calc(34 * var(--su)); }
-  .contact--left { bottom: calc(178px + env(safe-area-inset-bottom)); }
-  .contact--right { bottom: calc(108px + env(safe-area-inset-bottom)); }
+  .contact--left { bottom: calc(236px + env(safe-area-inset-bottom)); }
+  .contact--right { bottom: calc(166px + env(safe-area-inset-bottom)); }
   .contact__link { font-size: 24px; }
   /* 12 px on a single line: the font goes back to normal width */
   .footer { font-size: 12px; font-stretch: 100%; }
+  .footer__hours { white-space: normal; }
 }
