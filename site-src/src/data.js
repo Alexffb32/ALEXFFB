@@ -125,7 +125,7 @@ export const PLANS = [
   {
     id: 'portfolio', name: 'Portfólio', prefix: '', price: '3', suffix: ' projetos',
     note: 'O que estou a construir.', items: ['Layout Agency', 'Associação Selfmade', 'Aeternus Progressus'],
-    cta: 'Ver o portfólio', href: 'portfolio/',
+    cta: 'Ver portfólio', href: 'portfolio/',
   },
   {
     id: 'loja', name: 'Merch', prefix: '', price: '4', suffix: ' designs',
@@ -136,6 +136,6 @@ export const PLANS = [
   {
     id: 'contacto', name: 'Falar comigo', prefix: '', price: '24', suffix: ' h',
     note: 'O tempo em que respondo.', items: ['Negócios e projetos', 'Parcerias', 'Ou só dizer olá'],
-    cta: 'Enviar mensagem', href: 'https://wa.me/351968398460',
+    cta: 'Entrar em contacto', href: 'https://wa.me/351968398460',
   },
 ];
