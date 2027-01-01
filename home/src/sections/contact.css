@@ -104,14 +104,14 @@ a.channel:focus-visible { outline-offset: 2px; }
   border-radius: 50%;
   background-color: var(--red);
   color: var(--white);
-  box-shadow: 0 8px 24px rgba(232, 38, 28, 0.35);
+  box-shadow: 0 8px 24px rgba(255, 90, 31, 0.35);
   transition: scale 0.2s var(--ease), background-color var(--t-micro) var(--ease);
 }
 .replay__play svg { width: 26px; height: 26px; translate: 2px 0; }
 .replay__play:active { scale: 0.94; }
 .replay__play:focus-visible { outline: 2px solid var(--sel); outline-offset: 4px; }
 @media (hover: hover) and (pointer: fine) {
-  html:not(.scrolling) .replay__play:hover { scale: 1.07; background-color: #ff3a2e; }
+  html:not(.scrolling) .replay__play:hover { scale: 1.07; background-color: #ff7a47; }
 }
 /* without the agents (NO_AGENTS in index.html, or reduced motion) there is nothing to rebuild: the card swaps the replay
    for the made-to-measure site, and the play becomes the arrow to the projects */
@@ -187,7 +187,7 @@ html.without-agents .replay [data-with-agents] { display: none; }
 .form__send svg { width: 18px; height: 18px; }
 .form__send:active { scale: 0.97; }
 @media (hover: hover) and (pointer: fine) {
-  .form__send:hover { background-color: #ff3a2e; }
+  .form__send:hover { background-color: #ff7a47; }
 }
 
 /* footer */

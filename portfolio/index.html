@@ -104,8 +104,9 @@
       })();
     </script>
   <link rel="stylesheet" href="/assets/i18n.css">
-  <script type="module" crossorigin src="/assets/home/index-CeiWZWe6.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/home/index-DuroeDXV.css">
+<link rel="stylesheet" href="/assets/nav.css">
+  <script type="module" crossorigin src="/assets/home/index-Ch8pIbLh.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/home/index-sXgS5qkU.css">
 </head>
   <body>
     <!-- Icon sprite: tool logos (Simple Icons, CC0) and interface icons drawn here. Usage: <svg><use href="#i-python"/></svg> -->
@@ -154,25 +155,35 @@
   <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
 </svg>
 
-    <header class="nav" data-assembly="top">
-  <div class="nav__inside">
-    <a class="nav__brand sel" href="#top" aria-label="Alexandre Bento, voltar ao topo">
-      <span class="nav__logo" data-layer="block" aria-hidden="true"><img class="brand-logo" src="/assets/brand/alexffb-escuro.webp" alt="" height="40"></span>
-    </a>
-    <nav class="nav__links" aria-label="Secções">
-      <a class="sel" href="/" data-layer="text">Home</a>
-      <a class="sel" href="#projects" data-layer="text">Projetos</a>
-      <a class="sel" href="#about" data-layer="text">Sobre</a>
-      <a class="sel" href="#experience" data-layer="text">Percurso</a>
-      <a class="sel" href="#contact" data-layer="text">Contacto</a>
-      <a class="sel" href="/loja/" data-layer="text">Merch</a>
-    </nav>
-    <a class="nav__shop sel" href="/" data-layer="text">Home</a>
-    <a class="nav__shop sel" href="/loja/" data-layer="text">Merch</a>
-    <a class="nav__cta sel" href="#contact" data-layer="text"><span>Falar comigo</span> <svg class="ico" aria-hidden="true"><use href="#u-ne"/></svg></a>
+    <header class="sitenav">
+  <a class="sitenav__logo" href="/" aria-label="Alexandre Bento, início"><img src="/assets/brand/alexffb-escuro.webp" alt="" width="66" height="40"></a>
+  <nav class="sitenav__sections" aria-label="Secções">
+    <a href="#projects">Projetos</a>
+    <a href="#about">Sobre</a>
+    <a href="#experience">Percurso</a>
+  </nav>
+  <div class="sitenav__pages">
     <button type="button" class="lang" data-lang-toggle>EN</button>
+    <a href="/loja/">Merch</a>
+    <a href="/portfolio/" aria-current="page">Portfólio</a>
+    <a href="/">Home</a>
+    <a class="sitenav__cta" href="#contact">Contacto</a>
+    <button type="button" class="sitenav__menu" aria-expanded="false" aria-controls="sitenav-panel">Menu</button>
   </div>
 </header>
+<div class="sitenav-panel" id="sitenav-panel" hidden>
+  <nav aria-label="Secções" data-sections>
+    <a href="#projects">Projetos</a>
+    <a href="#about">Sobre</a>
+    <a href="#experience">Percurso</a>
+  </nav>
+  <nav aria-label="Páginas">
+    <a href="/loja/">Merch</a>
+    <a href="/portfolio/" aria-current="page">Portfólio</a>
+    <a href="/">Home</a>
+    <a class="sitenav__cta" href="#contact">Contacto</a>
+  </nav>
+</div>
 
     <main>
       <!-- Hero (one screen, scene scale). Each block with data-layer is a layer the agents build: frame (the background),
@@ -243,8 +254,8 @@
     <div class="projects__bar">
       <div class="tabs filter" role="group" aria-label="Filtrar projetos" data-test="1,0">
         <button class="tab" type="button" data-filter="all" aria-pressed="true" data-layer="text">Tudo</button>
-        <button class="tab" type="button" data-filter="brand" aria-pressed="false" data-layer="text">Marca</button>
         <button class="tab" type="button" data-filter="agency" aria-pressed="false" data-layer="text">Agência</button>
+        <button class="tab" type="button" data-filter="association" aria-pressed="false" data-layer="text">Associação</button>
         <button class="tab" type="button" data-filter="project" aria-pressed="false" data-layer="text">Projetos</button>
       </div>
       <label class="search">
@@ -255,33 +266,33 @@
     </div>
 
     <ul class="projects__grid" data-duplicate>
-      <li class="project" data-type="brand" data-search="anti university social club marca streetwear loja t-shirt hoodie">
-        <a class="project__link" href="/loja/">
-          <span class="project__img" data-layer="photo"><img src="/img/home/proj-loja.webp" width="1280" height="800" alt="Merch Anti University Social Club" loading="lazy" decoding="async" /></span>
-          <span class="project__tag" data-layer="text">Marca</span>
-          <span class="project__pe" data-layer="block">
-            <strong class="project__num" data-layer="text">01</strong>
-            <span class="project__name" data-layer="text">Anti University</span>
-            <span class="project__meta" data-layer="text">Streetwear / 2026</span>
-            <svg class="ico project__arrow" aria-hidden="true"><use href="#u-ne"/></svg>
-          </span>
-        </a>
-      </li>
       <li class="project" data-type="agency" data-search="layout agency agência co-fundador">
-        <a class="project__link" href="#experience">
-          <span class="project__img" data-layer="photo"><img src="/img/home/proj-layout.webp" width="1280" height="800" alt="Layout Agency" loading="lazy" decoding="async" /></span>
+        <a class="project__link" href="https://layoutagency.pt/" target="_blank" rel="noopener">
+          <span class="project__img" data-layer="photo"><img src="/img/home/proj-layout.webp" width="1280" height="800" alt="Página inicial do site da Layout Agency" loading="lazy" decoding="async" /></span>
           <span class="project__tag" data-layer="text">Agência</span>
           <span class="project__pe" data-layer="block">
-            <strong class="project__num" data-layer="text">02</strong>
+            <strong class="project__num" data-layer="text">01</strong>
             <span class="project__name" data-layer="text">Layout Agency</span>
             <span class="project__meta" data-layer="text">Co-fundador</span>
             <svg class="ico project__arrow" aria-hidden="true"><use href="#u-ne"/></svg>
           </span>
         </a>
       </li>
+      <li class="project" data-type="association" data-search="associação selfmade vice-presidente">
+        <a class="project__link" href="https://selfmade.pt/" target="_blank" rel="noopener">
+          <span class="project__img" data-layer="photo"><img src="/img/home/proj-selfmade.webp" width="1280" height="800" alt="Página inicial do site da Associação Selfmade" loading="lazy" decoding="async" /></span>
+          <span class="project__tag" data-layer="text">Associação</span>
+          <span class="project__pe" data-layer="block">
+            <strong class="project__num" data-layer="text">02</strong>
+            <span class="project__name" data-layer="text">Associação Selfmade</span>
+            <span class="project__meta" data-layer="text">Vice-Presidente</span>
+            <svg class="ico project__arrow" aria-hidden="true"><use href="#u-ne"/></svg>
+          </span>
+        </a>
+      </li>
       <li class="project" data-type="project" data-search="aeternus progressus projetos europa project manager">
-        <a class="project__link" href="#experience">
-          <span class="project__img" data-layer="photo"><img src="/img/home/proj-aeternus.webp" width="1280" height="800" alt="Aeternus Progressus" loading="lazy" decoding="async" /></span>
+        <a class="project__link" href="https://ap33.pt/" target="_blank" rel="noopener">
+          <span class="project__img" data-layer="photo"><img src="/img/home/proj-aeternus.webp" width="1280" height="800" alt="Página inicial do site da Aeternus Progressus" loading="lazy" decoding="async" /></span>
           <span class="project__tag" data-layer="text">Projetos</span>
           <span class="project__pe" data-layer="block">
             <strong class="project__num" data-layer="text">03</strong>
@@ -550,6 +561,7 @@
 </div>
 
   <script src="/assets/i18n.js"></script>
+<script src="/assets/nav.js"></script>
   <script src="/assets/consent.js" defer></script>
 </body>
 </html>

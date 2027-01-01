@@ -97,7 +97,7 @@
   letter-spacing: -0.035em;
   color: var(--text);
 }
-.about__phrase-2 { color: #ffb3a6; }
+.about__phrase-2 { color: #ffbfa0; }
 .about__sign {
   margin-top: calc(26 * var(--su));
   font: 600 46px / 1 var(--hand);

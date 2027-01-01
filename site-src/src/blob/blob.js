@@ -136,7 +136,7 @@ export function createBlob({ reduced }) {
     });
   }
 
-  const dark = hex('#0b0b0d'), red = hex('#f01810');
+  const dark = hex('#0b0b0d'), red = hex('#ff5a1f');
   function draw(outside, inside, strength) {
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     gl.viewport(0, 0, canvas.width, canvas.height);

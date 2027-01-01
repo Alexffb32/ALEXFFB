@@ -25,9 +25,10 @@
   <link rel="preload" href="/loja/assets/archivo-latin-wdth-normal-DY7AcnAa.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/loja/assets/geist-latin-wght-normal-BgDaEnEv.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/i18n.css">
+<link rel="stylesheet" href="/assets/nav.css">
   <script type="module" crossorigin src="/loja/assets/scrolling-CZVNtmxr.js"></script>
-  <script type="module" crossorigin src="/loja/assets/product-g1bYxCi1.js"></script>
-  <link rel="stylesheet" crossorigin href="/loja/assets/product-Dp3UrBsv.css">
+  <script type="module" crossorigin src="/loja/assets/product-CJ7Ow9s4.js"></script>
+  <link rel="stylesheet" crossorigin href="/loja/assets/product-CyvErQVr.css">
 </head>
 <body class="page-product">
   <div class="transition" data-transition aria-hidden="true">
@@ -35,20 +36,35 @@
     <p class="transition__txt" data-transition-txt>O Mundo Real</p>
   </div>
 
-  <header class="header is-bar header--fixed" data-header>
-  <nav class="header__nav" aria-label="Principal">
-    <a class="header__link header__link--site" href="/">Home</a>
-    <a class="header__link header__link--site" href="/portfolio/">Portfólio</a>
-    <a class="header__link header__link--site" href="../../index.html" data-swap data-label="Merch">Merch</a>
-    <a class="header__link" href="../../index.html#collection" data-swap data-label="Coleção">Coleção</a>
-    <a class="header__link" href="../../index.html#lookbook" data-swap data-label="Lookbook">Lookbook</a>
+  <header class="sitenav sitenav--store" data-header>
+  <a class="sitenav__logo" href="/" aria-label="Alexandre Bento, início"><img src="/assets/brand/alexffb-escuro.webp" alt="" width="66" height="40"></a>
+  <nav class="sitenav__sections" aria-label="Secções">
+    <a href="../../index.html#collection" data-swap data-label="Coleção">Coleção</a>
+    <a href="../../index.html#lookbook" data-swap data-label="Lookbook">Lookbook</a>
+    <a href="../../index.html#help" data-swap data-label="Ajuda">Ajuda</a>
   </nav>
-  <a class="header__brand" href="../../index.html" data-swap data-label="Merch" aria-label="Voltar à merch"><img class="header__logo" src="../../img/logo-alexffb.webp" alt="" width="678" height="397"></a>
-  <div class="header__actions">
+  <div class="sitenav__pages">
     <button type="button" class="lang" data-lang-toggle>EN</button>
-    <a class="header__link header__help" href="../../index.html#help" data-swap data-label="Ajuda">Ajuda</a>
+    <a href="/loja/" aria-current="page">Merch</a>
+    <a href="/portfolio/">Portfólio</a>
+    <a href="/">Home</a>
+    <a class="sitenav__cta" href="/#signup">Contacto</a>
+    <button type="button" class="sitenav__menu" aria-expanded="false" aria-controls="sitenav-panel">Menu</button>
   </div>
 </header>
+<div class="sitenav-panel" id="sitenav-panel" hidden>
+  <nav aria-label="Secções" data-sections>
+    <a href="../../index.html#collection" data-swap data-label="Coleção">Coleção</a>
+    <a href="../../index.html#lookbook" data-swap data-label="Lookbook">Lookbook</a>
+    <a href="../../index.html#help" data-swap data-label="Ajuda">Ajuda</a>
+  </nav>
+  <nav aria-label="Páginas">
+    <a href="/loja/" aria-current="page">Merch</a>
+    <a href="/portfolio/">Portfólio</a>
+    <a href="/">Home</a>
+    <a class="sitenav__cta" href="/#signup">Contacto</a>
+  </nav>
+</div>
 
   <main class="product" id="content" style="--photo-bg:#2b3547">
     <div class="wrap product__grid">
@@ -223,6 +239,7 @@
 
   <script type="application/json" id="product-data">{"slug":"o-mundo-real","name":"O Mundo Real","kind":"T-shirt oversized","group":"clothing","garments":{"tshirt":{"label":"T-shirt","kind":"T-shirt oversized","see":"Ver a t-shirt","chip":[["Material","100% algodão pré-encolhido"],["Gramagem base","Aprox. 190 g/m²"],["Construção","Tecido tubular, reforço de ombro a ombro"],["Gola","Com elastano"],["Costuras","Duplas nas mangas e na bainha"],["Tamanhos","XS a 3XL"],["Estampa","Nas costas"]]},"hoodie":{"label":"Hoodie","kind":"Hoodie","see":"Ver o hoodie","chip":[["Material","80% algodão, 20% poliéster"],["Gramagem base","280 g/m²"],["Punhos e bainha","Canelado 2x1 tubular"],["Bolsos","Ocultos"],["Capuz","Com pinça, forrado a algodão"],["Estampa","Nas costas"]]}},"colors":[{"id":"branco","name":"Branco","hex":"#f7f8fa","bg":"#2b3547","photos":[["detail","detail-ice-branco","Estampa"],["look","front-ice-branco","Frente"],["look","worn-ice-branco","Vestida"]]},{"id":"preto","name":"Preto","hex":"#17181b","bg":"#c9d2e0","photos":[["detail","detail-ice","Estampa"],["look","front-ice","Frente"],["look","worn-ice","Vestida"]]}]}</script>
 <script src="/assets/i18n.js"></script>
+<script src="/assets/nav.js"></script>
 <script src="/assets/consent.js" defer></script>
 </body>
 </html>

@@ -66,12 +66,30 @@
 }
   </script>
 <link rel="stylesheet" href="/assets/i18n.css">
+<link rel="stylesheet" href="/assets/nav.css">
 </head>
 <body class="wl-body">
-  <header class="wl-header">
-    <a href="/" class="wl-logo" aria-label="Alexandre Bento, início"><img class="brand-logo" src="/assets/brand/alexffb-escuro.webp" alt="" height="40"></a>
-    <nav class="wl-nav" aria-label="Principal"><a href="/">Home</a><a href="/portfolio/">Portfólio</a><a href="/loja/">Merch</a><button type="button" class="lang" data-lang-toggle>EN</button></nav>
-  </header>
+<header class="sitenav">
+  <a class="sitenav__logo" href="/" aria-label="Alexandre Bento, início"><img src="/assets/brand/alexffb-escuro.webp" alt="" width="66" height="40"></a>
+  <nav class="sitenav__sections" aria-label="Secções">
+  </nav>
+  <div class="sitenav__pages">
+    <button type="button" class="lang" data-lang-toggle>EN</button>
+    <a href="/loja/">Merch</a>
+    <a href="/portfolio/">Portfólio</a>
+    <a href="/">Home</a>
+    <a class="sitenav__cta" href="/#signup">Contacto</a>
+    <button type="button" class="sitenav__menu" aria-expanded="false" aria-controls="sitenav-panel">Menu</button>
+  </div>
+</header>
+<div class="sitenav-panel" id="sitenav-panel" hidden>
+  <nav aria-label="Páginas">
+    <a href="/loja/">Merch</a>
+    <a href="/portfolio/">Portfólio</a>
+    <a href="/">Home</a>
+    <a class="sitenav__cta" href="/#signup">Contacto</a>
+  </nav>
+</div>
 
   <main class="wl-main" style="align-items:flex-start;">
     <article class="wl-legal">
@@ -134,6 +152,7 @@
     Alexandre Bento © 2026. Todos os direitos reservados.
   </footer>
 <script src="/assets/i18n.js"></script>
+<script src="/assets/nav.js"></script>
 <script src="/assets/consent.js" defer></script>
 </body>
 </html>

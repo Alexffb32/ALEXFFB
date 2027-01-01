@@ -24,6 +24,7 @@
   if (lang !== 'en') return;
 
   var EN = {
+    'Página inicial do site da Layout Agency': 'Home page of the Layout Agency website', 'Página inicial do site da Associação Selfmade': 'Home page of the Selfmade Association website', 'Página inicial do site da Aeternus Progressus': 'Home page of the Aeternus Progressus website', 
     /* shared */
     'Saltar para o conteúdo': 'Skip to content', 'Início': 'Home', 'Sobre': 'About', 'O que faço': 'What I do', 'Percurso': 'Journey',
     'Explorar': 'Explore', 'Contacto': 'Contact', 'Portfólio': 'Portfolio', 'Falar comigo': 'Talk to me', 'Menu': 'Menu', 'Fechar': 'Close',
@@ -81,7 +82,7 @@
     'O símbolo da coleção: um burro de arreios dentro de um proibido.': 'The symbol of the collection: a donkey in harness inside a "forbidden" sign.',
     'Conduzo grandes projetos que vão ajudar a moldar o futuro da Europa.': "I lead major projects that will help shape Europe's future.",
     'No ginásio, no desporto e no trabalho.': 'At the gym, in sport and at work.', 'O mundo real não quer saber do teu 1.º diploma.': "The real world doesn't care about your 1st diploma.",
-    'Ver o mundo também é aprender.': 'Seeing the world is learning too.', 'Um negócio que queiras construir ou uma parceria: leio tudo pessoalmente.': 'A business you want to build or a partnership: I read everything myself.',
+    'Ver o mundo também é aprender.': 'Seeing the world is learning too.', 'Parlamento Europeu': 'European Parliament', 'Web Summit': 'Web Summit', 'Lisboa · 2026': 'Lisbon · 2026', 'Ver o que vem a seguir.': 'Seeing what comes next.', 'Erasmus+ Juventude': 'Erasmus+ Youth', 'À conversa sobre participação e democracia.': 'Talking about participation and democracy.', 'Pausa': 'Break', 'Portugal': 'Portugal', 'Um negócio que queiras construir ou uma parceria: leio tudo pessoalmente.': 'A business you want to build or a partnership: I read everything myself.',
     'Vou precisar de gente qualificada a trabalhar para mim.': "I'm going to need qualified people working for me.", 'Fora do escritório': 'Out of the office',
     'O caminho também se faz fora da secretária.': 'The path is also made away from the desk.', 'Trabalho com jovens empreendedores por Portugal e pela Europa.': 'I work with young entrepreneurs across Portugal and Europe.',
     'Nenhum diploma é necessário.': 'No diploma needed.', 'Desligar': 'Switching off', 'Campo': 'Countryside', 'Parar um bocado também faz parte.': 'Stopping for a while is part of it too.',

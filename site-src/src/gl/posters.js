@@ -1,6 +1,6 @@
 // The school's posters, drawn in code (canvas): they go into the cards spinning around the man as if
 // they were photos. Red, ink and white, in Mona Sans (wide in the labels, narrow in the titles).
-const RED = '#f01810';
+const RED = '#ff5a1f';
 const INK = '#0b0b0d';
 const WHITE = '#ffffff';
 const ICE = '#f3f3f1';
@@ -92,7 +92,7 @@ const POSTERS = {
   intensive: { w: 1024, h: 1024, draw(ctx, W) {
     ctx.fillStyle = INK;
     ctx.fillRect(0, 0, W, W);
-    pixels(ctx, 0, 0, 16, 16, 64, 'rgba(240,24,16,0.55)', 31);
+    pixels(ctx, 0, 0, 16, 16, 64, 'rgba(255, 90, 31,0.55)', 31);
     logo(ctx, 64, 64, WHITE);
     fullLine(ctx, 'MÉDIA 18', 'narrow', 56, 560, W - 112, WHITE);
     text(ctx, 'ZERO CURSOS', 'wide', 76, 60, 680, RED);
