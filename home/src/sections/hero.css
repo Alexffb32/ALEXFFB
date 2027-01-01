@@ -142,7 +142,7 @@
 }
 .hero__button svg { width: 18px; height: 18px; transition: translate 0.2s var(--ease); }
 @media (hover: hover) and (pointer: fine) {
-  html:not(.scrolling) .hero__button:hover { background-color: #ff3a2e; }
+  html:not(.scrolling) .hero__button:hover { background-color: #ff7a47; }
   html:not(.scrolling) .hero__button:hover svg { translate: 0 3px; }
 }
 .hero__local {

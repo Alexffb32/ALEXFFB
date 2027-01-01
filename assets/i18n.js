@@ -24,6 +24,7 @@
   if (lang !== 'en') return;
 
   var EN = {
+    'Página inicial do site da Layout Agency': 'Home page of the Layout Agency website', 'Página inicial do site da Associação Selfmade': 'Home page of the Selfmade Association website', 'Página inicial do site da Aeternus Progressus': 'Home page of the Aeternus Progressus website', 
     /* shared */
     'Saltar para o conteúdo': 'Skip to content', 'Início': 'Home', 'Sobre': 'About', 'O que faço': 'What I do', 'Percurso': 'Journey',
     'Explorar': 'Explore', 'Contacto': 'Contact', 'Portfólio': 'Portfolio', 'Falar comigo': 'Talk to me', 'Menu': 'Menu', 'Fechar': 'Close',

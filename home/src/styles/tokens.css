@@ -10,9 +10,9 @@
   --wire-strong: rgba(255, 255, 255, 0.16);
 
   /* accent: pure red as a block, as the brand asks */
-  --red: #e8261c;         /* button, square period, closer card */
-  --red-text: #ff4a3d;   /* numbers, labels and words in red on black */
-  --red-shadow: rgba(255, 46, 30, 0.45);
+  --red: #ff5a1f;         /* button, square period, closer card */
+  --red-text: #ff5a1f;   /* numbers, labels and words in red on black */
+  --red-shadow: rgba(255, 90, 31, 0.45);
   --title-top: #c9241b;      /* PORTFOLIO: red that darkens downward */
   --title-pe: #4d0e0b;
   --card-top: #8e1a14;        /* red card in About */

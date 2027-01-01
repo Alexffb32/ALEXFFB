@@ -4,7 +4,7 @@ import { gsap } from 'gsap';
 
 export const COLORS = [
   '#8be3c9', '#ffd36e', '#c2a8ff', '#ff9fb8', '#72d4ff', '#ffb07c',
-  '#a6ee8c', '#f5a6ff', '#9fb4ff', '#ffe28f', '#7ff0dd', '#ff9a8e',
+  '#a6ee8c', '#f5a6ff', '#9fb4ff', '#ffe28f', '#7ff0dd', '#ff9a6b',
   '#c6ec8a', '#ffc6a8', '#9ee6ff', '#dcb4ff', '#ffd0e4', '#b7f5c4',
   // the ones that arrive as reinforcement in the lower sections
   '#ffe0a3', '#a8c8ff', '#f0b8ff', '#8ff0b0', '#ffb3c8', '#b9e8ff',

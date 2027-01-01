@@ -3,8 +3,7 @@
 @font-face { font-family: 'Bar Sans'; src: url('/assets/fonts/mona-sans-latin.woff2') format('woff2'); font-weight: 200 900; font-stretch: 75% 125%; font-display: swap; }
 @font-face { font-family: 'Bar Sans'; src: url('/assets/fonts/mona-sans-latin-ext.woff2') format('woff2'); font-weight: 200 900; font-stretch: 75% 125%; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1EFF, U+20A0-20AB; }
 
-.sitenav, .sitenav-panel { --bar-accent: #ee1c12; --bar-accent-ink: #fff; --bar-h: 76px; font-family: 'Bar Sans', system-ui, sans-serif; }
-.sitenav--store, .sitenav--store + .sitenav-panel { --bar-accent: #ff5a1f; --bar-accent-ink: #121418; }
+.sitenav, .sitenav-panel { --bar-accent: #ff5a1f; --bar-accent-ink: #121418; --bar-h: 76px; font-family: 'Bar Sans', system-ui, sans-serif; }
 
 .sitenav {
   position: fixed; top: 0; left: 0; right: 0; z-index: 1000; box-sizing: border-box; height: var(--bar-h);

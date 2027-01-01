@@ -32,7 +32,7 @@ const portrait = matchMedia('(max-width: 760px), (max-width: 1100px) and (orient
 const intro = document.querySelector('.intro');
 const line = document.querySelector('.intro__line i');
 const header = document.querySelector('.sitenav');
-const RED = '#f01810';
+const RED = '#ff5a1f';
 const PAPER = '#0b0b0d'; // the floor outside Styles (--paper)
 const TURN = Math.PI * 2;
 // the man's width over his height (open arms)

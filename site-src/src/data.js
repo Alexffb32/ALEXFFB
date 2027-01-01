@@ -127,7 +127,7 @@ export const FESTIVALS = [
 export const PLANS = [
   {
     id: 'portfolio', name: 'Portfólio', prefix: '', price: '3', suffix: ' projetos',
-    note: 'O que estou a construir.', items: ['Layout Agency', 'Aeternus Progressus', 'Anti University'],
+    note: 'O que estou a construir.', items: ['Layout Agency', 'Associação Selfmade', 'Aeternus Progressus'],
     cta: 'Ver o portfólio', href: 'portfolio/',
   },
   {
