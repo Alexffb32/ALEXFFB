@@ -192,7 +192,7 @@
   .contact__note { display: none; }
   .contact__link { font-size: 30px; }
   .signup__actions { top: auto; bottom: calc(108px + env(safe-area-inset-bottom)); left: var(--margin); right: var(--margin); justify-content: center; gap: 12px; }
-  .signup__btn { flex: 1; max-width: 200px; min-width: 0; min-height: 46px; padding: 0 12px; }
+  .signup__btn { min-width: 0; min-height: 46px; padding: 0 18px; font-size: 12px; letter-spacing: 0; white-space: nowrap; }
   .contact--left { bottom: calc(248px + env(safe-area-inset-bottom)); }
   .contact--right { bottom: calc(174px + env(safe-area-inset-bottom)); }
 }

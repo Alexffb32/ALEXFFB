@@ -60,10 +60,10 @@ export function initSchedule({ reduced = false } = {}) {
     list.setAttribute('aria-labelledby', `tab-${day}`);
     list.innerHTML = classes.map((a) => {
       const name = a.title;
-      return `<li><a class="session" data-photo="${PHOTOS[a.title] ?? ''}" href="#signup" aria-label="${name}, ${d.name}: ${a.level}, ${a.where}. Falar comigo">`
+      return `<li><a class="session" data-photo="${PHOTOS[a.title] ?? ''}" href="#signup" aria-label="${name}, ${d.name}: ${a.level}, ${a.where}. Entrar em contacto">`
         + `<span class="session__time">${hour12(a.time)}</span><span class="session__style">${name}</span>`
         + `<span class="session__level">${a.level}</span><span class="session__where">${a.where}</span>`
-        + `<span class="session__cta">Falar comigo${ARROW}</span></a></li>`;
+        + `<span class="session__cta">Entrar em contacto${ARROW}</span></a></li>`;
     }).join('');
     const n = classes.length;
     const suffix = style === 'all' ? '' : ` · ${styleName(style)}`;

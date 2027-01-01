@@ -38,7 +38,7 @@ export function initPanel({ onOpen, onClose, onViewSchedule }) {
       li.innerHTML = `<b>${day} · ${a.title}</b><span>${a.level}</span><span>${a.where}</span>`;
       return li;
     }));
-    cta.textContent = item.href === 'loja/' ? 'Ver a Merch' : item.href ? 'Ver o portfólio' : 'Falar comigo';
+    cta.textContent = item.href === 'loja/' ? 'Ver a Merch' : item.href ? 'Ver portfólio' : 'Entrar em contacto';
     cta.href = item.href ?? SCHOOL.phone.link;
     cta.target = item.href ? '_self' : '_blank';
     dialog.querySelector('.panel__text').scrollTop = 0;

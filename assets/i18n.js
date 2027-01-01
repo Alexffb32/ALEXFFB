@@ -27,7 +27,7 @@
     'Página inicial do site da Layout Agency': 'Home page of the Layout Agency website', 'Página inicial do site da Associação Selfmade': 'Home page of the Selfmade Association website', 'Página inicial do site da Aeternus Progressus': 'Home page of the Aeternus Progressus website', 
     /* shared */
     'Saltar para o conteúdo': 'Skip to content', 'Início': 'Home', 'Sobre': 'About', 'O que faço': 'What I do', 'Percurso': 'Journey',
-    'Explorar': 'Explore', 'Contacto': 'Contact', 'Portfólio': 'Portfolio', 'Falar comigo': 'Talk to me', 'Menu': 'Menu', 'Fechar': 'Close',
+    'Explorar': 'Explore', 'Contacto': 'Contact', 'Portfólio': 'Portfolio', 'Falar comigo': 'Talk to me', 'Entrar em contacto': 'Get in touch', 'Ver portfólio': 'View portfolio', 'Ver toda a coleção': 'See the whole collection', 'Menu': 'Menu', 'Fechar': 'Close',
     'Privacidade': 'Privacy', 'Termos': 'Terms', 'Voltar ao topo': 'Back to top', 'Principal': 'Main', 'Secções': 'Sections', 'Páginas': 'Pages',
     'Este site usa apenas cookies essenciais. Não há publicidade nem análise de visitas.': 'This site only uses essential cookies. There is no advertising and no visitor analytics.',
     'Política de Cookies': 'Cookie Policy', 'Só o essencial': 'Essential only', 'Aceitar': 'Accept', 'A enviar…': 'Sending…',
@@ -243,7 +243,7 @@
   var word = function (k) { return has(k) ? EN[k] : k; };
   var count = function (n) { return n + (n === '1' ? ' milestone' : ' milestones'); };
   var PATTERNS = [
-    [/^(.+), ([^,:]+): (.+), ([^,]+)\. Falar comigo$/, function (m) { return word(m[1]) + ', ' + word(m[2]) + ': ' + word(m[3]) + ', ' + word(m[4]) + '. Talk to me'; }],
+    [/^(.+), ([^,:]+): (.+), ([^,]+)\. Entrar em contacto$/, function (m) { return word(m[1]) + ', ' + word(m[2]) + ': ' + word(m[3]) + ', ' + word(m[4]) + '. Get in touch'; }],
     [/^(.+?)(,| ·|:) (\d+) marcos?(?: · (.+?))?(\.?)$/, function (m) { return word(m[1]) + m[2] + ' ' + count(m[3]) + (m[4] ? ' · ' + word(m[4]) : '') + m[5]; }],
     [/^Velocidade dos agentes: (.+)$/, function (m) { return 'Agent speed: ' + m[1]; }],
     [/^Guardar (.+) nos favoritos$/, function (m) { return 'Save ' + m[1] + ' to favourites'; }],
