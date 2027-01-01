@@ -27,7 +27,7 @@ const header = () => `<header class="sitenav sitenav--store" data-header>
     <a href="/loja/" aria-current="page">Merch</a>
     <a href="/portfolio/">Portfólio</a>
     <a href="/">Home</a>
-    <a class="sitenav__cta" href="/#signup">Entrar em contacto</a>
+    <a class="sitenav__cta" href="/contacto/">Entrar em contacto</a>
     <button type="button" class="sitenav__menu" aria-expanded="false" aria-controls="sitenav-panel">Menu</button>
   </div>
 </header>
@@ -41,7 +41,7 @@ const header = () => `<header class="sitenav sitenav--store" data-header>
     <a href="/loja/" aria-current="page">Merch</a>
     <a href="/portfolio/">Portfólio</a>
     <a href="/">Home</a>
-    <a class="sitenav__cta" href="/#signup">Entrar em contacto</a>
+    <a class="sitenav__cta" href="/contacto/">Entrar em contacto</a>
   </nav>
 </div>`;
 

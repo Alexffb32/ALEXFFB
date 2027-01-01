@@ -136,6 +136,6 @@ export const PLANS = [
   {
     id: 'contacto', name: 'Falar comigo', prefix: '', price: '24', suffix: ' h',
     note: 'O tempo em que respondo.', items: ['Negócios e projetos', 'Parcerias', 'Ou só dizer olá'],
-    cta: 'Entrar em contacto', href: 'https://wa.me/351968398460',
+    cta: 'Entrar em contacto', href: 'contacto/',
   },
 ];

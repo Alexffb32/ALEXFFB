@@ -1,0 +1,29 @@
+.column { position: absolute; top: 21vh; width: min(34vw, 450px); visibility: hidden; }
+.column.is-live { visibility: visible; }
+.column--memory { right: 8.5vw; }
+.column--agents { left: calc(var(--gutter) + 2vw); }
+.column__text { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.column__p { color: var(--gray); font-size: 15px; line-height: 1.5; max-width: 40ch; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag { min-height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--glass); font-size: 13px; cursor: pointer; }
+.tag[aria-pressed='true'] { background: var(--ice); color: var(--black); }
+.column__stack { position: relative; margin-top: 22px; }
+.card { position: absolute; top: 0; left: 0; right: 0; padding: 18px; border-radius: var(--r-card); background: var(--card); border: 1px solid var(--line); -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2); transform-origin: 50% 0; }
+.card:not(.is-front) { pointer-events: none; }
+.card__top { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--gray); }
+.card__big { margin: 16px 0; font-size: clamp(20px, 2vw, 28px); font-weight: 500; letter-spacing: -.012em; overflow-wrap: anywhere; }
+.card__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.card__note { margin-top: 14px; font-size: 12px; color: var(--dim); line-height: 1.5; }
+.pending { margin-top: 6px; }
+.pending li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 0; border-top: 1px solid var(--line); }
+.pending li:first-child { border-top: 0; }
+.pending li > span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.pending b { font-weight: 500; font-size: 14px; }
+.pending small { color: var(--gray); font-size: 12px; }
+@media (max-width: 760px) {
+  .column, .column--memory, .column--agents { left: var(--gutter); right: var(--gutter); top: auto; bottom: calc(22px + env(safe-area-inset-bottom)); width: auto; }
+  .column::before { content: ''; position: absolute; left: calc(-1 * var(--gutter)); right: calc(-1 * var(--gutter)); bottom: -30px; height: 380px; background: linear-gradient(rgba(6,6,7,0), rgba(6,6,7,.95) 150px); }
+  .column__text, .card { position: absolute; bottom: 0; top: auto; left: 0; right: 0; transform-origin: 50% 100%; }
+  .column__stack { margin: 0; }
+  .column__stack { height: 0; }
+}
