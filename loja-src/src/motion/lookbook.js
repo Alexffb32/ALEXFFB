@@ -4,15 +4,7 @@ import { gsap } from './ease.js';
 
 export function lookbook() {
   const s = document.querySelector('.lookbook');
-  if (!s) return;
-  const reduced = document.documentElement.classList.contains('reduced');
-  // the clip only downloads and plays while it is on screen; with reduced motion the visitor starts it
-  for (const v of s.querySelectorAll('[data-clip]')) {
-    v.muted = true;
-    if (reduced) { v.controls = true; continue; }
-    new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => { v.controls = true; }); else v.pause(); }, { threshold: 0.25 }).observe(v);
-  }
-  if (reduced) return;
+  if (!s || document.documentElement.classList.contains('reduced')) return;
   const columns = [...s.querySelectorAll('.column')];
   const slack = [[40, 40], [170, 110]]; // [top at the start, bottom at the end] of each column, in px
   columns.forEach((c, i) => {
