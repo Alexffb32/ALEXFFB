@@ -125,7 +125,7 @@ ${fs.map(([kind, n, caption], k) => `        <figure class="photo photo--${kind}
       <aside class="product__buy" data-enter-pdp>
         <div class="product__group">
           <p class="product__lbl">Cor <span data-color-name>${esc(c.name)}</span></p>
-          <span class="product__tone" data-tone-toggle></span>
+          <button class="toggle" type="button" role="switch" aria-checked="false" aria-label="T-shirt preta" data-tone-toggle><span class="toggle__sun"></span><svg class="toggle__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3a9 9 0 1 0 0 18a14 14 0 0 1 0-18z"/></svg></button>
         </div>
         <div class="product__group">
           <p class="product__lbl">Gramagem</p>

@@ -103,8 +103,7 @@ html.reduced [data-enter-pdp], html.reduced .product__photos .photo { opacity: 1
   .related__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-/* colour switch and weight ruler */
-.product__tone { --dnt-w: 92px; align-self: flex-start; }
+/* weight ruler */
 .product__group:has([data-weight]) { align-self: stretch; width: 100%; max-width: 360px; }
 .rlp.weight-ruler { --rlp-gap: 5px; margin-top: 4px; }
 .rlp.weight-ruler .rlp-ch.is-unit { color: var(--rlp-on-ink); }

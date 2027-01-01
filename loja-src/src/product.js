@@ -1,6 +1,5 @@
 // Product page: day and night toggle for the color (the photos of the color, with their background), the photo index following the scroll,
 // the "Goes with" cards, the transition between pages and the footer.
-import { dayNightToggle } from './ui/day-night-toggle.js';
 import { rulerPicker } from './ui/ruler-picker.js';
 import { createScroll, goTo } from './motion/scroll.js';
 import { scrollbar } from './motion/scrollbar.js';
@@ -31,7 +30,7 @@ const data = JSON.parse($('#product-data').textContent);
 const main = $('.product');
 const photos = () => [...document.querySelectorAll('[data-photo]')];
 const colorName = $('[data-color-name]');
-const toggle = dayNightToggle($('[data-tone-toggle]'), { label: 'T-shirt preta', onChange: (black) => pickColor(black ? 'preto' : 'branco') });
+const toggle = $('[data-tone-toggle]');
 const root = $('meta[name="root"]').content;
 
 // entrance (after the transition, if it came through it)
@@ -43,7 +42,9 @@ const pickColor = (id, { animate = true } = {}) => {
   const c = data.colors.find((k) => k.id === id);
   if (!c) return;
   color = c;
-  toggle.set(id === 'preto');
+  const night = id === 'preto';
+  toggle.classList.toggle('is-night', night);
+  toggle.setAttribute('aria-checked', String(night));
   colorName.textContent = c.name;
   // the other designs beside the photo, and their links, follow the colour
   for (const a of document.querySelectorAll('.designs .design')) {
@@ -67,6 +68,7 @@ const pickColor = (id, { animate = true } = {}) => {
   });
   if (animate) history.replaceState(null, '', `#${id}`);
 };
+toggle.addEventListener('click', () => pickColor(color.id === 'branco' ? 'preto' : 'branco'));
 // WEIGHT (gramagem): light, medium or heavy on a ruler; the choice stays while moving between designs
 const WEIGHTS = ['Leve', 'Médio', 'Pesado'];
 const EVERY = 20; // ticks between two weights
