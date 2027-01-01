@@ -19,3 +19,4 @@
 .number__value { display: flex; align-items: baseline; gap: 6px; font-family: var(--f-title); font-weight: 800; font-stretch: 80%; font-size: calc(52 * var(--su)); line-height: 1; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
 .number__value small { font-size: 0.34em; font-stretch: 100%; letter-spacing: 0.02em; }
 .number__caption { margin-top: 8px; max-width: 24ch; font-size: 13px; line-height: 1.4; color: rgb(247 248 250 / 0.82); }
+.featured__name img { display: block; width: calc(150 * var(--su)); min-width: 96px; height: auto; }

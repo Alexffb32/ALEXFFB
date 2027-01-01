@@ -1,0 +1,149 @@
+/* the colors: change them here. The needle and the tag in a near-black ink, the ruler in cool gray and a single accent
+   (the number of the major tick under the needle and the focus ring) */
+.rlp {
+  --rlp-ink: #15171c;
+  --rlp-on-ink: #ffffff;
+  --rlp-on-ink-soft: rgba(255, 255, 255, .62);
+  --rlp-tick: #c9ced7;
+  --rlp-major: #8e95a2;
+  --rlp-hover: #4f5663;
+  --rlp-mark: #7b8290;
+  --rlp-accent: #2f5bff;
+  --rlp-shade: rgba(18, 22, 32, .26);
+  --rlp-out: cubic-bezier(.23, 1, .32, 1);
+  --rlp-move: cubic-bezier(.45, 0, .55, 1);
+
+  /* the sizes follow the component width. --rlp-gap (the gap between ticks), --rlp-tick-h (the height of the major ticks)
+     and --rlp-fs (the tag font size) can come from outside, in a class on the component or an ancestor: the CSS only reads */
+  --rlp-g: var(--rlp-gap, clamp(8px, 2.5cqw, 12px));
+  --rlp-th: var(--rlp-tick-h, clamp(34px, 10.5cqw, 50px));
+  --rlp-f: var(--rlp-fs, clamp(15px, 4.4cqw, 21px));
+  --rlp-mf: clamp(11px, 2.9cqw, 13px);
+  --rlp-tw: 2px;
+  --rlp-nw: 3px;
+  --rlp-ph: calc(var(--rlp-f) * 2.15);
+  --rlp-top: 5px;
+  --rlp-rail-y: calc(var(--rlp-top) + var(--rlp-ph) + 17px);
+  --rlp-base-y: calc(var(--rlp-rail-y) + var(--rlp-th));
+
+  position: relative; display: block; box-sizing: border-box; width: 100%; max-width: 100%; border-radius: 16px;
+  container-type: inline-size;
+  font: 400 16px/1 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: normal; text-align: left; color: var(--rlp-ink);
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+  /* the vertical belongs to the page: on touch, dragging up and down scrolls */
+  cursor: grab; touch-action: pan-y;
+  user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+}
+.rlp *, .rlp *::before, .rlp *::after { box-sizing: border-box; }
+.rlp:focus { outline: none; }
+.rlp:focus-visible { outline: 2px solid var(--rlp-accent); outline-offset: 6px; }
+.rlp[data-grab] { cursor: grabbing; }
+.rlp[data-disabled] {
+  --rlp-ink: #b4b9c2;
+  --rlp-tick: #e1e4e9;
+  --rlp-major: #c8ccd3;
+  --rlp-mark: #b4b9c2;
+  --rlp-accent: #b4b9c2;
+  --rlp-shade: transparent;
+  cursor: not-allowed;
+}
+.rlp-box { position: relative; height: calc(var(--rlp-base-y) + 11px + var(--rlp-mf) * 1.4 + 5px); }
+.rlp-probe { position: absolute; left: 0; top: 0; width: var(--rlp-g); height: 0; visibility: hidden; }
+
+/* the ruler: the ticks rise from an invisible baseline (the foot of each one hides below it) and the height
+   of each one changes through translateY, so the top end stays round */
+.rlp-scale { position: absolute; z-index: 1; inset: var(--rlp-rail-y) 0 0; overflow: hidden; contain: layout paint; }
+.rlp-rail { position: absolute; inset: 0 0 auto; height: var(--rlp-th); overflow: hidden; }
+.rlp-tick {
+  position: absolute; left: calc(var(--rlp-tw) / -2); bottom: -3px;
+  width: var(--rlp-tw); height: calc(var(--rlp-th) * .72 + 3px);
+  border-radius: 99px; background: var(--rlp-tick);
+}
+.rlp-tick--major { height: calc(var(--rlp-th) + 3px); background: var(--rlp-major); }
+.rlp-marks { position: absolute; inset: calc(var(--rlp-th) + 11px) 0 auto; height: calc(var(--rlp-mf) * 1.4); }
+.rlp-num {
+  position: absolute; left: 0; top: 0; display: flex; justify-content: center; width: 0;
+  color: var(--rlp-mark); font-size: var(--rlp-mf); font-weight: 500; line-height: 1.4;
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.rlp-num.is-on { color: var(--rlp-accent); }
+
+/* the needle: crosses the ruler and goes just past the baseline, without touching the major tick's number; thickens on grab */
+.rlp-needle {
+  position: absolute; z-index: 2; left: 50%; top: calc(var(--rlp-top) + var(--rlp-ph) * .5);
+  width: var(--rlp-nw); height: calc(var(--rlp-base-y) - var(--rlp-top) - var(--rlp-ph) * .5 + 7px);
+  margin-left: calc(var(--rlp-nw) / -2); border-radius: 99px; background: var(--rlp-ink);
+  transition: transform .14s var(--rlp-out);
+}
+.rlp[data-grab] .rlp-needle { transform: scaleX(1.4); transition-duration: .18s; }
+
+/* the tag: lifts 3 px on grab; the snap pulse is on .rlp-pin, from the tip. The pill has three pieces: two round caps
+   that move sideways and the middle stretched with scaleX, which distorts no corner */
+.rlp-tag {
+  position: absolute; z-index: 3; left: 50%; top: var(--rlp-top); width: 0; height: calc(var(--rlp-ph) + 7px);
+  transition: transform .14s var(--rlp-out);
+}
+.rlp[data-grab] .rlp-tag { transform: translate3d(0, -3px, 0); transition-duration: .18s; }
+.rlp-pin {
+  position: absolute; inset: 0; transform-origin: 50% 100%;
+  color: var(--rlp-on-ink); font-size: var(--rlp-f); font-weight: 650; letter-spacing: -.01em;
+  font-variant-numeric: tabular-nums;
+}
+.rlp-cap, .rlp-mid {
+  position: absolute; top: 0; height: var(--rlp-ph); background: var(--rlp-ink);
+  transition: transform .26s var(--rlp-move);
+}
+.rlp-cap { left: calc(var(--rlp-ph) / -2); width: var(--rlp-ph); border-radius: 50%; }
+.rlp-mid { left: -50px; width: 100px; }
+.rlp-shade {
+  position: absolute; left: -50px; top: calc(var(--rlp-ph) * .5); width: 100px; height: calc(var(--rlp-ph) * .95);
+  background: radial-gradient(closest-side, var(--rlp-shade), transparent);
+  transition: transform .26s var(--rlp-move), opacity .18s var(--rlp-out);
+}
+.rlp[data-grab] .rlp-shade { opacity: .65; }
+.rlp-tip { position: absolute; left: -7px; top: calc(var(--rlp-ph) - 1px); display: block; width: 14px; height: 7px; fill: var(--rlp-ink); }
+
+/* the text: each character in a slot positioned by transform; each digit on a tape that rolls vertically, in a window
+   with its edges faded by a mask. The prefix and the unit sit one shade below the number */
+.rlp-text { position: absolute; left: 0; top: calc((var(--rlp-ph) - 1.5em) / 2); height: 1.5em; }
+.rlp-ch {
+  position: absolute; left: 0; top: 0; display: block; height: 1.5em; line-height: 1.5em; white-space: pre;
+  transition: transform .26s var(--rlp-move), opacity .22s var(--rlp-out);
+}
+.rlp-ch.is-unit { color: var(--rlp-on-ink-soft); }
+.rlp-ch.is-in { transition-delay: 70ms; }
+.rlp-ch.is-out { transition-duration: .16s, .14s; }
+.rlp-drum {
+  display: block; height: 1.5em; overflow: hidden;
+  -webkit-mask-image: linear-gradient(transparent, #000 21%, #000 79%, transparent);
+  mask-image: linear-gradient(transparent, #000 21%, #000 79%, transparent);
+}
+.rlp-col { display: block; white-space: pre; text-align: center; }
+.rlp-meter { position: absolute; left: 0; top: 0; white-space: pre; visibility: hidden; }
+
+/* before JavaScript (SSR), a plain pill with the value; the engine swaps it for the three-piece one */
+.rlp-static {
+  position: absolute; left: 0; top: 0; display: flex; align-items: center; transform: translateX(-50%);
+  height: var(--rlp-ph); min-width: calc(var(--rlp-ph) * 1.5); padding: 0 calc(var(--rlp-ph) * .42);
+  border-radius: 999px; background: var(--rlp-ink); white-space: pre;
+}
+.rlp[data-live] .rlp-static { display: none; }
+.rlp:not([data-live]) :is(.rlp-cap, .rlp-mid, .rlp-shade, .rlp-text) { visibility: hidden; }
+
+/* nothing animates before the mount settles, nor on resizes */
+.rlp:not([data-ready]) *, .rlp[data-still] * { transition: none !important; }
+
+/* hover with a mouse only; in the system's high contrast mode, the tag and the ruler keep their colors */
+@media (hover: hover) and (pointer: fine) {
+  .rlp-tick.is-hover { background: var(--rlp-hover); }
+}
+@media (forced-colors: active) {
+  .rlp-cap, .rlp-mid, .rlp-tip, .rlp-needle, .rlp-tick, .rlp-static { forced-color-adjust: none; }
+}
+
+/* reduced motion: the engine drops the coast, the spring and the spin; here the width slide and the tag lift go */
+@media (prefers-reduced-motion: reduce) {
+  .rlp-ch, .rlp-cap, .rlp-mid, .rlp-shade, .rlp-tag, .rlp-needle { transition: none !important; }
+  .rlp[data-grab] .rlp-tag { transform: none; }
+}

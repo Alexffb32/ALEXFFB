@@ -1,5 +1,5 @@
 /* Mobile (390 px reference; the hero has its own block in hero.css): two-column grid, scenes with their own
-   composition, accessories in a native drag row, the reviews ridge at screen width and the footer with the
+   composition, the reviews ridge at screen width and the footer with the
    name and the people at the same scale. */
 @media (max-width: 899px) {
   .section { padding: calc(88 * var(--su)) 0; }
@@ -38,18 +38,6 @@
   .pin[data-side='left'] { --x: 31% !important; } /* the label has to fit between the piece and the edge of the screen */
   .anatomy__specs { bottom: 96px; font-size: 12px; }
   .anatomy__buy { top: auto; bottom: 24px; right: auto; left: var(--margin); }
-  .accessories__top { flex-direction: column; align-items: flex-start; gap: 16px; }
-  .accessories__side { align-items: flex-start; text-align: left; }
-  .accessories { height: calc(100svh + var(--cover)) !important; }
-  .accessories__stage { justify-content: flex-start; padding-top: 84px; }
-  .accessories__top { margin-bottom: 24px; }
-  .rail {
-    width: auto; margin-inline: 0; padding-inline: var(--margin); border-radius: 0; cursor: auto; touch-action: auto;
-    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--margin); scrollbar-width: none;
-  }
-  .rail::-webkit-scrollbar { display: none; }
-  .rail__row { will-change: auto; }
-  .rail__item { width: clamp(190px, (100svh - 380px) * 0.8, 72vw); scroll-snap-align: start; }
   .lookbook { height: 200svh; }
   .lookbook__stage { grid-template-columns: 1fr; grid-template-rows: auto 1fr; align-items: start; padding-top: 84px; gap: 22px; }
   .lookbook__txt { order: -1; gap: 12px; }
@@ -83,7 +71,3 @@
   .fav::after { content: ''; position: absolute; inset: -5px; border-radius: 50%; }
 }
 
-/* short screen (iPhone with Safari's bars, ~553 to 660 tall): the accessories text drops out so the row fits */
-@media (max-width: 899px) and (max-height: 640px) {
-  .accessories__side p { display: none; }
-}
