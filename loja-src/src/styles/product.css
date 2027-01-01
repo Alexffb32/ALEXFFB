@@ -105,5 +105,5 @@ html.reduced [data-enter-pdp], html.reduced .product__photos .photo { opacity: 1
 
 /* weight ruler */
 .product__group:has([data-weight]) { align-self: stretch; width: 100%; max-width: 360px; }
-.rlp.weight-ruler { --rlp-gap: 5px; margin-top: 4px; }
+.rlp.weight-ruler { --rlp-gap: 5px; --rlp-accent: #f4581c; margin-top: 4px; }
 .rlp.weight-ruler .rlp-ch.is-unit { color: var(--rlp-on-ink); }
