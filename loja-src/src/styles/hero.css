@@ -76,7 +76,6 @@
 
 /* shirt colour: the sun and moon toggle (common.css) */
 .hero__tone { position: absolute; z-index: 3; right: var(--margin); top: calc(var(--u) * 150 - 30px); display: flex; align-items: center; gap: 10px; }
-html.opening .hero__tone { opacity: 0; }
 .hero__colors { right: var(--margin); top: calc(var(--u) * 150 + 24px); display: grid; gap: 10px; }
 .chip {
   display: flex; align-items: center; gap: 12px; width: clamp(196px, calc(var(--u) * 236), 260px); padding: 6px 16px 6px 6px; border-radius: 999px;

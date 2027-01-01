@@ -8,9 +8,8 @@
   <meta name="description" content="A primeira coleção de merch do Alexandre Bento: quatro t-shirts, em preto e branco, com a mensagem nas costas, para quem constrói o próprio caminho. Ainda não está à venda.">
   <meta name="theme-color" content="#1f2530">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <!-- first paint: the background already in the hero color and the intro (logo and altitude) in place. The site stylesheet comes in a
-       <link> (it holds the paint until it arrives), never through the JS. What enters on a step only hides once the JS is up
-       (.js class); if it doesn't load within 4 s, the lock drops and the page shows in full. -->
+  <!-- first paint: the background already in the hero color. The site stylesheet comes in a <link> (it holds the paint until
+       it arrives), never through the JS. If the JS doesn't load within 4 s, the .js class drops and the page shows in full. -->
   <script>
     (function () {
       var d = document.documentElement, q = new URLSearchParams(location.search);
@@ -19,13 +18,11 @@
       var theme = q.get('theme');
       if (theme && /^(graphite|night)$/.test(theme)) d.dataset.theme = theme;
       if (q.has('ready')) d.classList.add('ready');
-      // coming back from another page through the transition: no intro, the transition screen slides up
+      // coming back from another page through the transition: the transition screen slides up
       try { if (sessionStorage.getItem('nix-transition')) { d.classList.add('arriving', 'ready'); sessionStorage.removeItem('nix-transition'); } } catch (e) {}
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('reduced');
       if (matchMedia('(hover: none)').matches) d.classList.add('touch');
-      // opening: the intro is on screen and the hero waits hidden (motion/intro.js removes the class at the end)
-      if (!d.classList.contains('ready') && !d.classList.contains('reduced')) d.classList.add('opening');
-      setTimeout(function () { if (!window.__nixAlive) d.classList.remove('js', 'opening'); }, 4000);
+      setTimeout(function () { if (!window.__nixAlive) d.classList.remove('js'); }, 4000);
     })();
   </script>
   <style>
@@ -40,8 +37,6 @@
 </head>
 <body>
   <a class="skip" href="#collection">Saltar para o conteúdo</a>
-
-  <!-- @section intro -->
 
   <!-- @section header -->
 

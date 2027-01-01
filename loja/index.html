@@ -8,9 +8,8 @@
   <meta name="description" content="A primeira coleção de merch do Alexandre Bento: quatro t-shirts, em preto e branco, com a mensagem nas costas, para quem constrói o próprio caminho. Ainda não está à venda.">
   <meta name="theme-color" content="#1f2530">
   <link rel="icon" href="/loja/favicon.svg" type="image/svg+xml">
-  <!-- first paint: the background already in the hero color and the intro (logo and altitude) in place. The site stylesheet comes in a
-       <link> (it holds the paint until it arrives), never through the JS. What enters on a step only hides once the JS is up
-       (.js class); if it doesn't load within 4 s, the lock drops and the page shows in full. -->
+  <!-- first paint: the background already in the hero color. The site stylesheet comes in a <link> (it holds the paint until
+       it arrives), never through the JS. If the JS doesn't load within 4 s, the .js class drops and the page shows in full. -->
   <script>
     (function () {
       var d = document.documentElement, q = new URLSearchParams(location.search);
@@ -19,34 +18,22 @@
       var theme = q.get('theme');
       if (theme && /^(graphite|night)$/.test(theme)) d.dataset.theme = theme;
       if (q.has('ready')) d.classList.add('ready');
-      // coming back from another page through the transition: no intro, the transition screen slides up
+      // coming back from another page through the transition: the transition screen slides up
       try { if (sessionStorage.getItem('nix-transition')) { d.classList.add('arriving', 'ready'); sessionStorage.removeItem('nix-transition'); } } catch (e) {}
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('reduced');
       if (matchMedia('(hover: none)').matches) d.classList.add('touch');
-      // opening: the intro is on screen and the hero waits hidden (motion/intro.js removes the class at the end)
-      if (!d.classList.contains('ready') && !d.classList.contains('reduced')) d.classList.add('opening');
-      setTimeout(function () { if (!window.__nixAlive) d.classList.remove('js', 'opening'); }, 4000);
+      setTimeout(function () { if (!window.__nixAlive) d.classList.remove('js'); }, 4000);
     })();
   </script>
   <style>html{color:#121418;background:#1f2530}html.arriving{background:#3b4454}body{margin:0}html:not(.settled) *,html:not(.settled) :before,html:not(.settled) :after{transition:none!important}</style>
   <link rel="preload" href="/loja/assets/archivo-latin-wdth-normal-DY7AcnAa.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/loja/assets/geist-latin-wght-normal-BgDaEnEv.woff2" as="font" type="font/woff2" crossorigin>
-  <script type="module" crossorigin src="/loja/assets/index-jjOaIZv6.js"></script>
-  <link rel="modulepreload" crossorigin href="/loja/assets/scrolling-DUgvpYnH.js">
-  <link rel="stylesheet" crossorigin href="/loja/assets/index-CX4svsIy.css">
+  <script type="module" crossorigin src="/loja/assets/index-MHkLZ04n.js"></script>
+  <link rel="modulepreload" crossorigin href="/loja/assets/scrolling-CZVNtmxr.js">
+  <link rel="stylesheet" crossorigin href="/loja/assets/index-Dw_OnwJS.css">
 </head>
 <body>
   <a class="skip" href="#collection">Saltar para o conteúdo</a>
-
-  <!-- Intro: the logo and the altitude climbing with the real loading (fonts and the first-screen photos), over
-     two doors in the hero background color that cover the page. The hero is already built underneath; at the end the doors
-     open along a diagonal strip (motion/intro.js). -->
-<div class="intro" data-intro aria-hidden="true">
-  <div class="intro__doors" data-doors><div class="door door--top"></div><div class="door door--bottom"></div></div>
-  <div class="intro__brand"><img class="intro__logo" src="img/logo-alexffb.webp" alt="" width="678" height="397"></div>
-  <p class="intro__alt"><span class="odo" data-odo></span><span class="intro__m">m</span></p>
-</div>
-
 
   <!-- Header: links on the left, the brand in the middle, help and icons on the right. Over the hero it takes the text color of the
      active color; on scroll it turns into a floating dark bar (motion/header.js). -->

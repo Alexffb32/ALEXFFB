@@ -112,7 +112,6 @@ html.reduced [data-enter-sec], html.ready [data-enter-sec] { opacity: 1 !importa
 .list__consent { display: flex; gap: 8px; align-items: flex-start; font-size: 12px; line-height: 1.4; max-width: 44ch; flex-basis: 100%; }
 .list__consent a { text-decoration: underline; }
 .header__logo { width: 74px; height: auto; }
-.intro__logo { width: 190px; height: auto; }
 .transition__logo { width: 170px; height: auto; }
 
 /* t-shirt or hoodie */
