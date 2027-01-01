@@ -24,7 +24,7 @@ export const GARMENTS = {
   },
 };
 // the hoodie photos sit next to the t-shirt ones: front-hoodie-…, worn-hoodie-… (the print close-up is shared)
-export const photoFor = (name, garment) => (garment === 'hoodie' ? name.replace(/^(front|worn)-/, '$1-hoodie-') : name);
+export const photoFor = (name, garment) => (garment === 'hoodie' ? name.replace(/^detail-/, 'back-hoodie-').replace(/^(front|worn)-/, '$1-hoodie-') : name);
 
 export const PRODUCTS = [
   {
