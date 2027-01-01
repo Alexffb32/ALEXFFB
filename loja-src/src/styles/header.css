@@ -43,7 +43,7 @@
   .header__help, .header__icon, .header__nav .header__link:not(.header__link--site) { display: none; }
   .header__nav { grid-column: 3; grid-row: 1; justify-content: flex-end; gap: 14px; }
   .header__brand { grid-column: 1; }
-  .header__actions { grid-column: 3; }
+  .header__actions { grid-column: 2; grid-row: 1; margin-right: 12px; }
   .header__logo { width: 54px; }
   /* 44 px touch target without changing the drawing */
   .header__icon::after, .header__brand::after { content: ''; position: absolute; inset: -4px; border-radius: 999px; }

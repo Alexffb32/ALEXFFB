@@ -15,7 +15,8 @@
 .nav.scrolled { background: rgba(11, 9, 9, 0.82); }
 .nav__inside {
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: 1fr auto 1fr auto; /* the last column is the PT / EN button */
+  column-gap: 14px;
   align-items: center;
   height: 64px;
   padding: 0 var(--margin);
@@ -75,7 +76,7 @@
 }
 
 @media (max-width: 760px) {
-  .nav__inside { grid-template-columns: 1fr auto; height: 58px; }
+  .nav__inside { grid-template-columns: 1fr auto auto; height: 58px; }
   .nav__links { display: none; }
   .nav__name { font-size: 24px; }
   .nav__cta { font-size: 15px; padding: 12px 0; }
@@ -83,7 +84,7 @@
 
 .nav__shop { display: none; }
 @media (max-width: 760px) {
-  .nav__inside { grid-template-columns: 1fr auto auto auto; column-gap: 16px; }
+  .nav__inside { grid-template-columns: 1fr auto auto auto auto; column-gap: 12px; }
   .nav__shop { display: inline-flex; align-items: center; min-height: 44px; justify-self: end; font-weight: 600; font-size: 14px; color: var(--text); text-decoration: none; }
 }
 
