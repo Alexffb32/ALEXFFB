@@ -33,7 +33,7 @@ export function hero() {
   const modelsBox = el.querySelector('.hero__models');
   const models = Object.fromEntries([...el.querySelectorAll('[data-model]')].map((i) => [i.dataset.model, i]));
   const toggle = el.querySelector('[data-tone-toggle]');
-  const showTone = (t) => { const night = t === 'branco'; toggle.classList.toggle('is-night', night); toggle.setAttribute('aria-checked', String(night)); };
+  const showTone = (t) => { const night = t === 'preto'; toggle.classList.toggle('is-night', night); toggle.setAttribute('aria-checked', String(night)); };
   const thumbs = [...el.querySelectorAll('img[data-shirt]')].filter((i) => i.dataset.shirt.startsWith('mini-'));
   // the black figures only download once the page is on screen (or on the first click)
   const fetchModel = (img) => { if (img.dataset.src && !img.getAttribute('src')) img.src = img.dataset.src; };

@@ -41,7 +41,7 @@ const pickColor = (id, { animate = true } = {}) => {
   const c = data.colors.find((k) => k.id === id);
   if (!c) return;
   color = c;
-  const night = id === 'branco';
+  const night = id === 'preto';
   toggle.classList.toggle('is-night', night);
   toggle.setAttribute('aria-checked', String(night));
   colorName.textContent = c.name;
@@ -68,6 +68,19 @@ const pickColor = (id, { animate = true } = {}) => {
   if (animate) history.replaceState(null, '', `#${id}`);
 };
 toggle.addEventListener('click', () => pickColor(color.id === 'branco' ? 'preto' : 'branco'));
+// WEIGHT (gramagem): light, medium or heavy; the choice stays while moving between designs
+const weight = $('[data-weight]');
+const WEIGHTS = ['Leve', 'Médio', 'Pesado'];
+const showWeight = () => {
+  const name = WEIGHTS[weight.value];
+  $('[data-weight-name]').textContent = name;
+  weight.setAttribute('aria-valuetext', name);
+  weight.style.setProperty('--fill', `${weight.value * 50}%`);
+};
+try { const saved = sessionStorage.getItem('alexffb-weight'); if (saved !== null) weight.value = saved; } catch { /* no storage */ }
+weight.addEventListener('input', () => { showWeight(); try { sessionStorage.setItem('alexffb-weight', weight.value); } catch { /* no storage */ } });
+showWeight();
+
 const fromUrl = location.hash.slice(1);
 if (fromUrl && data.colors.some((k) => k.id === fromUrl)) pickColor(fromUrl, { animate: false });
 
