@@ -1,0 +1,3 @@
+/* The bar itself is the site's shared one (/assets/nav.css). Here: the link of the scene on screen stays lit. */
+.sitenav__sections a.is-here { color: #fff; }
+.sitenav__sections a.is-here::before { transform: scale(1); }

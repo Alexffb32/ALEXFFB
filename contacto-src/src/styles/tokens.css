@@ -1,0 +1,8 @@
+:root {
+  --black: #060607; --text: #f2f0eb; --gray: #8e8c87; --dim: #5d5b57; --paper: #ebe8e2;
+  --ice: #a9cffb; --ice-strong: #d7e9ff; --ember: #ff6a26; --signal: #ff5a1f; --signal-ink: #140701;
+  --glass: rgba(36,36,38,.78); --card: rgba(20,20,21,.86); --line: rgba(255,255,255,.07);
+  --pixel: 'Geist Pixel', monospace; --ui: 'Geist Variable', system-ui, sans-serif; --mono: 'Geist Mono Variable', monospace;
+  --r-piece: 14px; --r-card: 16px; --r-btn: 10px; --gutter: clamp(16px, 4vw, 56px);
+  --in: cubic-bezier(.16,1,.3,1); --out: cubic-bezier(.55,0,.75,.2); --spring: cubic-bezier(.34,1.4,.64,1);
+}
