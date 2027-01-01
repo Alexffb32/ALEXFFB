@@ -31,9 +31,9 @@
   <style>html{color:#121418;background:#1f2530}html.arriving{background:#3b4454}body{margin:0}html:not(.settled) *,html:not(.settled) :before,html:not(.settled) :after{transition:none!important}</style>
   <link rel="preload" href="/loja/assets/archivo-latin-wdth-normal-DY7AcnAa.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/loja/assets/geist-latin-wght-normal-BgDaEnEv.woff2" as="font" type="font/woff2" crossorigin>
-  <script type="module" crossorigin src="/loja/assets/index-De4veDbK.js"></script>
-  <link rel="modulepreload" crossorigin href="/loja/assets/scrolling-BU8mAOTU.js">
-  <link rel="stylesheet" crossorigin href="/loja/assets/index-B-b8lkeZ.css">
+  <script type="module" crossorigin src="/loja/assets/index-BBCZNTzr.js"></script>
+  <link rel="modulepreload" crossorigin href="/loja/assets/scrolling-CZ2hAv-7.js">
+  <link rel="stylesheet" crossorigin href="/loja/assets/index-DhIrAosj.css">
 </head>
 <body>
   <a class="skip" href="#collection">Saltar para o conteúdo</a>
@@ -109,7 +109,7 @@
   </div>
 
   <div class="hero__info">
-    <p class="hero__kicker" data-tint data-enter><span data-kind>Anti University Social Club</span><span>Coleção 01 · 4 t-shirts</span></p>
+    <p class="hero__kicker" data-tint data-enter><span data-kind>Anti University Social Club</span><span>Coleção 01 · t-shirts e hoodies</span></p>
     <h1 class="hero__title" data-tint><span class="sr">Anti University Social Club: </span><span class="hero__name" data-name>Anti Uni</span></h1>
     <a class="btn hero__add" href="#drop" data-enter>
       <span class="btn__txt">Quero ser avisado</span>
@@ -121,10 +121,16 @@
       <svg class="hero__flake" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v16M3.1 6l13.8 8M3.1 14 16.9 6M7.6 3.4 10 5.2l2.4-1.8M7.6 16.6 10 14.8l2.4 1.8"/></svg>
       <span>valores · 0 candidaturas</span>
     </p>
-    <a class="hero__details" href="product/anti-university-social-club/" data-tint data-enter data-swap data-label="Anti University" data-details>Ver a t-shirt <span aria-hidden="true">→</span></a>
+    <a class="hero__details" href="product/anti-university-social-club/" data-tint data-enter data-swap data-label="Anti University" data-details><span data-see>Ver a t-shirt</span> <span aria-hidden="true">→</span></a>
   </div>
 
-  <button class="toggle hero__tone" type="button" role="switch" aria-checked="false" aria-label="T-shirt preta" data-tone-toggle data-enter><span class="toggle__sun"></span><svg class="toggle__moon" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 0A15 15 0 0 1 15 30A23 23 0 0 0 15 0Z"/></svg></button>
+  <div class="hero__tone" data-enter>
+    <div class="garment" role="radiogroup" aria-label="Peça" data-garment>
+      <button class="garment__opt is-active" type="button" role="radio" aria-checked="true" data-value="tshirt">T-shirt</button>
+      <button class="garment__opt" type="button" role="radio" aria-checked="false" data-value="hoodie">Hoodie</button>
+    </div>
+    <button class="toggle" type="button" role="switch" aria-checked="false" aria-label="Cor preta" data-tone-toggle><span class="toggle__sun"></span><svg class="toggle__moon" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 0A15 15 0 0 1 15 30A23 23 0 0 0 15 0Z"/></svg></button>
+  </div>
 
   <ul class="hero__colors" role="radiogroup" aria-label="Design" data-colors>
     <li><button class="chip is-active" type="button" role="radio" aria-checked="true" data-color="pitch" data-tint><img class="chip__img" data-shirt="mini-pitch" src="img/mini-pitch-branco.webp" alt="" width="176" height="176"><span class="chip__txt"><span class="chip__name">Anti Uni</span></span></button></li>

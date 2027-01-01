@@ -24,9 +24,9 @@
   <style>html{color:#121418;background:#e6e8eb}html.arriving{background:#3b4454}body{margin:0}html:not(.settled) *,html:not(.settled) :before,html:not(.settled) :after{transition:none!important}</style>
   <link rel="preload" href="/loja/assets/archivo-latin-wdth-normal-DY7AcnAa.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/loja/assets/geist-latin-wght-normal-BgDaEnEv.woff2" as="font" type="font/woff2" crossorigin>
-  <script type="module" crossorigin src="/loja/assets/scrolling-BU8mAOTU.js"></script>
-  <script type="module" crossorigin src="/loja/assets/product-DFrVDV5M.js"></script>
-  <link rel="stylesheet" crossorigin href="/loja/assets/product-9uC8bxkW.css">
+  <script type="module" crossorigin src="/loja/assets/scrolling-CZ2hAv-7.js"></script>
+  <script type="module" crossorigin src="/loja/assets/product-DxigTgBB.js"></script>
+  <link rel="stylesheet" crossorigin href="/loja/assets/product-CjU13aiL.css">
 </head>
 <body class="page-product">
   <div class="transition" data-transition aria-hidden="true">
@@ -54,12 +54,15 @@
         <nav class="crumbs" aria-label="Estás aqui"><a href="../../index.html" data-swap data-label="Merch">Merch</a><span aria-hidden="true">/</span><a href="../../index.html#collection" data-swap data-label="Coleção">Coleção</a><span aria-hidden="true">/</span><span aria-current="page">O Mundo Real</span></nav>
         <p class="label product__label">Coleção 01 · 02/04</p>
         <h1 class="product__name">O Mundo Real</h1>
-        <p class="product__type">T-shirt oversized</p>
+        <p class="product__type" data-kind-name>T-shirt oversized</p>
         <p class="product__desc">Um burro de capelo com o canudo na boca. O mundo real não quer saber do teu diploma.</p>
-        <dl class="product__specs-list">
-          <div><dt>Material</dt><dd>100% algodão</dd></div>
-          <div><dt>Corte</dt><dd>Oversized</dd></div>
-          <div><dt>Tamanhos</dt><dd>XS a XL</dd></div>
+        <dl class="product__specs-list" data-specs>
+          <div><dt>Material</dt><dd>100% algodão pré-encolhido</dd></div>
+          <div><dt>Gramagem base</dt><dd>Aprox. 190 g/m²</dd></div>
+          <div><dt>Construção</dt><dd>Tecido tubular, reforço de ombro a ombro</dd></div>
+          <div><dt>Gola</dt><dd>Com elastano</dd></div>
+          <div><dt>Costuras</dt><dd>Duplas nas mangas e na bainha</dd></div>
+          <div><dt>Tamanhos</dt><dd>XS a 3XL</dd></div>
           <div><dt>Estampa</dt><dd>Nas costas</dd></div>
         </dl>
       </aside>
@@ -81,8 +84,15 @@
 
       <aside class="product__buy" data-enter-pdp>
         <div class="product__group">
+          <p class="product__lbl">Peça <span data-garment-name>T-shirt</span></p>
+          <div class="garment" role="radiogroup" aria-label="Peça" data-garment>
+            <button class="garment__opt is-active" type="button" role="radio" aria-checked="true" data-value="tshirt">T-shirt</button>
+            <button class="garment__opt" type="button" role="radio" aria-checked="false" data-value="hoodie">Hoodie</button>
+          </div>
+        </div>
+        <div class="product__group">
           <p class="product__lbl">Cor <span data-color-name>Branco</span></p>
-          <button class="toggle" type="button" role="switch" aria-checked="false" aria-label="T-shirt preta" data-tone-toggle><span class="toggle__sun"></span><svg class="toggle__moon" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 0A15 15 0 0 1 15 30A23 23 0 0 0 15 0Z"/></svg></button>
+          <button class="toggle" type="button" role="switch" aria-checked="false" aria-label="Cor preta" data-tone-toggle><span class="toggle__sun"></span><svg class="toggle__moon" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 0A15 15 0 0 1 15 30A23 23 0 0 0 15 0Z"/></svg></button>
         </div>
         <div class="product__group">
           <p class="product__lbl">Gramagem</p>
@@ -209,7 +219,7 @@
 </footer>
 
 
-  <script type="application/json" id="product-data">{"slug":"o-mundo-real","name":"O Mundo Real","kind":"T-shirt oversized","group":"clothing","colors":[{"id":"branco","name":"Branco","hex":"#f7f8fa","bg":"#2b3547","photos":[["detail","detail-ice-branco","Estampa"],["look","front-ice-branco","Frente"],["look","worn-ice-branco","Vestida"]]},{"id":"preto","name":"Preto","hex":"#17181b","bg":"#c9d2e0","photos":[["detail","detail-ice","Estampa"],["look","front-ice","Frente"],["look","worn-ice","Vestida"]]}]}</script>
+  <script type="application/json" id="product-data">{"slug":"o-mundo-real","name":"O Mundo Real","kind":"T-shirt oversized","group":"clothing","garments":{"tshirt":{"label":"T-shirt","kind":"T-shirt oversized","see":"Ver a t-shirt","chip":[["Material","100% algodão pré-encolhido"],["Gramagem base","Aprox. 190 g/m²"],["Construção","Tecido tubular, reforço de ombro a ombro"],["Gola","Com elastano"],["Costuras","Duplas nas mangas e na bainha"],["Tamanhos","XS a 3XL"],["Estampa","Nas costas"]]},"hoodie":{"label":"Hoodie","kind":"Hoodie","see":"Ver o hoodie","chip":[["Material","80% algodão, 20% poliéster"],["Gramagem base","280 g/m²"],["Punhos e bainha","Canelado 2x1 tubular"],["Bolsos","Ocultos"],["Capuz","Com pinça, forrado a algodão"],["Estampa","Nas costas"]]}},"colors":[{"id":"branco","name":"Branco","hex":"#f7f8fa","bg":"#2b3547","photos":[["detail","detail-ice-branco","Estampa"],["look","front-ice-branco","Frente"],["look","worn-ice-branco","Vestida"]]},{"id":"preto","name":"Preto","hex":"#17181b","bg":"#c9d2e0","photos":[["detail","detail-ice","Estampa"],["look","front-ice","Frente"],["look","worn-ice","Vestida"]]}]}</script>
 <script src="/assets/consent.js" defer></script>
 </body>
 </html>

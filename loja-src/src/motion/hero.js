@@ -8,6 +8,8 @@
 import { gsap, ScrollTrigger } from './ease.js';
 import { COLORS, TONES, DEFAULT_TONE } from '../config.js';
 import { applyTone, setShirt } from './tone.js';
+import { garmentSwitch, savedGarment } from '../ui/garment.js';
+import { GARMENTS } from '../data/products.js';
 import { snow as makeSnow } from './snow.js';
 import { gust as makeGust } from './gust.js';
 import { depthLayers } from './depth.js';
@@ -35,6 +37,25 @@ export function hero() {
   const toggle = el.querySelector('[data-tone-toggle]');
   const showTone = (t) => { const night = t === 'preto'; toggle.classList.toggle('is-night', night); toggle.setAttribute('aria-checked', String(night)); };
   const thumbs = [...el.querySelectorAll('img[data-shirt]')].filter((i) => i.dataset.shirt.startsWith('mini-'));
+  // t-shirt or hoodie: every figure changes its picture; the one on screen only after the new one is decoded
+  const wear = (garment) => {
+    el.querySelector('[data-see]').textContent = GARMENTS[garment].see;
+    for (const img of Object.values(models)) {
+      const url = `img/${garment === 'hoodie' ? 'hoodie' : 'hero'}-${img.dataset.model.replace('-preto', '')}.webp`;
+      if (img.dataset.src) img.dataset.src = url;
+      if (!img.getAttribute('src')) { if (!img.dataset.src) img.dataset.src = url; continue; }
+      if (!img.classList.contains('is-active')) { img.src = url; continue; }
+      const pre = new Image();
+      pre.src = url;
+      pre.decode().catch(() => {}).then(() => {
+        if (savedGarment() !== garment) return;
+        img.src = url;
+        gsap.fromTo(img, { opacity: 0.25, filter: 'blur(10px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.45, ease: 'n-out', clearProps: 'opacity,filter' });
+      });
+    }
+  };
+  const startWith = garmentSwitch(el.querySelector('[data-garment]'), wear);
+  if (startWith !== 'tshirt') wear(startWith);
   // the black figures only download once the page is on screen (or on the first click)
   const fetchModel = (img) => { if (img.dataset.src && !img.getAttribute('src')) img.src = img.dataset.src; };
   setTimeout(() => Object.values(models).forEach(fetchModel), 3500);

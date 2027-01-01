@@ -1,5 +1,7 @@
 // Product page: day and night toggle for the color (the photos of the color, with their background), the photo index following the scroll,
 // the "Goes with" cards, the transition between pages and the footer.
+import { garmentSwitch } from './ui/garment.js';
+import { photoFor } from './data/products.js';
 import { rulerPicker } from './ui/ruler-picker.js';
 import { createScroll, goTo } from './motion/scroll.js';
 import { scrollbar } from './motion/scrollbar.js';
@@ -38,6 +40,23 @@ setTimeout(() => html.classList.add('pdp-ready'), html.classList.contains('arriv
 
 // COLOR
 let color = data.colors[0];
+let garment = 'tshirt';
+// the photos of the chosen piece and colour swap with a quick fade, in the same order
+const showPhotos = (animate) => {
+  photos().forEach((f, k) => {
+    const newOne = color.photos[k];
+    if (!newOne) return;
+    const img = f.querySelector('img');
+    const src = `${root}img/${photoFor(newOne[1], garment)}.webp`;
+    img.alt = `${data.name} ${data.garments[garment].label} ${color.name}: ${newOne[2].toLowerCase()}`;
+    if (img.getAttribute('src') === src) return;
+    if (!animate) { img.src = src; return; }
+    f.classList.add('is-swapping');
+    const pre = new Image();
+    pre.src = src;
+    (pre.decode ? pre.decode().catch(() => {}) : Promise.resolve()).then(() => setTimeout(() => { img.src = src; f.classList.remove('is-swapping'); }, 160));
+  });
+};
 const pickColor = (id, { animate = true } = {}) => {
   const c = data.colors.find((k) => k.id === id);
   if (!c) return;
@@ -53,22 +72,25 @@ const pickColor = (id, { animate = true } = {}) => {
     a.setAttribute('href', `${a.getAttribute('href').split('#')[0]}${c.id === 'preto' ? '#preto' : ''}`);
   }
   main.style.setProperty('--photo-bg', c.bg);
-  // the new color's photos swap with a quick fade, in the same order
-  photos().forEach((f, k) => {
-    const newOne = c.photos[k];
-    if (!newOne) return;
-    const img = f.querySelector('img');
-    const src = `${root}img/${newOne[1]}.webp`;
-    if (img.getAttribute('src') === src) return;
-    if (!animate) { img.src = src; return; }
-    f.classList.add('is-swapping');
-    const pre = new Image();
-    pre.src = src;
-    (pre.decode ? pre.decode().catch(() => {}) : Promise.resolve()).then(() => setTimeout(() => { img.src = src; img.alt = `${data.name} ${c.name}`; f.classList.remove('is-swapping'); }, 160));
-  });
+  showPhotos(animate);
   if (animate) history.replaceState(null, '', `#${id}`);
 };
 toggle.addEventListener('click', () => pickColor(color.id === 'branco' ? 'preto' : 'branco'));
+// PIECE: t-shirt or hoodie, with its own photos and facts
+const wear = (id, animate) => {
+  garment = id;
+  const g = data.garments[id];
+  $('[data-garment-name]').textContent = g.label;
+  $('[data-kind-name]').textContent = g.kind;
+  $('[data-specs]').replaceChildren(...g.chip.map(([k, v]) => {
+    const row = document.createElement('div');
+    row.append(Object.assign(document.createElement('dt'), { textContent: k }), Object.assign(document.createElement('dd'), { textContent: v }));
+    return row;
+  }));
+  showPhotos(animate);
+};
+const startWith = garmentSwitch($('[data-garment]'), (id) => wear(id, true));
+
 // WEIGHT (gramagem): light, medium or heavy on a ruler; the choice stays while moving between designs
 const WEIGHTS = ['Leve', 'Médio', 'Pesado'];
 const EVERY = 20; // ticks between two weights
@@ -85,6 +107,7 @@ rulerPicker($('[data-weight]'), {
 
 const fromUrl = location.hash.slice(1);
 if (fromUrl && data.colors.some((k) => k.id === fromUrl)) pickColor(fromUrl, { animate: false });
+if (startWith !== 'tshirt') wear(startWith, false);
 
 // PHOTO INDEX: the most visible photo lights up in the index; clicking scrolls to it
 const index = [...document.querySelectorAll('[data-go]')];

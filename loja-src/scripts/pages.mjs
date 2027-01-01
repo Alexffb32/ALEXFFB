@@ -3,7 +3,7 @@
 // Runs on its own before dev and build (package.json: predev/prebuild). Manual use: node scripts/pages.mjs
 // Photos that don't exist yet in public/img are left off the page.
 import { writeFileSync, mkdirSync, rmSync, existsSync } from 'node:fs';
-import { PRODUCTS, COLLECTION, PERKS } from '../src/data/products.js';
+import { PRODUCTS, COLLECTION, PERKS, GARMENTS } from '../src/data/products.js';
 
 const R = '../../'; // from the product page to the site root
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -60,7 +60,7 @@ const page = (p, i) => {
   // a t-shirt goes with the other designs; an accessory, with the t-shirts
   const together = (p.group === 'clothing' ? [...same, ...other.slice(-1)] : other).slice(0, 4);
   const designs = PRODUCTS.filter((q) => q.mini);
-  const data = { slug: p.slug, name: p.name, kind: p.kind, group: p.group, colors: p.colors.map((k) => ({ ...k, photos: photos(k) })) };
+  const data = { slug: p.slug, name: p.name, kind: p.kind, group: p.group, garments: GARMENTS, colors: p.colors.map((k) => ({ ...k, photos: photos(k) })) };
   return `<!doctype html>
 <html lang="pt-PT">
 <head>
@@ -108,10 +108,10 @@ const page = (p, i) => {
         <nav class="crumbs" aria-label="Estás aqui"><a href="${R}index.html" data-swap data-label="Merch">Merch</a><span aria-hidden="true">/</span><a href="${R}index.html#${p.group === 'accessory' ? 'accessories' : 'collection'}" data-swap data-label="${p.group === 'accessory' ? 'Em breve' : 'Coleção'}">${p.group === 'accessory' ? 'Em breve' : 'Coleção'}</a><span aria-hidden="true">/</span><span aria-current="page">${esc(p.name)}</span></nav>
         <p class="label product__label">${COLLECTION} · ${String(i + 1).padStart(2, '0')}/${total}</p>
         <h1 class="product__name">${esc(p.name)}</h1>
-        <p class="product__type">${esc(p.kind)}</p>
+        <p class="product__type" data-kind-name>${esc(p.kind)}</p>
         <p class="product__desc">${esc(p.desc)}</p>
-        <dl class="product__specs-list">
-${p.chip.map(([k, v]) => `          <div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('\n')}
+        <dl class="product__specs-list" data-specs>
+${GARMENTS.tshirt.chip.map(([k, v]) => `          <div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('\n')}
         </dl>
       </aside>
 
@@ -124,8 +124,14 @@ ${fs.map(([kind, n, caption], k) => `        <figure class="photo photo--${kind}
 
       <aside class="product__buy" data-enter-pdp>
         <div class="product__group">
+          <p class="product__lbl">Peça <span data-garment-name>${GARMENTS.tshirt.label}</span></p>
+          <div class="garment" role="radiogroup" aria-label="Peça" data-garment>
+${Object.entries(GARMENTS).map(([id, g], k) => `            <button class="garment__opt${k ? '' : ' is-active'}" type="button" role="radio" aria-checked="${!k}" data-value="${id}">${g.label}</button>`).join('\n')}
+          </div>
+        </div>
+        <div class="product__group">
           <p class="product__lbl">Cor <span data-color-name>${esc(c.name)}</span></p>
-          <button class="toggle" type="button" role="switch" aria-checked="false" aria-label="T-shirt preta" data-tone-toggle><span class="toggle__sun"></span><svg class="toggle__moon" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 0A15 15 0 0 1 15 30A23 23 0 0 0 15 0Z"/></svg></button>
+          <button class="toggle" type="button" role="switch" aria-checked="false" aria-label="Cor preta" data-tone-toggle><span class="toggle__sun"></span><svg class="toggle__moon" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 0A15 15 0 0 1 15 30A23 23 0 0 0 15 0Z"/></svg></button>
         </div>
         <div class="product__group">
           <p class="product__lbl">Gramagem</p>
