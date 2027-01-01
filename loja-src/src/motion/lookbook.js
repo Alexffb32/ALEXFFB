@@ -6,11 +6,12 @@ export function lookbook() {
   const s = document.querySelector('.lookbook');
   if (!s || document.documentElement.classList.contains('reduced')) return;
   const columns = [...s.querySelectorAll('.column')];
-  const slack = [[40, 40], [170, 110]]; // [top at the start, bottom at the end] of each column, in px
+  const slack = [[84, 40], [150, 110]]; // [top at the start, bottom at the end] of each column, in px
   columns.forEach((c, i) => {
-    const [t0, p1] = slack[i];
-    gsap.fromTo(c, { y: () => t0 }, {
-      y: () => Math.min(t0, innerHeight - c.parentElement.offsetTop - c.offsetHeight - p1), ease: 'none',
+    const [top, p1] = slack[i];
+    const t0 = () => top - (c.parentElement.offsetTop ? 60 : 0); // below the header; on a phone the columns already sit under the text
+    gsap.fromTo(c, { y: t0 }, {
+      y: () => Math.min(t0(), innerHeight - c.parentElement.offsetTop - c.offsetHeight - p1), ease: 'none',
       scrollTrigger: { trigger: s, start: 'top top', end: () => `bottom-=${Math.round(innerHeight * 0.6)} bottom`, scrub: 0.7, invalidateOnRefresh: true },
     });
   });
