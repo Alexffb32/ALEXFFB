@@ -79,7 +79,7 @@ module.exports = async (req, res) => {
 
   if (!apiKey || !to) {
     console.warn(
-      "[contact] RESEND_API_KEY or CONTACT_NOTIFY_EMAIL is not set — skipping email notification.",
+      "[contact] RESEND_API_KEY or CONTACT_NOTIFY_EMAIL is not set — message not sent.",
     );
     await logContactSubmission({
       name: parsed.data.name,
@@ -89,8 +89,9 @@ module.exports = async (req, res) => {
       resendOk: null,
       resendError: "RESEND_API_KEY or CONTACT_NOTIFY_EMAIL not set",
     });
-    res.statusCode = 200;
-    res.end(JSON.stringify({ ok: true }));
+    // Never answer "ok" for a message that reached nobody: the page shows the email address instead.
+    res.statusCode = 503;
+    res.end(JSON.stringify({ error: "Email is not available right now." }));
     return;
   }
 
@@ -98,7 +99,8 @@ module.exports = async (req, res) => {
   let resendError = null;
   try {
     const resend = new Resend(apiKey);
-    await resend.emails.send({
+    // The SDK reports API failures in `error` instead of throwing.
+    const { error } = await resend.emails.send({
       from: process.env.RESEND_FROM_EMAIL || "Alexandre Bento <no-reply@alexffb.com>",
       to,
       replyTo: parsed.data.email,
@@ -108,6 +110,7 @@ module.exports = async (req, res) => {
         `<p><strong>Email:</strong> ${escapeHtml(parsed.data.email)}</p>` +
         `<p><strong>Mensagem:</strong></p><p>${escapeHtml(parsed.data.message).replace(/\n/g, "<br>")}</p>`,
     });
+    if (error) throw new Error(error.message || error.name || "Resend error");
   } catch (error) {
     console.error("[api/contact] failed to send notification email", error);
     resendOk = false;
@@ -122,6 +125,12 @@ module.exports = async (req, res) => {
     resendOk,
     resendError,
   });
+
+  if (!resendOk) {
+    res.statusCode = 502;
+    res.end(JSON.stringify({ error: "The email could not be sent." }));
+    return;
+  }
 
   res.statusCode = 200;
   res.end(JSON.stringify({ ok: true }));
