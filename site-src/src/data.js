@@ -83,34 +83,31 @@ export const PHOTOS = {
 };
 
 export const CATEGORIES = [
-  { id: 'all', name: 'Tudo' },
-  { id: 'classes', name: 'Negócios' },
-  { id: 'shows', name: 'Marca' },
-  { id: 'battles', name: 'Desporto' },
-  { id: 'events', name: 'Projetos' },
-  { id: 'backstage', name: 'Vida' },
+  { id: 'all', name: 'All' },
+  { id: 'lifestyle', name: 'Lifestyle' },
+  { id: 'business', name: 'Business' },
 ];
 
 // Os cartões que giram à volta do personagem: fotografias (public/img/cards/<img>.webp).
 // lite: true = também aparece no telemóvel.
 export const CARDS = [
-  { id: "elevador", category: "classes", title: "Negócios", subtitle: "Layout Agency · Co-fundador", text: "Co-fundei a agência aos 16 e levei-a a mais de 10 mil euros de receita antes de fazer 18.", img: "foto-elevador", lite: true, style: "agencia" },
-  { id: "parlamento", category: "events", title: "Europa", subtitle: "Parlamento Europeu", text: "Ver o mundo também é aprender.", img: "foto-parlamento", lite: true, style: "viagens" },
-  { id: "mar", category: "battles", title: "Desporto", subtitle: "Disciplina todos os dias", text: "No ginásio, no desporto e no trabalho.", img: "foto-mar", lite: true, style: "desporto" },
-  { id: "paris", category: "backstage", title: "Viagens", subtitle: "Paris", text: "Ver o mundo também é aprender.", img: "foto-paris", lite: true, style: "viagens" },
-  { id: "reuniao", category: "events", title: "Aeternus Progressus", subtitle: "Project Manager", text: "Conduzo grandes projetos que vão ajudar a moldar o futuro da Europa.", img: "foto-reuniao", lite: true, style: "projetos" },
-  { id: "campo", category: "backstage", title: "Desligar", subtitle: "Campo", text: "Parar um bocado também faz parte.", img: "foto-campo", lite: true, style: "viagens" },
-  { id: "fato", category: "events", title: "Associação Selfmade", subtitle: "Vice-Presidente", text: "Trabalho com jovens empreendedores por Portugal e pela Europa.", img: "foto-fato", lite: true, style: "associacao" },
-  { id: "jardim", category: "classes", title: "Parcerias", subtitle: "Aberto a novas ideias", text: "Um negócio que queiras construir ou uma parceria: leio tudo pessoalmente.", img: "foto-jardim", lite: true, style: "parcerias" },
-  { id: "websummit", category: "events", title: "Web Summit", subtitle: "Lisboa · 2026", text: "Ver o que vem a seguir.", img: "foto-websummit", lite: true, style: "eventos" },
-  { id: "sofa", category: "events", title: "Portfólio", subtitle: "O que estou a construir", text: "Os projetos, o percurso e a forma de falar comigo.", img: "foto-sofa", lite: true, style: "sites", href: "portfolio/" },
-  { id: "noite", category: "backstage", title: "Fora do escritório", subtitle: "Portugal · Europa", text: "O caminho também se faz fora da secretária.", img: "foto-noite", style: "viagens" },
-  { id: "entrevista", category: "events", title: "Comunidade", subtitle: "Erasmus+ Juventude", text: "À conversa sobre participação e democracia.", img: "foto-entrevista", lite: true, style: "comunidade" },
-  { id: "lago", category: "backstage", title: "Viagens", subtitle: "Europa", text: "O caminho também se faz fora da secretária.", img: "foto-lago", style: "viagens" },
-  { id: "poltrona", category: "backstage", title: "Média de 18", subtitle: "Zero candidaturas", text: "Com média para quase qualquer curso, escolhi construir em vez de esperar.", img: "foto-poltrona", style: "disciplina" },
-  { id: "montra", category: "classes", title: "Construir", subtitle: "Em vez de esperar pela minha vez", text: "Mais de 10 mil euros de receita na agência antes de fazer 18.", img: "foto-montra", style: "trabalho" },
-  { id: "almoco", category: "backstage", title: "Desligar", subtitle: "Pausa", text: "Parar um bocado também faz parte.", img: "foto-almoco", style: "viagens" },
-  { id: "casaco", category: "backstage", title: "Eventos", subtitle: "Portugal", text: "O caminho também se faz fora da secretária.", img: "foto-casaco", style: "eventos" },
+  { id: "elevador", category: "business", title: "Negócios", subtitle: "Layout Agency · Co-fundador", text: "Co-fundei a agência aos 16 e levei-a a mais de 10 mil euros de receita antes de fazer 18.", img: "foto-elevador", lite: true, style: "agencia" },
+  { id: "parlamento", category: "business", title: "Europa", subtitle: "Parlamento Europeu", text: "Ver o mundo também é aprender.", img: "foto-parlamento", lite: true, style: "viagens" },
+  { id: "mar", category: "lifestyle", title: "Desporto", subtitle: "Disciplina todos os dias", text: "No ginásio, no desporto e no trabalho.", img: "foto-mar", lite: true, style: "desporto" },
+  { id: "paris", category: "lifestyle", title: "Viagens", subtitle: "Paris", text: "Ver o mundo também é aprender.", img: "foto-paris", lite: true, style: "viagens" },
+  { id: "reuniao", category: "business", title: "Aeternus Progressus", subtitle: "Project Manager", text: "Conduzo grandes projetos que vão ajudar a moldar o futuro da Europa.", img: "foto-reuniao", lite: true, style: "projetos" },
+  { id: "campo", category: "lifestyle", title: "Desligar", subtitle: "Campo", text: "Parar um bocado também faz parte.", img: "foto-campo", lite: true, style: "viagens" },
+  { id: "fato", category: "business", title: "Associação Selfmade", subtitle: "Vice-Presidente", text: "Trabalho com jovens empreendedores por Portugal e pela Europa.", img: "foto-fato", lite: true, style: "associacao" },
+  { id: "jardim", category: "business", title: "Parcerias", subtitle: "Aberto a novas ideias", text: "Um negócio que queiras construir ou uma parceria: leio tudo pessoalmente.", img: "foto-jardim", lite: true, style: "parcerias" },
+  { id: "websummit", category: "business", title: "Web Summit", subtitle: "Lisboa · 2026", text: "Ver o que vem a seguir.", img: "foto-websummit", lite: true, style: "eventos" },
+  { id: "sofa", category: "business", title: "Portfólio", subtitle: "O que estou a construir", text: "Os projetos, o percurso e a forma de falar comigo.", img: "foto-sofa", lite: true, style: "sites", href: "portfolio/" },
+  { id: "noite", category: "lifestyle", title: "Fora do escritório", subtitle: "Portugal · Europa", text: "O caminho também se faz fora da secretária.", img: "foto-noite", style: "viagens" },
+  { id: "entrevista", category: "business", title: "Comunidade", subtitle: "Erasmus+ Juventude", text: "À conversa sobre participação e democracia.", img: "foto-entrevista", lite: true, style: "comunidade" },
+  { id: "lago", category: "lifestyle", title: "Viagens", subtitle: "Europa", text: "O caminho também se faz fora da secretária.", img: "foto-lago", style: "viagens" },
+  { id: "poltrona", category: "lifestyle", title: "Média de 18", subtitle: "Zero candidaturas", text: "Com média para quase qualquer curso, escolhi construir em vez de esperar.", img: "foto-poltrona", style: "disciplina" },
+  { id: "montra", category: "business", title: "Construir", subtitle: "Em vez de esperar pela minha vez", text: "Mais de 10 mil euros de receita na agência antes de fazer 18.", img: "foto-montra", style: "trabalho" },
+  { id: "almoco", category: "lifestyle", title: "Desligar", subtitle: "Pausa", text: "Parar um bocado também faz parte.", img: "foto-almoco", style: "viagens" },
+  { id: "casaco", category: "lifestyle", title: "Eventos", subtitle: "Portugal", text: "O caminho também se faz fora da secretária.", img: "foto-casaco", style: "eventos" },
 ];
 
 // "Onde estou"

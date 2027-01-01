@@ -93,7 +93,7 @@
     'Mais de 10 mil euros de receita na agência antes de fazer 18.': 'More than €10,000 in agency revenue before turning 18.',
 
     /* portfolio */
-    'Portfólio · Alexandre Bento': 'Portfolio · Alexandre Bento', 'Empreendedor': 'Entrepreneur', 'Negócios · Projetos': 'Business · Projects', 'Aberto a parcerias': 'Open to partnerships',
+    'Portfólio — alexffb': 'Portfolio — alexffb', 'Empreendedor': 'Entrepreneur', 'Negócios · Projetos': 'Business · Projects', 'Aberto a parcerias': 'Open to partnerships',
     'Tenho 18 anos, co-fundei a Layout Agency aos 16 e levei-a a mais de 10 mil euros de receita sem passar pela universidade. Projetos, merch e contacto.': "I'm 18, I co-founded Layout Agency at 16 and took it past €10,000 in revenue without going to university. Projects, merch and contact.",
     'PORTEFÓLIO': 'PORTFOLIO', 'Olá, sou o': "Hi, I'm", 'aos 18': 'at 18',
     'Disciplina todos os dias, no ginásio, no desporto e no trabalho. Co-fundei a Layout Agency aos 16 e escolhi não ir para a universidade.': 'Discipline every day, at the gym, in sport and at work. I co-founded Layout Agency at 16 and chose not to go to university.',
@@ -134,7 +134,7 @@
     'LAYOUT AGENCY · CO-FUNDADOR': 'LAYOUT AGENCY · CO-FOUNDER', 'Quem faz sabe': 'Those who do, know',
 
     /* store */
-    'Merch Anti University Social Club — Alexandre Bento': 'Anti University Social Club Merch — Alexandre Bento', 'Coleção': 'Collection', 'Ajuda': 'Help',
+    'Merch — alexffb': 'Merch — alexffb', 'Coleção': 'Collection', 'Ajuda': 'Help',
     'Coleção 01 · t-shirts e hoodies': 'Collection 01 · T-shirts and hoodies', 'Quero ser avisado': 'Notify me', 'valores · 0 candidaturas': 'average · 0 applications',
     'Ver a t-shirt': 'See the T-shirt', 'Ver o hoodie': 'See the hoodie', 'O símbolo da coleção': 'The symbol of the collection', 'Um burro de arreios dentro de um proibido': 'A donkey in harness inside a "forbidden" sign',
     'O mundo real não quer saber': "The real world doesn't care", 'do teu diploma': 'about your diploma', 'Continuem a estudar…': 'Keep studying…',
@@ -184,7 +184,7 @@
     'Combina com': 'Goes with', 'Voltar à merch': 'Back to merch', 'Estás aqui': 'You are here',
 
     /* newsletter */
-    'Newsletter — Alexandre Bento': 'Newsletter — Alexandre Bento',
+    'Newsletter — alexffb': 'Newsletter — alexffb',
     'Sem spam, sem enchimento. Só aviso quando houver uma novidade real — Merch, Comunidade, Produtos Digitais, Apps & Software, ou o que vier a seguir.': "No spam, no filler. I only write when there's real news — Merch, Community, Digital Products, Apps & Software, or whatever comes next.",
     'Entra na newsletter': 'Join the newsletter', 'Termos e Condições': 'Terms and Conditions', 'Alexandre Bento © 2026. Todos os direitos reservados.': 'Alexandre Bento © 2026. All rights reserved.',
     'Aviso quando houver novidade a sério: merch, comunidade, produtos digitais ou apps. Sem spam, sem enchimento.': "I'll write when there's real news: merch, community, digital products or apps. No spam, no filler.",
@@ -193,7 +193,7 @@
     'Marca a caixa para continuares.': 'Tick the box to continue.', 'Feito! Já estás na lista, avisamos-te assim que houver novidades.': "Done! You're on the list, we'll let you know when there's news.",
 
     /* cookies */
-    'Política de Cookies — Alexandre Bento': 'Cookie Policy — Alexandre Bento', 'Última atualização: 29 de dezembro de 2026': 'Last updated: 29 December 2026',
+    'Política de Cookies — alexffb': 'Cookie Policy — alexffb', 'Última atualização: 29 de dezembro de 2026': 'Last updated: 29 December 2026',
     'Última atualização: 1 de janeiro de 2027': 'Last updated: 1 January 2027',
     'O alexffb.com só usa o essencial.': 'alexffb.com only uses what is essential.', 'Não há cookies nem ferramentas': 'There are no cookies or tools', 'de análise, publicidade ou de terceiros.': 'for analytics, advertising or from third parties.',
     '1. O que fica no teu dispositivo': '1. What is stored on your device',
@@ -206,7 +206,7 @@
     '3. Contacto': '3. Contact', 'O alexffb.com não usa cookies de análise, publicidade nem de terceiros. O que é guardado, é guardado no teu próprio browser.': 'alexffb.com uses no analytics, advertising or third-party cookies. Whatever is stored, is stored in your own browser.',
 
     /* privacy */
-    'Política de Privacidade — Alexandre Bento': 'Privacy Policy — Alexandre Bento',
+    'Política de Privacidade — alexffb': 'Privacy Policy — alexffb',
     'Que dados pessoais o alexffb.com trata, para quê, com quem, durante quanto tempo e que direitos tens. O site não vende nada: não recolhe moradas nem pagamentos, e não usa cookies de análise ou publicidade.': 'What personal data alexffb.com processes, what for, with whom, for how long and what rights you have. The site sells nothing: it collects no addresses or payments, and uses no analytics or advertising cookies.',
     '1. Quem é o responsável': '1. Who is responsible', 'Alexandre Bento, a título individual, em Portugal. Contacto para qualquer assunto de privacidade:': 'Alexandre Bento, as an individual, in Portugal. Contact for any privacy matter:',
     '2. Que dados, para quê e com que base legal': '2. Which data, what for and on what legal basis', 'Formulário de contacto:': 'Contact form:',
@@ -229,7 +229,7 @@
     'Que dados o alexffb.com recolhe, para que servem, quanto tempo ficam guardados e quais são os teus direitos.': 'What data alexffb.com collects, what it is for, how long it is kept and what your rights are.',
 
     /* terms */
-    'Termos e Condições — Alexandre Bento': 'Terms and Conditions — Alexandre Bento', '1. Identificação': '1. Identification', 'O alexffb.com é mantido por Alexandre Bento, a título individual, em Portugal. Contacto:': 'alexffb.com is run by Alexandre Bento, as an individual, in Portugal. Contact:',
+    'Termos e Condições — alexffb': 'Terms and Conditions — alexffb', '1. Identificação': '1. Identification', 'O alexffb.com é mantido por Alexandre Bento, a título individual, em Portugal. Contacto:': 'alexffb.com is run by Alexandre Bento, as an individual, in Portugal. Contact:',
     '2. O que é o site': '2. What the site is', 'Um portfólio pessoal, uma montra da coleção Anti University Social Club e uma newsletter.': 'A personal portfolio, a showcase of the Anti University Social Club collection and a newsletter.',
     'O site não vende produtos nem serviços': 'The site sells no products or services', 'e não aceita encomendas nem pagamentos. A coleção é apresentada para conhecer o projeto; não é uma proposta de venda. Se um dia passar a vender, publico antes os preços e as condições de venda.': 'and takes no orders or payments. The collection is shown so you can get to know the project; it is not an offer for sale. If I ever start selling, I will publish the prices and terms of sale first.',
     '3. Newsletter e contacto': '3. Newsletter and contact', 'Inscreveres-te não implica comprar nada nem garante que um produto ou serviço venha a ser lançado. Nos formulários, envia informação verdadeira e que tenhas o direito de partilhar. Posso não responder a mensagens abusivas ou spam. O tratamento de dados está explicado na': 'Signing up does not mean buying anything, nor does it guarantee that a product or service will be launched. In the forms, send information that is true and that you have the right to share. I may not reply to abusive messages or spam. How data is handled is explained in the',
@@ -248,7 +248,7 @@
     [/^Velocidade dos agentes: (.+)$/, function (m) { return 'Agent speed: ' + m[1]; }],
     [/^Guardar (.+) nos favoritos$/, function (m) { return 'Save ' + m[1] + ' to favourites'; }],
     [/^(.+?) (?:(T-shirt|Hoodie) )?(Branco|Preto): (estampa|frente|vestida)$/, function (m) { return m[1] + ' ' + (m[2] ? m[2] + ' ' : '') + word(m[3]) + ': ' + { estampa: 'print', frente: 'front', vestida: 'worn' }[m[4]]; }],
-    [/^(.+) · (T-shirt oversized|Hoodie) · Anti University Social Club$/, function (m) { return m[1] + ' · ' + word(m[2]) + ' · Anti University Social Club'; }],
+    [/^(.+) · (T-shirt oversized|Hoodie) — alexffb$/, function (m) { return m[1] + ' · ' + word(m[2]) + ' — alexffb'; }],
     [/^Coleção 01 · (\d+\/\d+)$/, function (m) { return 'Collection 01 · ' + m[1]; }],
     [/^(\d[\d\s.]* ?m) · cume$/, function (m) { return m[1] + ' · summit'; }]
   ];
