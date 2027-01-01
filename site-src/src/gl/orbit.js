@@ -63,7 +63,7 @@ function curvedGeometry(width, height, R, segments = 20) {
 
 const rand = (n) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 
-const LABELS = { classes: 'Ver negócio', shows: 'Ver marca', battles: 'Ver desporto', events: 'Ver projeto', backstage: 'Ver mais' };
+const LABELS = { business: 'Ver projeto', lifestyle: 'Ver mais' };
 
 export function createOrbit({ stage, man, cards, frame, mobile, reduced, pill, onOpen }) {
   const group = new THREE.Group();
