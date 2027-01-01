@@ -19,20 +19,24 @@ function use(ctx, kind, px) {
   if ('fontStretch' in ctx) ctx.fontStretch = f.width;
 }
 
+// the visitor's language (assets/i18n.js)
+const say = (t) => (window.alexT || String)(t);
+
 // writes a line, stretching the size until it fills the requested width
-function fullLine(ctx, text, kind, x, y, width, color) {
+function fullLine(ctx, words, kind, x, y, width, color) {
+  const line = say(words);
   use(ctx, kind, 100);
-  const px = (100 * width) / ctx.measureText(text).width;
+  const px = (100 * width) / ctx.measureText(line).width;
   use(ctx, kind, px);
   ctx.fillStyle = color;
-  ctx.fillText(text, x, y);
+  ctx.fillText(line, x, y);
   return px;
 }
 function text(ctx, t, kind, px, x, y, color, align = 'left') {
   use(ctx, kind, px);
   ctx.fillStyle = color;
   ctx.textAlign = align;
-  ctx.fillText(t, x, y);
+  ctx.fillText(say(t), x, y);
   ctx.textAlign = 'left';
 }
 // the logo ring (the ellipse with the hole above center, like a ball squashed on the bounce)
@@ -71,7 +75,6 @@ const POSTERS = {
     ctx.fillRect(64, 1010, W - 128, 4);
     text(ctx, 'COLEÇÃO 01 · EM MONTRA', 'wide', 44, 64, 1110, INK);
     text(ctx, 'T-SHIRTS E HOODIES', 'medium', 32, 64, 1170, WHITE);
-    text(ctx, 'PORTES GRÁTIS', 'medium', 32, 64, 1222, WHITE);
     ring(ctx, W - 190, H - 170, 130, 78, INK);
   } },
   showcase: { w: 1024, h: 1536, draw(ctx, W, H) {

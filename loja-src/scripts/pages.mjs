@@ -24,6 +24,7 @@ const header = () => `<header class="header is-bar header--fixed" data-header>
   </nav>
   <a class="header__brand" href="${R}index.html" data-swap data-label="Merch" aria-label="Voltar à merch"><img class="header__logo" src="${R}img/logo-alexffb.webp" alt="" width="678" height="397"></a>
   <div class="header__actions">
+    <button type="button" class="lang" data-lang-toggle>EN</button>
     <a class="header__link header__help" href="${R}index.html#help" data-swap data-label="Ajuda">Ajuda</a>
   </div>
 </header>`;
@@ -93,6 +94,7 @@ const page = (p, i) => {
   <link rel="preload" href="/node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/src/styles/product-site.css">
+<link rel="stylesheet" href="/assets/i18n.css">
 </head>
 <body class="page-product">
   <div class="transition" data-transition aria-hidden="true">
@@ -168,6 +170,7 @@ ${fs.map(([, , caption], k) => `          <li><a href="#photo-${k + 1}" data-go=
 
   <script type="application/json" id="product-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
   <script type="module" src="/src/product.js"></script>
+<script src="/assets/i18n.js"></script>
 <script src="/assets/consent.js" defer></script>
 </body>
 </html>

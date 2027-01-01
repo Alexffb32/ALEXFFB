@@ -100,7 +100,7 @@ rulerPicker($('[data-weight]'), {
   max: EVERY * (WEIGHTS.length - 1),
   every: EVERY,
   value: EVERY * level,
-  format: (v) => WEIGHTS[Math.round(v / EVERY)],
+  format: (v) => (window.alexT || String)(WEIGHTS[Math.round(v / EVERY)]),
   label: 'Gramagem',
   onChange: (v) => { try { sessionStorage.setItem('alexffb-weight', String(v / EVERY)); } catch { /* no storage */ } },
 });
