@@ -27,7 +27,8 @@
 .sitenav__sections a[aria-current='true']::before { transform: scale(1); }
 .sitenav__pages a, .sitenav__pages button.lang, .sitenav button.lang, .sitenav__menu { padding: 0 16px; color: #fff; background: transparent; border: 1px solid rgb(255 255 255 / 0.18); }
 .sitenav button.lang { padding: 0 13px; align-self: center; justify-self: auto; width: max-content; }
-.sitenav__pages a[aria-current='page'] { background: #fff; border-color: #fff; color: #0c0c0e; }
+/* o botão da página onde estamos não aparece */
+.sitenav__pages a[aria-current='page'], .sitenav-panel a[aria-current='page'] { display: none; }
 .sitenav__pages a.sitenav__cta { background: var(--bar-accent); border-color: var(--bar-accent); color: var(--bar-accent-ink); }
 @media (hover: hover) and (pointer: fine) {
   .sitenav__sections a:hover { color: #fff; }
@@ -44,7 +45,7 @@
 .sitenav-panel nav { display: flex; flex-direction: column; }
 .sitenav-panel nav + nav { margin-top: 18px; padding-top: 18px; border-top: 1px solid rgb(255 255 255 / 0.14); }
 .sitenav-panel a { display: flex; align-items: center; min-height: 50px; color: #fff; font-size: 24px; font-weight: 720; font-stretch: 118%; text-transform: uppercase; }
-.sitenav-panel a[aria-current='true'], .sitenav-panel a[aria-current='page'], .sitenav-panel a.sitenav__cta { color: var(--bar-accent); }
+.sitenav-panel a[aria-current='true'], .sitenav-panel a.sitenav__cta { color: var(--bar-accent); }
 html.sitenav-open { overflow: hidden; }
 
 @media (max-width: 1099px) {
