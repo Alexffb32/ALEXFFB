@@ -22,7 +22,7 @@ const header = () => `<header class="header is-bar header--fixed" data-header>
     <a class="header__link" href="${R}index.html#collection" data-swap data-label="Coleção">Coleção</a>
     <a class="header__link" href="${R}index.html#lookbook" data-swap data-label="Lookbook">Lookbook</a>
   </nav>
-  <a class="header__brand" href="${R}index.html" data-swap data-label="Merch" aria-label="Voltar à merch"><!-- @svg logo header__logo --></a>
+  <a class="header__brand" href="${R}index.html" data-swap data-label="Merch" aria-label="Voltar à merch"><img class="header__logo" src="${R}img/logo-alexffb.webp" alt="" width="678" height="397"></a>
   <div class="header__actions">
     <a class="header__link header__help" href="${R}index.html#help" data-swap data-label="Ajuda">Ajuda</a>
   </div>
@@ -96,7 +96,7 @@ const page = (p, i) => {
 </head>
 <body class="page-product">
   <div class="transition" data-transition aria-hidden="true">
-    <!-- @svg logo transition__logo -->
+    <img class="transition__logo" src="${R}img/logo-alexffb.webp" alt="" width="678" height="397">
     <p class="transition__txt" data-transition-txt>${esc(p.name)}</p>
   </div>
 
