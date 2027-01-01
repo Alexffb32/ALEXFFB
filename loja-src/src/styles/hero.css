@@ -74,11 +74,8 @@
 @media (hover: hover) { .hero__details:hover { text-decoration-color: currentColor; gap: 10px; } }
 .hero__flake { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
 
-/* shirt colour: white or black */
-.hero__tone { position: absolute; z-index: 3; right: var(--margin); top: calc(var(--u) * 150 - 30px); display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--glass); }
-.tone { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px 0 10px; border-radius: 999px; font-family: var(--f-title); font-weight: 800; font-stretch: 85%; font-size: 13px; text-transform: uppercase; transition: background 0.35s var(--c-out), color 0.35s var(--c-out); }
-.tone.is-active { background: var(--glass-active); }
-.tone__dot { width: 18px; height: 18px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgb(127 132 142 / 0.7); }
+/* shirt colour: the day and night toggle (common.css) */
+.toggle.hero__tone { position: absolute; z-index: 3; right: var(--margin); top: calc(var(--u) * 150 - 30px); }
 html.opening .hero__tone { opacity: 0; }
 .hero__colors { right: var(--margin); top: calc(var(--u) * 150 + 24px); display: grid; gap: 10px; }
 .chip {
@@ -124,7 +121,7 @@ html.opening .hero__tone { opacity: 0; }
   .hero__add { position: absolute; left: var(--margin); right: var(--margin); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); margin: 0; }
   .hero__add .btn__price { margin-left: auto; }
   .hero__rating, .hero__line { display: none; }
-  .hero__tone { top: auto; right: auto; left: 50%; translate: -50% 0; bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
+  .toggle.hero__tone { top: auto; right: auto; left: 50%; translate: -50% 0; bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
   .hero__colors { top: 72px; right: var(--margin); left: auto; bottom: auto; display: grid; gap: 6px; }
   .chip { width: 48px; height: 48px; padding: 4px; gap: 0; border-radius: 50%; background: transparent; }
   .chip.is-active { background: transparent; box-shadow: inset 0 0 0 1.5px currentColor; }

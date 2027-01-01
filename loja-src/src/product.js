@@ -1,4 +1,4 @@
-// Product page: color swap (the photos of the color, with their background), the photo index following the scroll,
+// Product page: day and night toggle for the color (the photos of the color, with their background), the photo index following the scroll,
 // the "Goes with" cards, the transition between pages and the footer.
 import { createScroll, goTo } from './motion/scroll.js';
 import { scrollbar } from './motion/scrollbar.js';
@@ -29,7 +29,7 @@ const data = JSON.parse($('#product-data').textContent);
 const main = $('.product');
 const photos = () => [...document.querySelectorAll('[data-photo]')];
 const colorName = $('[data-color-name]');
-const colorBtns = [...document.querySelectorAll('[data-color]')];
+const toggle = $('[data-tone-toggle]');
 const root = $('meta[name="root"]').content;
 
 // entrance (after the transition, if it came through it)
@@ -41,7 +41,9 @@ const pickColor = (id, { animate = true } = {}) => {
   const c = data.colors.find((k) => k.id === id);
   if (!c) return;
   color = c;
-  colorBtns.forEach((b) => { const on = b.dataset.color === id; b.classList.toggle('is-active', on); b.setAttribute('aria-checked', String(on)); b.tabIndex = on ? 0 : -1; });
+  const night = id === 'branco';
+  toggle.classList.toggle('is-night', night);
+  toggle.setAttribute('aria-checked', String(night));
   colorName.textContent = c.name;
   // the other designs beside the photo, and their links, follow the colour
   for (const a of document.querySelectorAll('.designs .design')) {
@@ -65,17 +67,7 @@ const pickColor = (id, { animate = true } = {}) => {
   });
   if (animate) history.replaceState(null, '', `#${id}`);
 };
-colorBtns.forEach((b, i) => {
-  b.addEventListener('click', () => pickColor(b.dataset.color));
-  b.addEventListener('keydown', (e) => {
-    const p = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
-    if (!p) return;
-    e.preventDefault();
-    const k = colorBtns[(i + p + colorBtns.length) % colorBtns.length];
-    k.focus();
-    pickColor(k.dataset.color);
-  });
-});
+toggle.addEventListener('click', () => pickColor(color.id === 'branco' ? 'preto' : 'branco'));
 const fromUrl = location.hash.slice(1);
 if (fromUrl && data.colors.some((k) => k.id === fromUrl)) pickColor(fromUrl, { animate: false });
 

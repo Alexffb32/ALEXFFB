@@ -116,7 +116,7 @@ ${p.chip.map(([k, v]) => `          <div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></d
       </aside>
 
       <div class="product__photos" data-photos>
-${fs.map(([kind, n, caption], k) => `        <figure class="photo photo--${kind}${n.startsWith('hero-') ? ' photo--cutout' : ''}" id="photo-${k + 1}" data-photo="${k}">
+${fs.map(([kind, n, caption], k) => `        <figure class="photo photo--${kind}" id="photo-${k + 1}" data-photo="${k}">
           <img src="${R}img/${n}.webp" alt="${esc(p.name)} ${esc(c.name)}: ${esc(caption.toLowerCase())}" ${k === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">
           <figcaption><span>${String(k + 1).padStart(2, '0')}</span>${esc(caption)}</figcaption>
         </figure>`).join('\n')}
@@ -125,9 +125,7 @@ ${fs.map(([kind, n, caption], k) => `        <figure class="photo photo--${kind}
       <aside class="product__buy" data-enter-pdp>
         <div class="product__group">
           <p class="product__lbl">Cor <span data-color-name>${esc(c.name)}</span></p>
-          <div class="swatches" role="radiogroup" aria-label="Cor" data-colors>
-${p.colors.map((k, j) => `            <button class="swatch${j === 0 ? ' is-active' : ''}" type="button" role="radio" aria-checked="${j === 0}" aria-label="${esc(k.name)}" data-color="${k.id}" style="--c:${k.hex}"${j === 0 ? '' : ' tabindex="-1"'}></button>`).join('\n')}
-          </div>
+          <button class="toggle is-night" type="button" role="switch" aria-checked="true" aria-label="Noite: t-shirt branca" data-tone-toggle><span class="toggle__sun"></span><svg class="toggle__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3a9 9 0 1 0 0 18a14 14 0 0 1 0-18z"/></svg></button>
         </div>
 ${p.mini ? `        <div class="product__group">
           <p class="product__lbl">Design <span>${esc(p.short)}</span></p>

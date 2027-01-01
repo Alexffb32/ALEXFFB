@@ -32,7 +32,8 @@ export function hero() {
   const details = el.querySelector('[data-details]');
   const modelsBox = el.querySelector('.hero__models');
   const models = Object.fromEntries([...el.querySelectorAll('[data-model]')].map((i) => [i.dataset.model, i]));
-  const tones = [...el.querySelectorAll('[data-tone]')];
+  const toggle = el.querySelector('[data-tone-toggle]');
+  const showTone = (t) => { const night = t === 'branco'; toggle.classList.toggle('is-night', night); toggle.setAttribute('aria-checked', String(night)); };
   const thumbs = [...el.querySelectorAll('img[data-shirt]')].filter((i) => i.dataset.shirt.startsWith('mini-'));
   // the black figures only download once the page is on screen (or on the first click)
   const fetchModel = (img) => { if (img.dataset.src && !img.getAttribute('src')) img.src = img.dataset.src; };
@@ -116,14 +117,14 @@ export function hero() {
   // each piece swaps when the edge passes it, under the snow: the text changes color, the model swaps, the scene
   // (fog, light, range, logo) changes tone, the new title flips upright and the bottom line comes back. No point on the
   // screen shows the old color after the edge has passed.
-  function swap(i, origin, toTone = tone) {
-    if (i === current && toTone === tone) return;
+  function swap(i, origin, toTone = pending ? pending[2] : tone) {
+    if (i === current && toTone === tone) { pending = null; return; }
     if (tl?.isActive()) { pending = [i, origin, toTone]; return; }
     const fromColor = look(current, tone);
     const toColor = look(i, toTone);
     current = i;
     tone = toTone;
-    tones.forEach((t) => { const on = t.dataset.tone === tone; t.classList.toggle('is-active', on); t.setAttribute('aria-checked', String(on)); t.tabIndex = on ? 0 : -1; });
+    showTone(tone);
     chips.forEach((f, k) => { f.classList.toggle('is-active', k === i); f.setAttribute('aria-checked', String(k === i)); f.tabIndex = k === i ? 0 : -1; });
 
     const r = el.querySelector('[data-hero-fixed]').getBoundingClientRect();
@@ -225,16 +226,10 @@ export function hero() {
       swap(k, chips[k]);
     });
   });
-  tones.forEach((b, i) => {
-    b.tabIndex = i === 0 ? 0 : -1;
-    b.addEventListener('click', () => swap(current, b, b.dataset.tone));
-    b.addEventListener('keydown', (e) => {
-      if (!['ArrowDown', 'ArrowRight', 'ArrowUp', 'ArrowLeft'].includes(e.key)) return;
-      e.preventDefault();
-      const o = tones[(i + 1) % tones.length];
-      o.focus();
-      swap(current, o, o.dataset.tone);
-    });
+  toggle.addEventListener('click', () => {
+    const next = (pending ? pending[2] : tone) === 'branco' ? 'preto' : 'branco';
+    showTone(next); // the switch answers at once; the scene follows
+    swap(pending ? pending[0] : current, toggle, next);
   });
 
   // covered by the collection, the hero stops drawing (snow and depth); it resumes when the collection scrolls down

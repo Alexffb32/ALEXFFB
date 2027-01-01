@@ -31,9 +31,9 @@
   <style>html{color:#121418;background:#1f2530}html.arriving{background:#3b4454}body{margin:0}html:not(.settled) *,html:not(.settled) :before,html:not(.settled) :after{transition:none!important}</style>
   <link rel="preload" href="/loja/assets/archivo-latin-wdth-normal-DY7AcnAa.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/loja/assets/geist-latin-wght-normal-BgDaEnEv.woff2" as="font" type="font/woff2" crossorigin>
-  <script type="module" crossorigin src="/loja/assets/index-BctPpX5o.js"></script>
-  <link rel="modulepreload" crossorigin href="/loja/assets/scrolling-H0ESBYSS.js">
-  <link rel="stylesheet" crossorigin href="/loja/assets/index-B8tQCdle.css">
+  <script type="module" crossorigin src="/loja/assets/index-D0Co4K9s.js"></script>
+  <link rel="modulepreload" crossorigin href="/loja/assets/scrolling-BU8mAOTU.js">
+  <link rel="stylesheet" crossorigin href="/loja/assets/index-B489f0S5.css">
 </head>
 <body>
   <a class="skip" href="#collection">Saltar para o conteúdo</a>
@@ -124,10 +124,7 @@
     <a class="hero__details" href="product/anti-university-social-club/" data-tint data-enter data-swap data-label="Anti University" data-details>Ver a t-shirt <span aria-hidden="true">→</span></a>
   </div>
 
-  <div class="hero__tone" role="radiogroup" aria-label="Cor da t-shirt" data-enter>
-    <button class="tone is-active" type="button" role="radio" aria-checked="true" data-tone="branco" data-tint><span class="tone__dot" style="--c:#f7f8fa"></span>Branco</button>
-    <button class="tone" type="button" role="radio" aria-checked="false" data-tone="preto" data-tint><span class="tone__dot" style="--c:#17181b"></span>Preto</button>
-  </div>
+  <button class="toggle hero__tone is-night" type="button" role="switch" aria-checked="true" aria-label="Noite: t-shirts brancas" data-tone-toggle data-enter><span class="toggle__sun"></span><svg class="toggle__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3a9 9 0 1 0 0 18a14 14 0 0 1 0-18z"/></svg></button>
 
   <ul class="hero__colors" role="radiogroup" aria-label="Design" data-colors>
     <li><button class="chip is-active" type="button" role="radio" aria-checked="true" data-color="pitch" data-tint><img class="chip__img" data-shirt="mini-pitch" src="img/mini-pitch-branco.webp" alt="" width="176" height="176"><span class="chip__txt"><span class="chip__name">Anti Uni</span></span></button></li>
@@ -152,7 +149,7 @@
     <ul class="grid" data-grid>
       <li class="grid__featured">
         <article class="featured">
-          <img class="featured__img" data-shirt="featured-chrome" src="img/featured-chrome-branco.webp" alt="T-shirt Anti University vista de costas, de braços abertos" width="1140" height="1500" loading="lazy" decoding="async">
+          <img class="featured__img" data-shirt="featured-chrome" src="img/featured-chrome-branco.webp" alt="T-shirt Anti University, de costas" width="1140" height="1500" loading="lazy" decoding="async">
           <div class="featured__txt">
             <h3 class="featured__name"><img src="img/logo-alexffb.webp" alt="alexffb" width="678" height="397"></h3>
             <a class="pill featured__link" href="product/anti-university-social-club/" data-swap data-label="Anti University">Ver a t-shirt<span class="btn__arrow" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M6 14 14 6M7.5 6H14v6.5"/></svg></span></a>
@@ -282,154 +279,15 @@
 </section>
 
 
-    <!-- Accessories (the eyewear side): graphite background, a rail of dark cards that moves sideways with the scroll and can be
-     dragged and flung with momentum; the cursor turns into a "drag" circle over it (motion/rail.js, motion/collection.js
-     for the buy hover). -->
-<section class="accessories cover" id="accessories" aria-labelledby="acc-title" data-scene>
-  <div class="accessories__stage">
-  <div class="wrap accessories__top">
-    <h2 class="title" id="acc-title" data-reveal>O que vem<br>a seguir</h2>
-    <div class="accessories__side">
-      <p>Mais peças, mais cores e mais artigos. Ainda não estão à venda.</p>
-      <a class="pill pill--light" href="#accessories">Ver o que vem</a>
-    </div>
-  </div>
-  <div class="rail" data-rail>
-    <ul class="rail__row" data-row>
-      <li class="rail__item">
-        <article class="card card--dark" data-product="albedo" data-name="Óculos Albedo" data-kind="Óculos" data-img="img/acc-albedo.webp" data-bg="#1d2127">
-          <div class="card__photo">
-            <a class="card__link" href="product/albedo/" data-swap data-label="Óculos Albedo" aria-label="Óculos Albedo, Em breve"></a>
-            <img class="card__img" src="img/acc-albedo.webp" alt="Óculos Albedo" width="720" height="900" loading="lazy" decoding="async" draggable="false">
-            <span class="badge badge--light">Em breve</span>
-            <button class="fav" type="button" aria-pressed="false" aria-label="Guardar Óculos Albedo aos favoritos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.6s-7.2-4.3-7.2-9.4A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7.2 2.2c0 5.1-7.2 9.4-7.2 9.4Z"/></svg></button>
-          </div>
-          <div class="card__info">
-            <h3 class="card__name">Óculos Albedo</h3><span class="card__price">Em breve</span>
-            <p class="card__type">Óculos</p>
-            <p class="card__colors"><span class="dot" style="--c:#f5f4ef"></span><span class="dot" style="--c:#121418"></span><span>Em breve</span></p>
-          </div>
-        </article>
-      </li>
-      <li class="rail__item">
-        <article class="card card--dark" data-product="zenith" data-name="Máscara Zenith" data-kind="Máscara de neve" data-img="img/acc-zenith.webp" data-bg="#1d2127">
-          <div class="card__photo">
-            <a class="card__link" href="product/zenith/" data-swap data-label="Máscara Zenith" aria-label="Máscara Zenith, Em breve"></a>
-            <img class="card__img" src="img/acc-zenith.webp" alt="Máscara Zenith" width="720" height="900" loading="lazy" decoding="async" draggable="false">
-            
-            <button class="fav" type="button" aria-pressed="false" aria-label="Guardar Máscara Zenith aos favoritos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.6s-7.2-4.3-7.2-9.4A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7.2 2.2c0 5.1-7.2 9.4-7.2 9.4Z"/></svg></button>
-          </div>
-          <div class="card__info">
-            <h3 class="card__name">Máscara Zenith</h3><span class="card__price">Em breve</span>
-            <p class="card__type">Máscara de neve</p>
-            <p class="card__colors"><span class="dot" style="--c:#f5f4ef"></span><span class="dot" style="--c:#121418"></span><span>Em breve</span></p>
-          </div>
-        </article>
-      </li>
-      <li class="rail__item">
-        <article class="card card--dark" data-product="halo" data-name="Óculos Halo" data-kind="Óculos" data-img="img/acc-halo.webp" data-bg="#1d2127">
-          <div class="card__photo">
-            <a class="card__link" href="product/halo/" data-swap data-label="Óculos Halo" aria-label="Óculos Halo, Em breve"></a>
-            <img class="card__img" src="img/acc-halo.webp" alt="Óculos Halo" width="720" height="900" loading="lazy" decoding="async" draggable="false">
-            
-            <button class="fav" type="button" aria-pressed="false" aria-label="Guardar Óculos Halo aos favoritos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.6s-7.2-4.3-7.2-9.4A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7.2 2.2c0 5.1-7.2 9.4-7.2 9.4Z"/></svg></button>
-          </div>
-          <div class="card__info">
-            <h3 class="card__name">Óculos Halo</h3><span class="card__price">Em breve</span>
-            <p class="card__type">Óculos</p>
-            <p class="card__colors"><span class="dot" style="--c:#f5f4ef"></span><span class="dot" style="--c:#121418"></span><span>Em breve</span></p>
-          </div>
-        </article>
-      </li>
-      <li class="rail__item">
-        <article class="card card--dark" data-product="shadow" data-name="Balaclava Shadow" data-kind="Balaclava" data-img="img/acc-shadow.webp" data-bg="#1d2127">
-          <div class="card__photo">
-            <a class="card__link" href="product/shadow/" data-swap data-label="Balaclava Shadow" aria-label="Balaclava Shadow, Em breve"></a>
-            <img class="card__img" src="img/acc-shadow.webp" alt="Balaclava Shadow" width="720" height="900" loading="lazy" decoding="async" draggable="false">
-            
-            <button class="fav" type="button" aria-pressed="false" aria-label="Guardar Balaclava Shadow aos favoritos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.6s-7.2-4.3-7.2-9.4A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7.2 2.2c0 5.1-7.2 9.4-7.2 9.4Z"/></svg></button>
-          </div>
-          <div class="card__info">
-            <h3 class="card__name">Balaclava Shadow</h3><span class="card__price">Em breve</span>
-            <p class="card__type">Balaclava</p>
-            <p class="card__colors"><span class="dot" style="--c:#f5f4ef"></span><span class="dot" style="--c:#121418"></span><span>Em breve</span></p>
-          </div>
-        </article>
-      </li>
-      <li class="rail__item">
-        <article class="card card--dark" data-product="peak" data-name="Luva Peak" data-kind="Luvas" data-img="img/acc-peak.webp" data-bg="#1d2127">
-          <div class="card__photo">
-            <a class="card__link" href="product/peak/" data-swap data-label="Luva Peak" aria-label="Luva Peak, Em breve"></a>
-            <img class="card__img" src="img/acc-peak.webp" alt="Luva Peak" width="720" height="900" loading="lazy" decoding="async" draggable="false">
-            <span class="badge badge--light">Em breve</span>
-            <button class="fav" type="button" aria-pressed="false" aria-label="Guardar Luva Peak aos favoritos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.6s-7.2-4.3-7.2-9.4A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7.2 2.2c0 5.1-7.2 9.4-7.2 9.4Z"/></svg></button>
-          </div>
-          <div class="card__info">
-            <h3 class="card__name">Luva Peak</h3><span class="card__price">Em breve</span>
-            <p class="card__type">Luvas</p>
-            <p class="card__colors"><span class="dot" style="--c:#f5f4ef"></span><span class="dot" style="--c:#121418"></span><span>Em breve</span></p>
-          </div>
-        </article>
-      </li>
-      <li class="rail__item">
-        <article class="card card--dark" data-product="hail" data-name="Gorro Hail" data-kind="Gorro" data-img="img/acc-hail.webp" data-bg="#1d2127">
-          <div class="card__photo">
-            <a class="card__link" href="product/hail/" data-swap data-label="Gorro Hail" aria-label="Gorro Hail, Em breve"></a>
-            <img class="card__img" src="img/acc-hail.webp" alt="Gorro Hail" width="720" height="900" loading="lazy" decoding="async" draggable="false">
-            
-            <button class="fav" type="button" aria-pressed="false" aria-label="Guardar Gorro Hail aos favoritos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.6s-7.2-4.3-7.2-9.4A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7.2 2.2c0 5.1-7.2 9.4-7.2 9.4Z"/></svg></button>
-          </div>
-          <div class="card__info">
-            <h3 class="card__name">Gorro Hail</h3><span class="card__price">Em breve</span>
-            <p class="card__type">Gorro</p>
-            <p class="card__colors"><span class="dot" style="--c:#f5f4ef"></span><span class="dot" style="--c:#121418"></span><span>Em breve</span></p>
-          </div>
-        </article>
-      </li>
-      <li class="rail__item">
-        <article class="card card--dark" data-product="mist" data-name="Gola Mist" data-kind="Gola" data-img="img/acc-mist.webp" data-bg="#1d2127">
-          <div class="card__photo">
-            <a class="card__link" href="product/mist/" data-swap data-label="Gola Mist" aria-label="Gola Mist, Em breve"></a>
-            <img class="card__img" src="img/acc-mist.webp" alt="Gola Mist" width="720" height="900" loading="lazy" decoding="async" draggable="false">
-            
-            <button class="fav" type="button" aria-pressed="false" aria-label="Guardar Gola Mist aos favoritos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.6s-7.2-4.3-7.2-9.4A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7.2 2.2c0 5.1-7.2 9.4-7.2 9.4Z"/></svg></button>
-          </div>
-          <div class="card__info">
-            <h3 class="card__name">Gola Mist</h3><span class="card__price">Em breve</span>
-            <p class="card__type">Gola</p>
-            <p class="card__colors"><span class="dot" style="--c:#f5f4ef"></span><span class="dot" style="--c:#121418"></span><span>Em breve</span></p>
-          </div>
-        </article>
-      </li>
-      <li class="rail__item">
-        <article class="card card--dark" data-product="visor" data-name="Boné Visor" data-kind="Boné" data-img="img/acc-visor.webp" data-bg="#1d2127">
-          <div class="card__photo">
-            <a class="card__link" href="product/visor/" data-swap data-label="Boné Visor" aria-label="Boné Visor, Em breve"></a>
-            <img class="card__img" src="img/acc-visor.webp" alt="Boné Visor" width="720" height="900" loading="lazy" decoding="async" draggable="false">
-            
-            <button class="fav" type="button" aria-pressed="false" aria-label="Guardar Boné Visor aos favoritos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.6s-7.2-4.3-7.2-9.4A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7.2 2.2c0 5.1-7.2 9.4-7.2 9.4Z"/></svg></button>
-          </div>
-          <div class="card__info">
-            <h3 class="card__name">Boné Visor</h3><span class="card__price">Em breve</span>
-            <p class="card__type">Boné</p>
-            <p class="card__colors"><span class="dot" style="--c:#f5f4ef"></span><span class="dot" style="--c:#121418"></span><span>Em breve</span></p>
-          </div>
-        </article>
-      </li>
-    </ul>
-  </div>
-  </div>
-</section>
-
 
     <!-- Lookbook: pinned scene. Three columns of photos run at different speeds beside the still text
      (motion/lookbook.js). The columns start and end inside the scene: the section edge never cuts a photo. -->
 <section class="lookbook cover" id="lookbook" aria-labelledby="look-title" data-scene>
   <div class="lookbook__stage">
     <div class="lookbook__columns">
-      <div class="column"><figure class="lk"><img data-shirt="look-1" src="img/look-1-branco.webp" alt="De costas e de braços abertos sobre um pico nevado, com a t-shirt Anti University" width="640" height="800" loading="lazy" decoding="async"></figure><figure class="lk"><img data-shirt="look-4" src="img/look-4-branco.webp" alt="Estampa O Mundo Real de perto" width="640" height="800" loading="lazy" decoding="async"></figure><figure class="lk"><img data-shirt="look-7" src="img/look-7-branco.webp" alt="Mão aberta com relógio de aço no pulso" width="640" height="800" loading="lazy" decoding="async"></figure><figure class="lk"><img data-shirt="look-10" src="img/look-10-branco.webp" alt="Botim preto no ar" width="640" height="800" loading="lazy" decoding="async"></figure></div>
-      <div class="column column--middle"><figure class="lk"><img data-shirt="look-2" src="img/look-2-branco.webp" alt="Estampa No Degree Required de perto" width="640" height="800" loading="lazy" decoding="async"></figure><figure class="lk"><img data-shirt="look-5" src="img/look-5-branco.webp" alt="De costas para a câmara, de frente para a montanha, com a t-shirt Gente Qualificada" width="640" height="800" loading="lazy" decoding="async"></figure><figure class="lk"><img data-shirt="look-8" src="img/look-8-branco.webp" alt="Cabelo encaracolado visto de trás, gola preta" width="640" height="800" loading="lazy" decoding="async"></figure><figure class="lk"><img data-shirt="look-11" src="img/look-11-branco.webp" alt="De costas, frente a uma tenda laranja, com a t-shirt O Mundo Real" width="640" height="800" loading="lazy" decoding="async"></figure></div>
-      <div class="column"><figure class="lk"><img data-shirt="look-3" src="img/look-3-branco.webp" alt="De corpo inteiro, de costas, com a t-shirt O Mundo Real" width="640" height="800" loading="lazy" decoding="async"></figure><figure class="lk"><img data-shirt="look-6" src="img/look-6-branco.webp" alt="Estampa Anti University de perto" width="640" height="800" loading="lazy" decoding="async"></figure><figure class="lk"><img data-shirt="look-9" src="img/look-9-branco.webp" alt="De braços abertos frente ao sol, na neve, com a t-shirt No Degree Required" width="640" height="800" loading="lazy" decoding="async"></figure><figure class="lk"><img data-shirt="look-12" src="img/look-12-branco.webp" alt="Estampa Gente Qualificada de perto" width="640" height="800" loading="lazy" decoding="async"></figure></div>
+      <div class="column"><figure class="lk"><img data-shirt="look-1" src="img/look-1-branco.webp" alt="T-shirt Anti University sobre um pico nevado" width="640" height="800" loading="lazy" decoding="async"></figure><figure class="lk"><img data-shirt="look-4" src="img/look-4-branco.webp" alt="T-shirt Estampa O Mundo Real de perto" width="640" height="800" loading="lazy" decoding="async"></figure><figure class="lk"><img data-shirt="look-7" src="img/look-7-branco.webp" alt="T-shirt O Mundo Real" width="640" height="800" loading="lazy" decoding="async"></figure><figure class="lk"><img data-shirt="look-10" src="img/look-10-branco.webp" alt="T-shirt Pormenor do burro da Anti University" width="640" height="800" loading="lazy" decoding="async"></figure></div>
+      <div class="column column--middle"><figure class="lk"><img data-shirt="look-2" src="img/look-2-branco.webp" alt="T-shirt Estampa No Degree Required de perto" width="640" height="800" loading="lazy" decoding="async"></figure><figure class="lk"><img data-shirt="look-5" src="img/look-5-branco.webp" alt="T-shirt Gente Qualificada na neve" width="640" height="800" loading="lazy" decoding="async"></figure><figure class="lk"><img data-shirt="look-8" src="img/look-8-branco.webp" alt="T-shirt Gente Qualificada" width="640" height="800" loading="lazy" decoding="async"></figure><figure class="lk"><img data-shirt="look-11" src="img/look-11-branco.webp" alt="T-shirt O Mundo Real junto ao acampamento" width="640" height="800" loading="lazy" decoding="async"></figure></div>
+      <div class="column"><figure class="lk"><img data-shirt="look-3" src="img/look-3-branco.webp" alt="T-shirt O Mundo Real" width="640" height="800" loading="lazy" decoding="async"></figure><figure class="lk"><img data-shirt="look-6" src="img/look-6-branco.webp" alt="T-shirt Estampa Anti University de perto" width="640" height="800" loading="lazy" decoding="async"></figure><figure class="lk"><img data-shirt="look-9" src="img/look-9-branco.webp" alt="T-shirt No Degree Required sobre a neve" width="640" height="800" loading="lazy" decoding="async"></figure><figure class="lk"><img data-shirt="look-12" src="img/look-12-branco.webp" alt="T-shirt Estampa Gente Qualificada de perto" width="640" height="800" loading="lazy" decoding="async"></figure></div>
     </div>
     <div class="lookbook__txt">
       <p class="label">Lookbook · Coleção 01</p>
