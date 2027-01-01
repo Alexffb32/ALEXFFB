@@ -8,6 +8,7 @@
 import { gsap, ScrollTrigger } from './ease.js';
 import { COLORS, TONES, DEFAULT_TONE } from '../config.js';
 import { applyTone, setShirt } from './tone.js';
+import { dayNightToggle } from '../ui/day-night-toggle.js';
 import { snow as makeSnow } from './snow.js';
 import { gust as makeGust } from './gust.js';
 import { depthLayers } from './depth.js';
@@ -32,8 +33,12 @@ export function hero() {
   const details = el.querySelector('[data-details]');
   const modelsBox = el.querySelector('.hero__models');
   const models = Object.fromEntries([...el.querySelectorAll('[data-model]')].map((i) => [i.dataset.model, i]));
-  const toggle = el.querySelector('[data-tone-toggle]');
-  const showTone = (t) => { const night = t === 'preto'; toggle.classList.toggle('is-night', night); toggle.setAttribute('aria-checked', String(night)); };
+  // the switch is checked at night (moon) = black shirt
+  const toggle = dayNightToggle(el.querySelector('[data-tone-toggle]'), {
+    label: 'T-shirt preta',
+    onChange: (black) => swap(pending ? pending[0] : current, toggle.button, black ? 'preto' : 'branco'),
+  });
+  const showTone = (t) => toggle.set(t === 'preto');
   const thumbs = [...el.querySelectorAll('img[data-shirt]')].filter((i) => i.dataset.shirt.startsWith('mini-'));
   // the black figures only download once the page is on screen (or on the first click)
   const fetchModel = (img) => { if (img.dataset.src && !img.getAttribute('src')) img.src = img.dataset.src; };
@@ -225,11 +230,6 @@ export function hero() {
       chips[k].focus();
       swap(k, chips[k]);
     });
-  });
-  toggle.addEventListener('click', () => {
-    const next = (pending ? pending[2] : tone) === 'branco' ? 'preto' : 'branco';
-    showTone(next); // the switch answers at once; the scene follows
-    swap(pending ? pending[0] : current, toggle, next);
   });
 
   // covered by the collection, the hero stops drawing (snow and depth); it resumes when the collection scrolls down

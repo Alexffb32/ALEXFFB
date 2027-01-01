@@ -1,0 +1,346 @@
+/* the colors: the night (top, horizon and the horizon glow), the day (top, middle and bottom), the stars, the moon (light,
+   middle and edge), the craters, the sun, the halo, the clouds and the focus outline. The width comes from --dnt-w (80 px
+   by default), which can be set on any ancestor */
+.dnt {
+  --dnt-night-top: #061c27;
+  --dnt-night-low: #174a5b;
+  --dnt-night-glow: rgba(86, 162, 168, .32);
+  --dnt-day-top: #64a9df;
+  --dnt-day-mid: #cde2ef;
+  --dnt-day-low: #fcd9a6;
+  --dnt-dusk: #f2946c;
+  --dnt-star: #f8f2dc;
+  --dnt-moon-hi: #fffcf1;
+  --dnt-moon: #efe6cd;
+  --dnt-moon-lo: #d3c5a0;
+  --dnt-crater: #e2d6b5;
+  --dnt-crater-lo: #c3b38b;
+  --dnt-moon-glow: #dcefea;
+  --dnt-sun-hi: #fff3b0;
+  --dnt-sun: #ffc73a;
+  --dnt-sun-lo: #f7921c;
+  --dnt-halo: #fff6dc;
+  --dnt-cloud: #ffffff;
+  --dnt-cloud-lo: #edf3f8;
+  --dnt-cloud-shade: #c9d8e6;
+  --dnt-ring: #3d86e8;
+  --dnt-out: cubic-bezier(.23, 1, .32, 1);
+  --dnt-io: cubic-bezier(.65, 0, .35, 1);
+
+  /* the measurements come from the component's own width: the pill is 2.25 wide by 1 high, the orb 0.74 of the
+     height, inset 0.24 of the height at the ends; --dnt-run is its path */
+  --dnt-d: 32.9cqw;
+  --dnt-ix: 10.6cqw;
+  --dnt-iy: 5.8cqw;
+  --dnt-run: 45.9cqw;
+  /* the hover lean: toward the side the orb is heading to */
+  --dnt-lx: 2.1cqw;
+  --dnt-lr: 9deg;
+}
+.dnt[data-night] {
+  --dnt-lx: -2.1cqw;
+  --dnt-lr: -9deg;
+}
+
+.dnt {
+  position: relative;
+  display: inline-block;
+  vertical-align: middle;
+  box-sizing: border-box;
+  width: var(--dnt-w, 80px);
+  max-width: 100%;
+  container: dnt / inline-size;
+  line-height: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+.dnt *, .dnt *::before, .dnt *::after { box-sizing: border-box; }
+
+/* the pill: the whole button; the outer shadow gives weight, the inner one (the rim, on top of everything) gives depth */
+.dnt-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 4;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  box-shadow:
+    0 max(1px, .3cqw) max(2px, .8cqw) rgba(8, 28, 40, .16),
+    0 2.4cqw 5cqw -1.8cqw rgba(8, 28, 40, .34);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: transform .16s var(--dnt-out);
+}
+/* the touch target: at least 48 × 44 px, even with a small pill */
+.dnt-btn::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, 48px);
+  height: max(100%, 44px);
+  transform: translate(-50%, -50%);
+}
+.dnt-btn:focus { outline: none; }
+.dnt-btn:focus-visible { outline: 2px solid var(--dnt-ring); outline-offset: 3px; }
+.dnt-btn:active:not(:disabled),
+.dnt[data-sink] .dnt-btn:not(:disabled) { transform: scale(.97); }
+.dnt-btn:disabled { cursor: not-allowed; }
+
+/* the sky clips everything to the pill's shape */
+.dnt-sky {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  border-radius: inherit;
+  isolation: isolate;
+  pointer-events: none;
+}
+.dnt-layer {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border-radius: inherit;
+}
+.dnt-layer--night {
+  background:
+    radial-gradient(95% 75% at 28% 118%, var(--dnt-night-glow), rgba(0, 0, 0, 0) 72%),
+    linear-gradient(180deg, var(--dnt-night-top), var(--dnt-night-low));
+}
+/* the day on top of the night: its opacity follows the orb. Halfway, the horizon warms up (the dusk on the way to
+   night, the dawn on the way back), so the blend of the two skies doesn't pass through gray */
+.dnt-layer--day {
+  background: linear-gradient(180deg, var(--dnt-day-top), var(--dnt-day-mid) 56%, var(--dnt-day-low));
+  opacity: calc(1 - clamp(0, var(--dnt-p, 0), 1));
+  will-change: opacity;
+}
+.dnt-layer--dusk {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 26%, color-mix(in srgb, var(--dnt-dusk) 55%, transparent) 70%, var(--dnt-dusk));
+  opacity: calc(.85 * clamp(0, 2 * min(var(--dnt-p, 0), 1 - var(--dnt-p, 0)), 1));
+  will-change: opacity;
+}
+/* the sky lights up slightly on hover */
+.dnt-glint {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .11), rgba(255, 255, 255, .03));
+  opacity: 0;
+  transition: opacity .24s var(--dnt-out);
+}
+.dnt-rim {
+  box-shadow:
+    inset 0 max(1px, .9cqw) max(2px, 1.9cqw) rgba(0, 16, 26, .3),
+    inset 0 0 0 max(.5px, .3cqw) rgba(0, 16, 26, .1),
+    inset 0 -.6cqw 1.4cqw rgba(255, 255, 255, .1);
+}
+
+/* the stars: they light up in a stagger in the order the moon passes them (left to right) and go out faster, in
+   reverse order. --i is the order, --j the reverse, --s the size */
+.dnt-star {
+  --dnt-z: max(1.8px, calc(var(--s) * 1.9cqw));
+  position: absolute;
+  display: block;
+  width: var(--dnt-z);
+  height: var(--dnt-z);
+  margin: calc(var(--dnt-z) / -2) 0 0 calc(var(--dnt-z) / -2);
+  opacity: 0;
+  transform: scale(.8);
+  transition:
+    opacity .18s var(--dnt-out) calc(var(--j) * 22ms),
+    transform .22s var(--dnt-out) calc(var(--j) * 22ms);
+}
+.dnt-star--spark {
+  --dnt-z: max(3.5px, calc(var(--s) * 5.6cqw));
+  transform: scale(.8) rotate(-35deg);
+}
+.dnt[data-night] .dnt-star {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity .42s var(--dnt-out) calc(130ms + var(--i) * 46ms),
+    transform .6s var(--dnt-out) calc(130ms + var(--i) * 46ms);
+}
+/* the dot is a circle in a gradient (as a 3 px rounded rectangle, antialiasing left some of them oval) */
+.dnt-tw {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle closest-side, var(--dnt-star) 70%, rgba(0, 0, 0, 0) 100%);
+}
+.dnt-star--spark .dnt-tw { background: none; }
+.dnt-tw > svg { display: block; width: 100%; height: 100%; fill: var(--dnt-star); }
+/* the twinkle: slow and subtle, only at night, only on screen */
+.dnt-tw[data-tw] {
+  animation: dnt-tw var(--td, 3.6s) ease-in-out var(--tdl, 0s) infinite both;
+  animation-play-state: paused;
+}
+.dnt[data-ready][data-night]:not([data-off]):not([data-disabled]) .dnt-tw[data-tw] { animation-play-state: running; }
+@keyframes dnt-tw {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .7; transform: scale(.86); }
+}
+
+/* the clouds: they come in from the right, one after another, as if from behind the sun; they leave to the right, faster */
+.dnt-cloud {
+  position: absolute;
+  display: block;
+  transition:
+    opacity .42s var(--dnt-out) calc(80ms + var(--ci) * 70ms),
+    transform .66s var(--dnt-out) calc(80ms + var(--ci) * 70ms);
+}
+.dnt[data-night] .dnt-cloud {
+  opacity: 0;
+  transform: translateX(15cqw);
+  transition-duration: .2s, .3s;
+  transition-delay: calc(var(--ci) * 26ms);
+}
+.dnt-drift {
+  display: block;
+  animation: dnt-drift var(--dd, 10s) ease-in-out var(--ddl, 0s) infinite alternate both;
+  animation-play-state: paused;
+}
+.dnt[data-ready]:not([data-night]):not([data-off]):not([data-disabled]) .dnt-drift { animation-play-state: running; }
+/* the drift in % of the cloud itself (the small ones, farther away, move less), so it runs off the main thread */
+@keyframes dnt-drift {
+  from { transform: translateX(-5.5%); }
+  to { transform: translateX(5.5%); }
+}
+.dnt-drift > svg { display: block; width: 100%; height: auto; overflow: visible; }
+.dnt-cloud__shade { fill: var(--dnt-cloud-shade); }
+.dnt-cloud__hi { stop-color: var(--dnt-cloud); }
+.dnt-cloud__lo { stop-color: var(--dnt-cloud-lo); }
+
+/* the orb: the spring writes --dnt-p (0 = day, on the left; 1 = night, on the right; slightly past the ends). Going to
+   day, the craters fade in the first half of the path, the disc warms up in the middle and the halo grows at the end;
+   on the way back, the order reverses on its own. The layers don't overshoot: their progress stays between 0 and 1 */
+.dnt-knob {
+  position: absolute;
+  top: var(--dnt-iy);
+  left: var(--dnt-ix);
+  display: block;
+  width: var(--dnt-d);
+  height: var(--dnt-d);
+  transform: translateX(calc(var(--dnt-p, 0) * var(--dnt-run)));
+  will-change: transform;
+}
+.dnt-lean {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transition: transform .3s var(--dnt-out);
+}
+/* the sun's halo: three rings of light and a warm glow */
+.dnt-halo {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2.4cqw color-mix(in srgb, var(--dnt-halo) 30%, transparent),
+    0 0 0 5.1cqw color-mix(in srgb, var(--dnt-halo) 17%, transparent),
+    0 0 0 8cqw color-mix(in srgb, var(--dnt-halo) 9%, transparent),
+    0 0 7cqw 2.6cqw color-mix(in srgb, var(--dnt-sun) 38%, transparent);
+  opacity: clamp(0, (.45 - var(--dnt-p, 0)) / .45, 1);
+  transform: scale(calc(.8 + .2 * clamp(0, (.45 - var(--dnt-p, 0)) / .45, 1)));
+  will-change: transform, opacity;
+}
+/* the moon's cool light */
+.dnt-glow {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 1.9cqw color-mix(in srgb, var(--dnt-moon-glow) 8%, transparent),
+    0 0 0 4cqw color-mix(in srgb, var(--dnt-moon-glow) 5%, transparent),
+    0 0 5cqw .8cqw color-mix(in srgb, var(--dnt-moon-glow) 24%, transparent);
+  opacity: clamp(0, (var(--dnt-p, 0) - .5) / .5, 1);
+  will-change: opacity;
+}
+/* the disc: the moon underneath, the sun over it (its opacity is how much the disc has warmed), the craters on top */
+.dnt-disc {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, var(--dnt-moon-hi), var(--dnt-moon) 48%, var(--dnt-moon-lo));
+  box-shadow: 0 .5cqw 1.5cqw rgba(0, 18, 28, .26);
+}
+.dnt-sun {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, var(--dnt-sun-hi), var(--dnt-sun) 50%, var(--dnt-sun-lo));
+  box-shadow: inset 0 0 0 .3cqw color-mix(in srgb, var(--dnt-sun-hi) 55%, transparent);
+  opacity: clamp(0, (.8 - var(--dnt-p, 0)) / .55, 1);
+  will-change: opacity;
+}
+.dnt-craters {
+  position: absolute;
+  inset: 0;
+  display: block;
+  opacity: clamp(0, (var(--dnt-p, 0) - .45) / .45, 1);
+  will-change: opacity;
+}
+/* the crater: the floor darker at the top left (the wall in shadow) and the bottom edge catching the light */
+.dnt-crater {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle at 60% 64%, var(--dnt-crater) 0 46%, var(--dnt-crater-lo) 80%);
+  box-shadow: max(.4px, .22cqw) max(.5px, .3cqw) 0 color-mix(in srgb, var(--dnt-moon-hi) 75%, transparent);
+}
+
+/* hover, mouse only: the orb leans toward where it is going (the craters turn with it) and the sky lights up slightly */
+@media (hover: hover) and (pointer: fine) {
+  .dnt:not([data-hold]) .dnt-btn:not(:disabled):hover .dnt-lean { transform: translateX(var(--dnt-lx)) rotate(var(--dnt-lr)); }
+  .dnt-btn:not(:disabled):hover .dnt-glint { opacity: 1; }
+}
+
+/* disabled: the sky dimmed and still */
+.dnt[data-disabled] .dnt-sky { opacity: .55; filter: saturate(.5); }
+
+/* at the small size, fewer stars, fewer clouds and no smallest crater */
+@container dnt (max-width: 119.98px) {
+  .dnt-x { display: none; }
+}
+
+/* the system's high contrast: the landscape keeps its colors */
+@media (forced-colors: active) {
+  .dnt-sky { forced-color-adjust: none; }
+}
+
+/* reduced motion: the engine swaps the spring for a short fade; here the stars and the clouds just appear and
+   disappear, with no stagger, no drift, no twinkle and no lean */
+@media (prefers-reduced-motion: reduce) {
+  .dnt .dnt-star,
+  .dnt[data-night] .dnt-star,
+  .dnt .dnt-cloud,
+  .dnt[data-night] .dnt-cloud {
+    transform: none;
+    transition: opacity .2s ease-out;
+  }
+  .dnt .dnt-layer--day { opacity: 1; transition: opacity .2s ease-out; }
+  .dnt[data-night] .dnt-layer--day { opacity: 0; }
+  .dnt .dnt-layer--dusk { display: none; }
+  .dnt .dnt-tw[data-tw],
+  .dnt .dnt-drift { animation: none; }
+  .dnt .dnt-btn .dnt-lean { transform: none !important; transition: none; }
+}
+
+/* nothing animates before the mount settles (a hidden piece with a transition would appear and then disappear) */
+.dnt.dnt:not([data-ready]) *,
+.dnt.dnt:not([data-ready]) *::before,
+.dnt.dnt:not([data-ready]) *::after { transition: none !important; }
