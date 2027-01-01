@@ -42,7 +42,7 @@
   .lookbook__stage { grid-template-columns: 1fr; grid-template-rows: auto 1fr; align-items: start; padding-top: 84px; gap: 22px; }
   .lookbook__txt { order: -1; gap: 12px; }
   .lookbook__body { font-size: 14px; }
-  .lookbook__columns { height: auto; }
+  .lookbook__columns { height: 100%; min-height: 0; overflow: hidden; border-radius: 12px; }
   .summit { height: 260svh; }
   .summit__side { top: 76px; translate: none; width: auto; right: var(--margin); gap: 12px; }
   .summit__rating strong { font-size: 32px; }

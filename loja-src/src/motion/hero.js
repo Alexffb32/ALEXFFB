@@ -8,7 +8,7 @@
 import { gsap, ScrollTrigger } from './ease.js';
 import { COLORS, TONES, DEFAULT_TONE } from '../config.js';
 import { applyTone, setShirt } from './tone.js';
-import { garmentSwitch, savedGarment } from '../ui/garment.js';
+import { garmentSwitch } from '../ui/garment.js';
 import { GARMENTS } from '../data/products.js';
 import { snow as makeSnow } from './snow.js';
 import { gust as makeGust } from './gust.js';
@@ -37,25 +37,21 @@ export function hero() {
   const toggle = el.querySelector('[data-tone-toggle]');
   const showTone = (t) => { const night = t === 'preto'; toggle.classList.toggle('is-night', night); toggle.setAttribute('aria-checked', String(night)); };
   const thumbs = [...el.querySelectorAll('img[data-shirt]')].filter((i) => i.dataset.shirt.startsWith('mini-'));
-  // t-shirt or hoodie: every figure changes its picture; the one on screen only after the new one is decoded
-  const wear = (garment) => {
-    el.querySelector('[data-see]').textContent = GARMENTS[garment].see;
-    for (const img of Object.values(models)) {
-      const url = `img/${garment === 'hoodie' ? 'hoodie' : 'hero'}-${img.dataset.model.replace('-preto', '')}.webp`;
-      if (img.dataset.src) img.dataset.src = url;
-      if (!img.getAttribute('src')) { if (!img.dataset.src) img.dataset.src = url; continue; }
-      if (!img.classList.contains('is-active')) { img.src = url; continue; }
-      const pre = new Image();
-      pre.src = url;
-      pre.decode().catch(() => {}).then(() => {
-        if (savedGarment() !== garment) return;
-        img.src = url;
-        gsap.fromTo(img, { opacity: 0.25, filter: 'blur(10px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.45, ease: 'n-out', clearProps: 'opacity,filter' });
-      });
-    }
+  // t-shirt or hoodie: each figure has one picture per garment
+  const urlOf = (img, g) => `img/${g === 'hoodie' ? 'hoodie' : 'hero'}-${img.dataset.model.replace('-preto', '')}.webp`;
+  const dress = (img, g) => {
+    const url = urlOf(img, g);
+    if (img.dataset.src) img.dataset.src = url;
+    if (!img.getAttribute('src')) img.dataset.src = url;
+    else if (img.getAttribute('src') !== url) img.src = url;
   };
-  const startWith = garmentSwitch(el.querySelector('[data-garment]'), wear);
-  if (startWith !== 'tshirt') wear(startWith);
+  const see = (g) => { el.querySelector('[data-see]').textContent = GARMENTS[g].see; };
+  // changing it runs the same snow transition as a colour change
+  const garmentRoot = el.querySelector('[data-garment]');
+  let garment = garmentSwitch(garmentRoot, (id) => swap(
+    pending ? pending[0] : current, garmentRoot.querySelector(`[data-value="${id}"]`), pending ? pending[2] : tone, id,
+  ));
+  if (garment !== 'tshirt') { see(garment); Object.values(models).forEach((img) => dress(img, garment)); }
   // the black figures only download once the page is on screen (or on the first click)
   const fetchModel = (img) => { if (img.dataset.src && !img.getAttribute('src')) img.src = img.dataset.src; };
   setTimeout(() => Object.values(models).forEach(fetchModel), 3500);
@@ -138,9 +134,11 @@ export function hero() {
   // each piece swaps when the edge passes it, under the snow: the text changes color, the model swaps, the scene
   // (fog, light, range, logo) changes tone, the new title flips upright and the bottom line comes back. No point on the
   // screen shows the old color after the edge has passed.
-  function swap(i, origin, toTone = pending ? pending[2] : tone) {
-    if (i === current && toTone === tone) { pending = null; return; }
-    if (tl?.isActive()) { pending = [i, origin, toTone]; return; }
+  function swap(i, origin, toTone = pending ? pending[2] : tone, toGarment = pending ? pending[3] : garment) {
+    if (i === current && toTone === tone && toGarment === garment) { pending = null; return; }
+    if (tl?.isActive()) { pending = [i, origin, toTone, toGarment]; return; }
+    const dressing = toGarment !== garment;
+    garment = toGarment;
     const fromColor = look(current, tone);
     const toColor = look(i, toTone);
     current = i;
@@ -168,16 +166,41 @@ export function hero() {
 
     const old = models[fromColor.key];
     const isNew = models[toColor.key];
-    fetchModel(isNew);
-    const swapModel = () => {
+    // the figures off screen change at once; the one on screen only behind the snow, once its picture is ready
+    let ready = null;
+    if (dressing) {
+      see(toGarment);
+      Object.values(models).forEach((img) => { if (img !== old && img !== isNew) dress(img, toGarment); });
+      const pre = new Image();
+      pre.src = urlOf(isNew, toGarment);
+      ready = pre.decode().catch(() => {});
+    } else fetchModel(isNew);
+    const showModel = () => {
       gsap.killTweensOf([old, isNew]);
-      gsap.set(old, { zIndex: 1, opacity: 1 });
-      isNew.classList.add('is-active');
+      // same design and colour in the other garment: a copy keeps the old picture while the new one comes in
+      let ghost = null;
+      if (old === isNew) {
+        ghost = old.cloneNode();
+        ghost.removeAttribute('data-model');
+        ghost.removeAttribute('data-src');
+        old.before(ghost);
+        gsap.set(ghost, { zIndex: 1, opacity: 1 });
+        gsap.to(ghost, { opacity: 0, duration: 0.28, delay: 0.1, ease: 'none' });
+      } else {
+        gsap.set(old, { zIndex: 1, opacity: 1 });
+        isNew.classList.add('is-active');
+      }
+      dress(isNew, garment);
       gsap.fromTo(isNew, { zIndex: 2, opacity: 0, scale: 1.04, filter: 'blur(12px)' }, {
         opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.38, ease: 'n-out',
-        onComplete: () => { old.classList.remove('is-active'); gsap.set([old, isNew], { clearProps: 'all' }); },
+        onComplete: () => {
+          if (ghost) ghost.remove();
+          else { old.classList.remove('is-active'); dress(old, garment); }
+          gsap.set(ghost ? isNew : [old, isNew], { clearProps: 'all' });
+        },
       });
     };
+    const swapModel = () => { modelDone = true; if (ready) ready.then(showModel); else showModel(); };
     const t0 = performance.now();
     const enterTitle = () => {
       // the old title must be gone (0.45 s) before the new one rises
@@ -215,7 +238,7 @@ export function hero() {
         if (!lineDone) { line.innerHTML = toColor.line.join('<br>'); gsap.to(line, { opacity: 0.86, y: 0, filter: 'blur(0px)', duration: 0.4, ease: 'n-out', clearProps: 'filter,transform' }); }
         for (const a of targets) if (a.t !== header) a.t.style.removeProperty('--t');
         applyTone(toColor.tone); // the rest of the page follows
-        if (pending) { const [k, f, t] = pending; pending = null; swap(k, f, t); }
+        if (pending) { const [k, f, t, g] = pending; pending = null; swap(k, f, t, g); }
       },
     });
     tl.to(st, {
