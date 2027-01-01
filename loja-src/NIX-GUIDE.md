@@ -162,7 +162,7 @@ store platform. Say this plainly before publishing.
 
 ### The person's material
 
-In this store the character is one cut-out figure seen from behind, arms open and feet off the ground, in four white
+In this store the character is one cut-out figure seen from behind, arms open and feet off the ground, in four black
 t-shirts (`hero-*`, `prod-*`, `detail-*`, `back-*`, `mini-*`, `person-*`, one per design: pitch = Anti University, ice =
 O Mundo Real, chrome = Gente Qualificada, signal = No Degree Required). A new t-shirt needs those photos, an entry in
 `products.js` and a card in `collection.html`; to be in the hero as well, a color in `COLORS` and `VARS`.

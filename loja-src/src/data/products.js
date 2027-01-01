@@ -19,7 +19,7 @@ export const PRODUCTS = [
     desc: "Um burro de arreios dentro de um proibido. É o símbolo do clube, estampado nas costas.",
     chip: [["Material", "100% algodão"], ["Corte", "Oversized"], ["Tamanhos", "XS a XL"], ["Estampa", "Nas costas"]],
     colors: [
-      { id: 'branco', name: 'Branco', hex: '#f7f8fa', bg: '#dcdfe3', photos: [['look', 'hero-pitch', 'Vestida'], ['detail', 'detail-pitch', 'Estampa'], ['back', 'back-pitch', 'Costas']] },
+      { id: 'preto', name: 'Preto', hex: '#17181b', bg: '#dcdfe3', photos: [['look', 'hero-pitch', 'Vestida'], ['detail', 'detail-pitch', 'Estampa'], ['back', 'back-pitch', 'Costas']] },
     ],
   },
   {
@@ -27,7 +27,7 @@ export const PRODUCTS = [
     desc: "Um burro de capelo com o canudo na boca. O mundo real não quer saber do teu diploma.",
     chip: [["Material", "100% algodão"], ["Corte", "Oversized"], ["Tamanhos", "XS a XL"], ["Estampa", "Nas costas"]],
     colors: [
-      { id: 'branco', name: 'Branco', hex: '#f7f8fa', bg: '#8e9bb0', photos: [['look', 'hero-ice', 'Vestida'], ['detail', 'detail-ice', 'Estampa'], ['back', 'back-ice', 'Costas']] },
+      { id: 'preto', name: 'Preto', hex: '#17181b', bg: '#8e9bb0', photos: [['look', 'hero-ice', 'Vestida'], ['detail', 'detail-ice', 'Estampa'], ['back', 'back-ice', 'Costas']] },
     ],
   },
   {
@@ -35,7 +35,7 @@ export const PRODUCTS = [
     desc: "Uma mão mexe a peça de xadrez, que é um burro com uma bola de ferro. Continuem a estudar… vou precisar de gente qualificada a trabalhar para mim.",
     chip: [["Material", "100% algodão"], ["Corte", "Oversized"], ["Tamanhos", "XS a XL"], ["Estampa", "Nas costas"]],
     colors: [
-      { id: 'branco', name: 'Branco', hex: '#f7f8fa', bg: '#3b4454', photos: [['look', 'hero-chrome', 'Vestida'], ['detail', 'detail-chrome', 'Estampa'], ['back', 'back-chrome', 'Costas']] },
+      { id: 'preto', name: 'Preto', hex: '#17181b', bg: '#3b4454', photos: [['look', 'hero-chrome', 'Vestida'], ['detail', 'detail-chrome', 'Estampa'], ['back', 'back-chrome', 'Costas']] },
     ],
   },
   {
@@ -43,7 +43,7 @@ export const PRODUCTS = [
     desc: "Três homens de fato, três burros e nenhum diploma. A porta está aberta na mesma.",
     chip: [["Material", "100% algodão"], ["Corte", "Oversized"], ["Tamanhos", "XS a XL"], ["Estampa", "Nas costas"]],
     colors: [
-      { id: 'branco', name: 'Branco', hex: '#f7f8fa', bg: '#23272e', photos: [['look', 'hero-signal', 'Vestida'], ['detail', 'detail-signal', 'Estampa'], ['back', 'back-signal', 'Costas']] },
+      { id: 'preto', name: 'Preto', hex: '#17181b', bg: '#23272e', photos: [['look', 'hero-signal', 'Vestida'], ['detail', 'detail-signal', 'Estampa'], ['back', 'back-signal', 'Costas']] },
     ],
   },
   {
