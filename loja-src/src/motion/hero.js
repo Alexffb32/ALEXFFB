@@ -6,18 +6,18 @@
 // when the circle passes it), the camera gives a short jolt, a snow gust crosses the screen and the model swaps
 // behind its core, coming out of the blur; the price rolls and the new title flips upright.
 import { gsap, ScrollTrigger } from './ease.js';
-import { COLORS } from '../config.js';
+import { COLORS, TONES, DEFAULT_TONE } from '../config.js';
+import { applyTone, setShirt } from './tone.js';
 import { snow as makeSnow } from './snow.js';
 import { gust as makeGust } from './gust.js';
 import { depthLayers } from './depth.js';
 
-// what changes along with the background in each color
-const VARS = {
-  pitch: { glass: 'rgb(18 20 24 / 0.06)', isActive: 'rgb(255 255 255 / 0.7)', header: 'rgb(18 20 24 / 0.07)', light: 'rgb(255 255 255 / 0.62)', range: 'rgb(112 124 142 / 0.38)', fog: 'rgb(246 247 249 / 0.92)', front: 'rgb(246 247 249 / 0.55)', brand: 0.96 },
-  ice: { glass: 'rgb(247 248 250 / 0.14)', isActive: 'rgb(247 248 250 / 0.32)', header: 'rgb(247 248 250 / 0.16)', light: 'rgb(255 255 255 / 0.3)', range: 'rgb(58 70 90 / 0.34)', fog: 'rgb(230 235 242 / 0.6)', front: 'rgb(230 235 242 / 0.34)', brand: 0.62 },
-  chrome: { glass: 'rgb(247 248 250 / 0.08)', isActive: 'rgb(247 248 250 / 0.2)', header: 'rgb(247 248 250 / 0.1)', light: 'rgb(178 192 212 / 0.24)', range: 'rgb(160 175 196 / 0.18)', fog: 'rgb(160 175 196 / 0.26)', front: 'rgb(160 175 196 / 0.14)', brand: 0.32 },
-  signal: { glass: 'rgb(247 248 250 / 0.07)', isActive: 'rgb(247 248 250 / 0.18)', header: 'rgb(247 248 250 / 0.09)', light: 'rgb(178 192 212 / 0.17)', range: 'rgb(160 175 196 / 0.13)', fog: 'rgb(160 175 196 / 0.2)', front: 'rgb(160 175 196 / 0.11)', brand: 0.25 },
-};
+// what changes along with the background: white shirts at night, black shirts by day
+const day = { glass: 'rgb(18 20 24 / 0.06)', isActive: 'rgb(255 255 255 / 0.7)', header: 'rgb(18 20 24 / 0.07)', light: 'rgb(255 255 255 / 0.62)', range: 'rgb(112 124 142 / 0.38)', fog: 'rgb(246 247 249 / 0.92)', front: 'rgb(246 247 249 / 0.55)', brand: 0.96 };
+const night = { glass: 'rgb(247 248 250 / 0.08)', isActive: 'rgb(247 248 250 / 0.2)', header: 'rgb(247 248 250 / 0.1)', light: 'rgb(178 192 212 / 0.22)', range: 'rgb(160 175 196 / 0.16)', fog: 'rgb(160 175 196 / 0.24)', front: 'rgb(160 175 196 / 0.13)', brand: 0.32 };
+const VARS = { preto: day, branco: night };
+// a design in one shirt colour: its texts plus the screen colours
+const look = (i, tone) => ({ ...COLORS[i], tone, key: `${COLORS[i].id}-${tone}`, bg: TONES[tone].bg[COLORS[i].id], ink: TONES[tone].ink });
 const PERSP = 700; // perspective of the flipping letters
 
 export function hero() {
@@ -32,6 +32,12 @@ export function hero() {
   const details = el.querySelector('[data-details]');
   const modelsBox = el.querySelector('.hero__models');
   const models = Object.fromEntries([...el.querySelectorAll('[data-model]')].map((i) => [i.dataset.model, i]));
+  const tones = [...el.querySelectorAll('[data-tone]')];
+  const thumbs = [...el.querySelectorAll('img[data-shirt]')].filter((i) => i.dataset.shirt.startsWith('mini-'));
+  // the black figures only download once the page is on screen (or on the first click)
+  const fetchModel = (img) => { if (img.dataset.src && !img.getAttribute('src')) img.src = img.dataset.src; };
+  setTimeout(() => Object.values(models).forEach(fetchModel), 3500);
+  let tone = DEFAULT_TONE;
   const tinted = [...el.querySelectorAll('[data-tint]'), header];
   const snowBack = makeSnow(el.querySelector('[data-snow="bg"]'), 'bg');
   const snowFront = makeSnow(el.querySelector('[data-snow="front"]'), 'front');
@@ -66,7 +72,7 @@ export function hero() {
     return spans;
   };
   const paint = (c, { bg = true } = {}) => {
-    const v = VARS[c.id];
+    const v = VARS[c.tone];
     if (bg) el.style.setProperty('--hero-bg', c.bg);
     const props = { '--hero-ink': c.ink, '--glass': v.glass, '--glass-active': v.isActive, '--light': v.light, '--range': v.range, '--fog': v.fog, '--fog-front': v.front, '--brand-a': String(v.brand) };
     for (const [k, val] of Object.entries(props)) el.style.setProperty(k, val);
@@ -75,9 +81,10 @@ export function hero() {
   };
   const snowAt = (d, dur) => { snowBack.density(d, dur); snowFront.density(d, dur); };
 
-  letters(COLORS[0].title);
-  paint(COLORS[0]);
-  header.style.setProperty('--t', COLORS[0].ink);
+  const first = look(0, DEFAULT_TONE);
+  letters(first.title);
+  paint(first);
+  header.style.setProperty('--t', first.ink);
 
   // ENTRANCE
   function entry(instant) {
@@ -109,12 +116,14 @@ export function hero() {
   // each piece swaps when the edge passes it, under the snow: the text changes color, the model swaps, the scene
   // (fog, light, range, logo) changes tone, the new title flips upright and the bottom line comes back. No point on the
   // screen shows the old color after the edge has passed.
-  function swap(i, origin) {
-    if (i === current) return;
-    if (tl?.isActive()) { pending = [i, origin]; return; }
-    const fromColor = COLORS[current];
-    const toColor = COLORS[i];
+  function swap(i, origin, toTone = tone) {
+    if (i === current && toTone === tone) return;
+    if (tl?.isActive()) { pending = [i, origin, toTone]; return; }
+    const fromColor = look(current, tone);
+    const toColor = look(i, toTone);
     current = i;
+    tone = toTone;
+    tones.forEach((t) => { const on = t.dataset.tone === tone; t.classList.toggle('is-active', on); t.setAttribute('aria-checked', String(on)); t.tabIndex = on ? 0 : -1; });
     chips.forEach((f, k) => { f.classList.toggle('is-active', k === i); f.setAttribute('aria-checked', String(k === i)); f.tabIndex = k === i ? 0 : -1; });
 
     const r = el.querySelector('[data-hero-fixed]').getBoundingClientRect();
@@ -132,9 +141,12 @@ export function hero() {
     const dTitle = upTo(name.getBoundingClientRect()) + 40;
     const dLine = upTo(line.getBoundingClientRect()) + 30;
     let modelDone = false, sceneDone = false, titleDone = false, lineDone = false;
+    // the thumbnails change shirt colour when the edge reaches them
+    const minis = toColor.tone === fromColor.tone ? [] : thumbs.map((t) => ({ t, d: upTo(t.getBoundingClientRect()), done: false }));
 
-    const old = models[fromColor.id];
-    const isNew = models[toColor.id];
+    const old = models[fromColor.key];
+    const isNew = models[toColor.key];
+    fetchModel(isNew);
     const swapModel = () => {
       gsap.killTweensOf([old, isNew]);
       gsap.set(old, { zIndex: 1, opacity: 1 });
@@ -158,7 +170,7 @@ export function hero() {
 
     ink.style.background = toColor.bg;
     footNew.style.setProperty('--foot-color', toColor.bg);
-    details.setAttribute('href', `product/${toColor.product}/`);
+    details.setAttribute('href', `product/${toColor.product}/${toColor.tone === 'preto' ? '#preto' : ''}`);
     details.dataset.label = toColor.title;
     const st = { r: 0 };
     gsap.killTweensOf(name.children);
@@ -180,7 +192,8 @@ export function hero() {
         if (!titleDone) enterTitle();
         if (!lineDone) { line.innerHTML = toColor.line.join('<br>'); gsap.to(line, { opacity: 0.86, y: 0, filter: 'blur(0px)', duration: 0.4, ease: 'n-out', clearProps: 'filter,transform' }); }
         for (const a of targets) if (a.t !== header) a.t.style.removeProperty('--t');
-        if (pending) { const [k, f] = pending; pending = null; swap(k, f); }
+        applyTone(toColor.tone); // the rest of the page follows
+        if (pending) { const [k, f, t] = pending; pending = null; swap(k, f, t); }
       },
     });
     tl.to(st, {
@@ -188,6 +201,7 @@ export function hero() {
       onUpdate() {
         ink.style.clipPath = footNew.style.clipPath = `circle(${Math.min(st.r, R).toFixed(1)}px at ${cx.toFixed(1)}px ${cy.toFixed(1)}px)`;
         for (const a of targets) if (!a.done && st.r >= a.d) { a.done = true; a.t.style.setProperty('--t', toColor.ink); }
+        for (const a of minis) if (!a.done && st.r >= a.d) { a.done = true; setShirt(a.t, toColor.tone); }
         if (!sceneDone && st.r >= dModel * 0.85) { sceneDone = true; paint(toColor, { bg: false }); snowAt(toColor.snow, 0.7); }
         if (!modelDone && st.r >= dModel) { modelDone = true; swapModel(); }
         if (!titleDone && st.r >= dTitle) { titleDone = true; enterTitle(); }
@@ -209,6 +223,17 @@ export function hero() {
       const k = (i + step + chips.length) % chips.length;
       chips[k].focus();
       swap(k, chips[k]);
+    });
+  });
+  tones.forEach((b, i) => {
+    b.tabIndex = i === 0 ? 0 : -1;
+    b.addEventListener('click', () => swap(current, b, b.dataset.tone));
+    b.addEventListener('keydown', (e) => {
+      if (!['ArrowDown', 'ArrowRight', 'ArrowUp', 'ArrowLeft'].includes(e.key)) return;
+      e.preventDefault();
+      const o = tones[(i + 1) % tones.length];
+      o.focus();
+      swap(current, o, o.dataset.tone);
     });
   });
 

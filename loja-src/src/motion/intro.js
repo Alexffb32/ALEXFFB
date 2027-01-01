@@ -14,7 +14,7 @@ const DIGITS = 5;
 export function intro({ entry }) {
   const html = document.documentElement;
   const el = document.querySelector('[data-intro]');
-  const imgs = [...document.querySelectorAll('.hero__model, .chip__img, .hero__swatches img, .hero__brand img')];
+  const imgs = [...document.querySelectorAll('.hero__model[src], .chip__img, .hero__swatches img, .hero__brand img')];
   const load = preload(imgs);
   if (!html.classList.contains('js')) html.classList.remove('opening');
   if (!html.classList.contains('opening')) {

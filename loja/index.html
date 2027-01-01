@@ -6,7 +6,7 @@
   <title>Merch Anti University Social Club — Alexandre Bento</title>
   <link rel="canonical" href="https://alexffb.com/loja/">
   <meta name="description" content="A primeira coleção de merch do Alexandre Bento: quatro t-shirts, em preto e branco, com a mensagem nas costas, para quem constrói o próprio caminho. Ainda não está à venda.">
-  <meta name="theme-color" content="#dcdfe3">
+  <meta name="theme-color" content="#1f2530">
   <link rel="icon" href="/loja/favicon.svg" type="image/svg+xml">
   <!-- first paint: the background already in the hero color and the intro (logo and altitude) in place. The site stylesheet comes in a
        <link> (it holds the paint until it arrives), never through the JS. What enters on a step only hides once the JS is up
@@ -28,12 +28,12 @@
       setTimeout(function () { if (!window.__nixAlive) d.classList.remove('js', 'opening'); }, 4000);
     })();
   </script>
-  <style>html{color:#121418;background:#dcdfe3}html.arriving{background:#3b4454}body{margin:0}html:not(.settled) *,html:not(.settled) :before,html:not(.settled) :after{transition:none!important}</style>
+  <style>html{color:#121418;background:#1f2530}html.arriving{background:#3b4454}body{margin:0}html:not(.settled) *,html:not(.settled) :before,html:not(.settled) :after{transition:none!important}</style>
   <link rel="preload" href="/loja/assets/archivo-latin-wdth-normal-DY7AcnAa.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/loja/assets/geist-latin-wght-normal-BgDaEnEv.woff2" as="font" type="font/woff2" crossorigin>
-  <script type="module" crossorigin src="/loja/assets/index-CW2fSOE4.js"></script>
+  <script type="module" crossorigin src="/loja/assets/index-BctPpX5o.js"></script>
   <link rel="modulepreload" crossorigin href="/loja/assets/scrolling-H0ESBYSS.js">
-  <link rel="stylesheet" crossorigin href="/loja/assets/index-CxaUiqo-.css">
+  <link rel="stylesheet" crossorigin href="/loja/assets/index-B8tQCdle.css">
 </head>
 <body>
   <a class="skip" href="#collection">Saltar para o conteúdo</a>
@@ -89,10 +89,14 @@
       <div class="layer layer--model" data-depth="26">
         <div class="hero__fog hero__fog--behind"></div>
         <div class="hero__models">
-          <img class="hero__model is-active" data-model="pitch" src="img/hero-pitch.webp" alt="" width="1280" height="1920" fetchpriority="high">
-          <img class="hero__model" data-model="ice" src="img/hero-ice.webp" alt="" width="1280" height="1920">
-          <img class="hero__model" data-model="chrome" src="img/hero-chrome.webp" alt="" width="1280" height="1920">
-          <img class="hero__model" data-model="signal" src="img/hero-signal.webp" alt="" width="1280" height="1920">
+          <img class="hero__model is-active" data-model="pitch-branco" src="img/hero-pitch-branco.webp" alt="" width="1280" height="1920" fetchpriority="high">
+          <img class="hero__model" data-model="ice-branco" src="img/hero-ice-branco.webp" alt="" width="1280" height="1920">
+          <img class="hero__model" data-model="chrome-branco" src="img/hero-chrome-branco.webp" alt="" width="1280" height="1920">
+          <img class="hero__model" data-model="signal-branco" src="img/hero-signal-branco.webp" alt="" width="1280" height="1920">
+          <img class="hero__model" data-model="pitch-preto" data-src="img/hero-pitch.webp" alt="" width="1280" height="1920">
+          <img class="hero__model" data-model="ice-preto" data-src="img/hero-ice.webp" alt="" width="1280" height="1920">
+          <img class="hero__model" data-model="chrome-preto" data-src="img/hero-chrome.webp" alt="" width="1280" height="1920">
+          <img class="hero__model" data-model="signal-preto" data-src="img/hero-signal.webp" alt="" width="1280" height="1920">
         </div>
       </div>
       <div class="layer layer--wide" data-depth="46"><div class="hero__fog hero__fog--front"></div><canvas class="hero__snow hero__snow--front" data-snow="front"></canvas></div>
@@ -112,7 +116,7 @@
       <span class="btn__arrow" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M6 14 14 6M7.5 6H14v6.5"/></svg></span>
     </a>
     <p class="hero__rating" data-tint data-enter>
-      <span class="hero__swatches" aria-hidden="true"><img src="img/mini-ice.webp" alt=""><img src="img/mini-chrome.webp" alt=""><img src="img/mini-signal.webp" alt=""></span>
+      <span class="hero__swatches" aria-hidden="true"><img data-shirt="mini-ice" src="img/mini-ice-branco.webp" alt=""><img data-shirt="mini-chrome" src="img/mini-chrome-branco.webp" alt=""><img data-shirt="mini-signal" src="img/mini-signal-branco.webp" alt=""></span>
       <strong>18</strong>
       <svg class="hero__flake" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v16M3.1 6l13.8 8M3.1 14 16.9 6M7.6 3.4 10 5.2l2.4-1.8M7.6 16.6 10 14.8l2.4 1.8"/></svg>
       <span>valores · 0 candidaturas</span>
@@ -120,11 +124,16 @@
     <a class="hero__details" href="product/anti-university-social-club/" data-tint data-enter data-swap data-label="Anti University" data-details>Ver a t-shirt <span aria-hidden="true">→</span></a>
   </div>
 
+  <div class="hero__tone" role="radiogroup" aria-label="Cor da t-shirt" data-enter>
+    <button class="tone is-active" type="button" role="radio" aria-checked="true" data-tone="branco" data-tint><span class="tone__dot" style="--c:#f7f8fa"></span>Branco</button>
+    <button class="tone" type="button" role="radio" aria-checked="false" data-tone="preto" data-tint><span class="tone__dot" style="--c:#17181b"></span>Preto</button>
+  </div>
+
   <ul class="hero__colors" role="radiogroup" aria-label="Design" data-colors>
-    <li><button class="chip is-active" type="button" role="radio" aria-checked="true" data-color="pitch" data-tint><img class="chip__img" src="img/mini-pitch.webp" alt="" width="176" height="176"><span class="chip__txt"><span class="chip__name">Anti Uni</span></span></button></li>
-    <li><button class="chip" type="button" role="radio" aria-checked="false" data-color="ice" data-tint><img class="chip__img" src="img/mini-ice.webp" alt="" width="176" height="176"><span class="chip__txt"><span class="chip__name">Mundo Real</span></span></button></li>
-    <li><button class="chip" type="button" role="radio" aria-checked="false" data-color="chrome" data-tint><img class="chip__img" src="img/mini-chrome.webp" alt="" width="176" height="176"><span class="chip__txt"><span class="chip__name">Gente</span></span></button></li>
-    <li><button class="chip" type="button" role="radio" aria-checked="false" data-color="signal" data-tint><img class="chip__img" src="img/mini-signal.webp" alt="" width="176" height="176"><span class="chip__txt"><span class="chip__name">No Degree</span></span></button></li>
+    <li><button class="chip is-active" type="button" role="radio" aria-checked="true" data-color="pitch" data-tint><img class="chip__img" data-shirt="mini-pitch" src="img/mini-pitch-branco.webp" alt="" width="176" height="176"><span class="chip__txt"><span class="chip__name">Anti Uni</span></span></button></li>
+    <li><button class="chip" type="button" role="radio" aria-checked="false" data-color="ice" data-tint><img class="chip__img" data-shirt="mini-ice" src="img/mini-ice-branco.webp" alt="" width="176" height="176"><span class="chip__txt"><span class="chip__name">Mundo Real</span></span></button></li>
+    <li><button class="chip" type="button" role="radio" aria-checked="false" data-color="chrome" data-tint><img class="chip__img" data-shirt="mini-chrome" src="img/mini-chrome-branco.webp" alt="" width="176" height="176"><span class="chip__txt"><span class="chip__name">Gente</span></span></button></li>
+    <li><button class="chip" type="button" role="radio" aria-checked="false" data-color="signal" data-tint><img class="chip__img" data-shirt="mini-signal" src="img/mini-signal-branco.webp" alt="" width="176" height="176"><span class="chip__txt"><span class="chip__name">No Degree</span></span></button></li>
   </ul>
 
   <p class="hero__line" data-tint data-enter data-line>O símbolo da coleção<br>Um burro de arreios dentro de um proibido</p>
@@ -143,7 +152,7 @@
     <ul class="grid" data-grid>
       <li class="grid__featured">
         <article class="featured">
-          <img class="featured__img" src="img/featured-chrome.webp" alt="T-shirt Anti University vista de costas, de braços abertos" width="1140" height="1500" loading="lazy" decoding="async">
+          <img class="featured__img" data-shirt="featured-chrome" src="img/featured-chrome-branco.webp" alt="T-shirt Anti University vista de costas, de braços abertos" width="1140" height="1500" loading="lazy" decoding="async">
           <div class="featured__txt">
             <h3 class="featured__name"><img src="img/logo-alexffb.webp" alt="alexffb" width="678" height="397"></h3>
             <a class="pill featured__link" href="product/anti-university-social-club/" data-swap data-label="Anti University">Ver a t-shirt<span class="btn__arrow" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M6 14 14 6M7.5 6H14v6.5"/></svg></span></a>
@@ -151,58 +160,58 @@
         </article>
       </li>
       <li class="grid__item">
-        <article class="card" data-product="anti-university-social-club" data-name="Anti University" data-kind="T-shirt oversized" data-img="img/prod-pitch.webp" data-bg="#d9dde3">
+        <article class="card" data-product="anti-university-social-club" data-name="Anti University" data-kind="T-shirt oversized" data-img="img/prod-pitch-branco.webp" data-bg="#d9dde3">
           <div class="card__photo">
             <a class="card__link" href="product/anti-university-social-club/" data-swap data-label="Anti University" aria-label="Anti University"></a>
-            <img class="card__img" src="img/prod-pitch.webp" alt="T-shirt Anti University, vista de costas" width="720" height="900" loading="lazy" decoding="async">
+            <img class="card__img" data-shirt="prod-pitch" src="img/prod-pitch-branco.webp" alt="T-shirt Anti University, vista de costas" width="720" height="900" loading="lazy" decoding="async">
             <button class="fav" type="button" aria-pressed="false" aria-label="Guardar Anti University nos favoritos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.6s-7.2-4.3-7.2-9.4A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7.2 2.2c0 5.1-7.2 9.4-7.2 9.4Z"/></svg></button>
           </div>
           <div class="card__info">
             <h3 class="card__name">Anti University</h3>
             <p class="card__type">T-shirt oversized</p>
-            <p class="card__colors"><span class="dot" style="--c:#17181b"></span><span class="dot" style="--c:#f7f8fa"></span><span>2 cores</span></p>
+            <p class="card__colors"><span class="dot" style="--c:#f7f8fa"></span><span class="dot" style="--c:#17181b"></span><span>2 cores</span></p>
           </div>
         </article>
       </li>
       <li class="grid__item">
-        <article class="card" data-product="o-mundo-real" data-name="O Mundo Real" data-kind="T-shirt oversized" data-img="img/prod-ice.webp" data-bg="#d9dde3">
+        <article class="card" data-product="o-mundo-real" data-name="O Mundo Real" data-kind="T-shirt oversized" data-img="img/prod-ice-branco.webp" data-bg="#d9dde3">
           <div class="card__photo">
             <a class="card__link" href="product/o-mundo-real/" data-swap data-label="O Mundo Real" aria-label="O Mundo Real"></a>
-            <img class="card__img" src="img/prod-ice.webp" alt="T-shirt O Mundo Real, vista de costas" width="720" height="900" loading="lazy" decoding="async">
+            <img class="card__img" data-shirt="prod-ice" src="img/prod-ice-branco.webp" alt="T-shirt O Mundo Real, vista de costas" width="720" height="900" loading="lazy" decoding="async">
             <button class="fav" type="button" aria-pressed="false" aria-label="Guardar O Mundo Real nos favoritos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.6s-7.2-4.3-7.2-9.4A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7.2 2.2c0 5.1-7.2 9.4-7.2 9.4Z"/></svg></button>
           </div>
           <div class="card__info">
             <h3 class="card__name">O Mundo Real</h3>
             <p class="card__type">T-shirt oversized</p>
-            <p class="card__colors"><span class="dot" style="--c:#17181b"></span><span class="dot" style="--c:#f7f8fa"></span><span>2 cores</span></p>
+            <p class="card__colors"><span class="dot" style="--c:#f7f8fa"></span><span class="dot" style="--c:#17181b"></span><span>2 cores</span></p>
           </div>
         </article>
       </li>
       <li class="grid__item">
-        <article class="card" data-product="gente-qualificada" data-name="Gente Qualificada" data-kind="T-shirt oversized" data-img="img/prod-chrome.webp" data-bg="#d9dde3">
+        <article class="card" data-product="gente-qualificada" data-name="Gente Qualificada" data-kind="T-shirt oversized" data-img="img/prod-chrome-branco.webp" data-bg="#d9dde3">
           <div class="card__photo">
             <a class="card__link" href="product/gente-qualificada/" data-swap data-label="Gente Qualificada" aria-label="Gente Qualificada"></a>
-            <img class="card__img" src="img/prod-chrome.webp" alt="T-shirt Gente Qualificada, vista de costas" width="720" height="900" loading="lazy" decoding="async">
+            <img class="card__img" data-shirt="prod-chrome" src="img/prod-chrome-branco.webp" alt="T-shirt Gente Qualificada, vista de costas" width="720" height="900" loading="lazy" decoding="async">
             <button class="fav" type="button" aria-pressed="false" aria-label="Guardar Gente Qualificada nos favoritos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.6s-7.2-4.3-7.2-9.4A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7.2 2.2c0 5.1-7.2 9.4-7.2 9.4Z"/></svg></button>
           </div>
           <div class="card__info">
             <h3 class="card__name">Gente Qualificada</h3>
             <p class="card__type">T-shirt oversized</p>
-            <p class="card__colors"><span class="dot" style="--c:#17181b"></span><span class="dot" style="--c:#f7f8fa"></span><span>2 cores</span></p>
+            <p class="card__colors"><span class="dot" style="--c:#f7f8fa"></span><span class="dot" style="--c:#17181b"></span><span>2 cores</span></p>
           </div>
         </article>
       </li>
       <li class="grid__item">
-        <article class="card" data-product="no-degree-required" data-name="No Degree Required" data-kind="T-shirt oversized" data-img="img/prod-signal.webp" data-bg="#d9dde3">
+        <article class="card" data-product="no-degree-required" data-name="No Degree Required" data-kind="T-shirt oversized" data-img="img/prod-signal-branco.webp" data-bg="#d9dde3">
           <div class="card__photo">
             <a class="card__link" href="product/no-degree-required/" data-swap data-label="No Degree Required" aria-label="No Degree Required"></a>
-            <img class="card__img" src="img/prod-signal.webp" alt="T-shirt No Degree Required, vista de costas" width="720" height="900" loading="lazy" decoding="async">
+            <img class="card__img" data-shirt="prod-signal" src="img/prod-signal-branco.webp" alt="T-shirt No Degree Required, vista de costas" width="720" height="900" loading="lazy" decoding="async">
             <button class="fav" type="button" aria-pressed="false" aria-label="Guardar No Degree Required nos favoritos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.6s-7.2-4.3-7.2-9.4A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7.2 2.2c0 5.1-7.2 9.4-7.2 9.4Z"/></svg></button>
           </div>
           <div class="card__info">
             <h3 class="card__name">No Degree Required</h3>
             <p class="card__type">T-shirt oversized</p>
-            <p class="card__colors"><span class="dot" style="--c:#17181b"></span><span class="dot" style="--c:#f7f8fa"></span><span>2 cores</span></p>
+            <p class="card__colors"><span class="dot" style="--c:#f7f8fa"></span><span class="dot" style="--c:#17181b"></span><span>2 cores</span></p>
           </div>
         </article>
       </li>
@@ -245,7 +254,7 @@
     <h2 class="sr" id="climb-title">Quem faz sabe</h2>
     <p class="climb__quote climb__quote--a" aria-hidden="true"><span class="l">Q</span><span class="l">U</span><span class="l">E</span><span class="l">M</span><span class="l l--space">&nbsp;</span><span class="l">F</span><span class="l">A</span><span class="l">Z</span></p>
     <p class="climb__quote climb__quote--b" aria-hidden="true"><span class="l">S</span><span class="l">A</span><span class="l">B</span><span class="l">E</span></p>
-    <div class="climb__window"><img class="climb__img" src="img/ascent.webp" alt="De costas e de braços abertos, com a t-shirt Anti University, frente a uma serra nevada" width="1600" height="1067" loading="lazy" decoding="async"></div>
+    <div class="climb__window"><img class="climb__img" data-shirt="ascent" src="img/ascent-branco.webp" alt="De costas e de braços abertos, com a t-shirt Anti University, frente a uma serra nevada" width="1600" height="1067" loading="lazy" decoding="async"></div>
   </div>
 </section>
 
@@ -258,7 +267,7 @@
     <h2 class="anatomy__quote" id="anatomy-title"><span class="w">O</span> <span class="w">diploma</span> <span class="w">fica</span><br><span class="w">do</span> <span class="w">lado</span> <span class="w">de</span> <span class="w">fora.</span></h2>
     <p class="anatomy__test">Anti University<br>Social Club.</p>
     <div class="anatomy__piece">
-      <img class="anatomy__img" src="img/anatomy.webp" alt="T-shirt Anti University vista de costas, a flutuar" width="1280" height="1180" loading="lazy" decoding="async">
+      <img class="anatomy__img" data-shirt="anatomy" src="img/anatomy-branco.webp" alt="T-shirt Anti University vista de costas, a flutuar" width="1280" height="1180" loading="lazy" decoding="async">
       <ul class="pins" aria-label="Detalhes">
         <li class="pin" style="--x:57%;--y:8%" data-side="right"><span class="pin__dot"></span><span class="pin__thread"></span><span class="pin__txt">Capelo não incluído</span></li>
         <li class="pin" style="--x:66%;--y:40%" data-side="right"><span class="pin__dot"></span><span class="pin__thread"></span><span class="pin__txt">A mensagem vai nas costas</span></li>
@@ -418,9 +427,9 @@
 <section class="lookbook cover" id="lookbook" aria-labelledby="look-title" data-scene>
   <div class="lookbook__stage">
     <div class="lookbook__columns">
-      <div class="column"><figure class="lk"><img src="img/look-1.webp" alt="De costas e de braços abertos sobre um pico nevado, com a t-shirt Anti University" width="640" height="800" loading="lazy" decoding="async"></figure><figure class="lk"><img src="img/look-4.webp" alt="Estampa O Mundo Real de perto" width="640" height="800" loading="lazy" decoding="async"></figure><figure class="lk"><img src="img/look-7.webp" alt="Mão aberta com relógio de aço no pulso" width="640" height="800" loading="lazy" decoding="async"></figure><figure class="lk"><img src="img/look-10.webp" alt="Botim preto no ar" width="640" height="800" loading="lazy" decoding="async"></figure></div>
-      <div class="column column--middle"><figure class="lk"><img src="img/look-2.webp" alt="Estampa No Degree Required de perto" width="640" height="800" loading="lazy" decoding="async"></figure><figure class="lk"><img src="img/look-5.webp" alt="De costas para a câmara, de frente para a montanha, com a t-shirt Gente Qualificada" width="640" height="800" loading="lazy" decoding="async"></figure><figure class="lk"><img src="img/look-8.webp" alt="Cabelo encaracolado visto de trás, gola preta" width="640" height="800" loading="lazy" decoding="async"></figure><figure class="lk"><img src="img/look-11.webp" alt="De costas, frente a uma tenda laranja, com a t-shirt O Mundo Real" width="640" height="800" loading="lazy" decoding="async"></figure></div>
-      <div class="column"><figure class="lk"><img src="img/look-3.webp" alt="De corpo inteiro, de costas, com a t-shirt O Mundo Real" width="640" height="800" loading="lazy" decoding="async"></figure><figure class="lk"><img src="img/look-6.webp" alt="Estampa Anti University de perto" width="640" height="800" loading="lazy" decoding="async"></figure><figure class="lk"><img src="img/look-9.webp" alt="De braços abertos frente ao sol, na neve, com a t-shirt No Degree Required" width="640" height="800" loading="lazy" decoding="async"></figure><figure class="lk"><img src="img/look-12.webp" alt="Estampa Gente Qualificada de perto" width="640" height="800" loading="lazy" decoding="async"></figure></div>
+      <div class="column"><figure class="lk"><img data-shirt="look-1" src="img/look-1-branco.webp" alt="De costas e de braços abertos sobre um pico nevado, com a t-shirt Anti University" width="640" height="800" loading="lazy" decoding="async"></figure><figure class="lk"><img data-shirt="look-4" src="img/look-4-branco.webp" alt="Estampa O Mundo Real de perto" width="640" height="800" loading="lazy" decoding="async"></figure><figure class="lk"><img data-shirt="look-7" src="img/look-7-branco.webp" alt="Mão aberta com relógio de aço no pulso" width="640" height="800" loading="lazy" decoding="async"></figure><figure class="lk"><img data-shirt="look-10" src="img/look-10-branco.webp" alt="Botim preto no ar" width="640" height="800" loading="lazy" decoding="async"></figure></div>
+      <div class="column column--middle"><figure class="lk"><img data-shirt="look-2" src="img/look-2-branco.webp" alt="Estampa No Degree Required de perto" width="640" height="800" loading="lazy" decoding="async"></figure><figure class="lk"><img data-shirt="look-5" src="img/look-5-branco.webp" alt="De costas para a câmara, de frente para a montanha, com a t-shirt Gente Qualificada" width="640" height="800" loading="lazy" decoding="async"></figure><figure class="lk"><img data-shirt="look-8" src="img/look-8-branco.webp" alt="Cabelo encaracolado visto de trás, gola preta" width="640" height="800" loading="lazy" decoding="async"></figure><figure class="lk"><img data-shirt="look-11" src="img/look-11-branco.webp" alt="De costas, frente a uma tenda laranja, com a t-shirt O Mundo Real" width="640" height="800" loading="lazy" decoding="async"></figure></div>
+      <div class="column"><figure class="lk"><img data-shirt="look-3" src="img/look-3-branco.webp" alt="De corpo inteiro, de costas, com a t-shirt O Mundo Real" width="640" height="800" loading="lazy" decoding="async"></figure><figure class="lk"><img data-shirt="look-6" src="img/look-6-branco.webp" alt="Estampa Anti University de perto" width="640" height="800" loading="lazy" decoding="async"></figure><figure class="lk"><img data-shirt="look-9" src="img/look-9-branco.webp" alt="De braços abertos frente ao sol, na neve, com a t-shirt No Degree Required" width="640" height="800" loading="lazy" decoding="async"></figure><figure class="lk"><img data-shirt="look-12" src="img/look-12-branco.webp" alt="Estampa Gente Qualificada de perto" width="640" height="800" loading="lazy" decoding="async"></figure></div>
     </div>
     <div class="lookbook__txt">
       <p class="label">Lookbook · Coleção 01</p>
@@ -459,7 +468,7 @@
     <!-- Next drop: dark camp photo, live countdown and the waitlist (motion/drop.js). -->
 <section class="drop" id="drop" aria-labelledby="drop-title" data-scene>
   <div class="drop__stage">
-  <img class="drop__photo" src="img/drop.webp" alt="" aria-hidden="true" width="1800" height="1200" loading="lazy" decoding="async">
+  <img class="drop__photo" data-shirt="drop" src="img/drop-branco.webp" alt="" aria-hidden="true" width="1800" height="1200" loading="lazy" decoding="async">
   <div class="wrap drop__txt">
     <p class="label">Próxima coleção · ainda sem data</p>
     <h2 class="title" id="drop-title" data-reveal>Vêm mais<br>peças</h2>
@@ -508,10 +517,10 @@
   </div>
   <div class="footer__name" data-giant-name>
     <p class="footer__word" aria-hidden="true"><span>A</span><span>U</span><span>S</span><span>C</span></p>
-    <img class="person person--pitch" src="img/person-pitch.webp" alt="" loading="lazy" decoding="async">
-    <img class="person person--ice" src="img/person-ice.webp" alt="" loading="lazy" decoding="async">
-    <img class="person person--signal" src="img/person-signal.webp" alt="" loading="lazy" decoding="async">
-    <img class="person person--chrome" src="img/person-chrome.webp" alt="" loading="lazy" decoding="async">
+    <img class="person person--pitch" data-shirt="person-pitch" src="img/person-pitch-branco.webp" alt="" loading="lazy" decoding="async">
+    <img class="person person--ice" data-shirt="person-ice" src="img/person-ice-branco.webp" alt="" loading="lazy" decoding="async">
+    <img class="person person--signal" data-shirt="person-signal" src="img/person-signal-branco.webp" alt="" loading="lazy" decoding="async">
+    <img class="person person--chrome" data-shirt="person-chrome" src="img/person-chrome-branco.webp" alt="" loading="lazy" decoding="async">
   </div>
   <div class="footer__range" aria-hidden="true"></div>
   <div class="wrap footer__foot">

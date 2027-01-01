@@ -15,39 +15,39 @@ const LETTERS = ['XS', 'S', 'M', 'L', 'XL'];
 
 export const PRODUCTS = [
   {
-    slug: 'anti-university-social-club', name: "Anti University", short: "Anti Uni", kind: "T-shirt oversized", group: 'clothing', sizes: LETTERS, card: 'prod-pitch', mini: 'mini-pitch',
+    slug: 'anti-university-social-club', name: "Anti University", short: "Anti Uni", kind: "T-shirt oversized", group: 'clothing', sizes: LETTERS, card: 'prod-pitch-branco', mini: 'mini-pitch-branco',
     desc: "Um burro de arreios dentro de um proibido. É o símbolo do clube, estampado nas costas.",
     chip: [["Material", "100% algodão"], ["Corte", "Oversized"], ["Tamanhos", "XS a XL"], ["Estampa", "Nas costas"]],
     colors: [
+      { id: 'branco', name: 'Branco', hex: '#f7f8fa', bg: '#1f2530', photos: [['look', 'hero-pitch-branco', 'Vestida'], ['detail', 'detail-pitch-branco', 'Estampa'], ['back', 'back-pitch-branco', 'Costas']] },
       { id: 'preto', name: 'Preto', hex: '#17181b', bg: '#dcdfe3', photos: [['look', 'hero-pitch', 'Vestida'], ['detail', 'detail-pitch', 'Estampa'], ['back', 'back-pitch', 'Costas']] },
-      { id: 'branco', name: 'Branco', hex: '#f7f8fa', bg: '#dcdfe3', photos: [['look', 'hero-pitch-branco', 'Vestida'], ['detail', 'detail-pitch-branco', 'Estampa'], ['back', 'back-pitch-branco', 'Costas']] },
     ],
   },
   {
-    slug: 'o-mundo-real', name: "O Mundo Real", short: "Mundo Real", kind: "T-shirt oversized", group: 'clothing', sizes: LETTERS, card: 'prod-ice', mini: 'mini-ice',
+    slug: 'o-mundo-real', name: "O Mundo Real", short: "Mundo Real", kind: "T-shirt oversized", group: 'clothing', sizes: LETTERS, card: 'prod-ice-branco', mini: 'mini-ice-branco',
     desc: "Um burro de capelo com o canudo na boca. O mundo real não quer saber do teu diploma.",
     chip: [["Material", "100% algodão"], ["Corte", "Oversized"], ["Tamanhos", "XS a XL"], ["Estampa", "Nas costas"]],
     colors: [
-      { id: 'preto', name: 'Preto', hex: '#17181b', bg: '#8e9bb0', photos: [['look', 'hero-ice', 'Vestida'], ['detail', 'detail-ice', 'Estampa'], ['back', 'back-ice', 'Costas']] },
-      { id: 'branco', name: 'Branco', hex: '#f7f8fa', bg: '#8e9bb0', photos: [['look', 'hero-ice-branco', 'Vestida'], ['detail', 'detail-ice-branco', 'Estampa'], ['back', 'back-ice-branco', 'Costas']] },
+      { id: 'branco', name: 'Branco', hex: '#f7f8fa', bg: '#2b3547', photos: [['look', 'hero-ice-branco', 'Vestida'], ['detail', 'detail-ice-branco', 'Estampa'], ['back', 'back-ice-branco', 'Costas']] },
+      { id: 'preto', name: 'Preto', hex: '#17181b', bg: '#c9d2e0', photos: [['look', 'hero-ice', 'Vestida'], ['detail', 'detail-ice', 'Estampa'], ['back', 'back-ice', 'Costas']] },
     ],
   },
   {
-    slug: 'gente-qualificada', name: "Gente Qualificada", short: "Gente", kind: "T-shirt oversized", group: 'clothing', sizes: LETTERS, card: 'prod-chrome', mini: 'mini-chrome',
+    slug: 'gente-qualificada', name: "Gente Qualificada", short: "Gente", kind: "T-shirt oversized", group: 'clothing', sizes: LETTERS, card: 'prod-chrome-branco', mini: 'mini-chrome-branco',
     desc: "Uma mão mexe a peça de xadrez, que é um burro com uma bola de ferro. Continuem a estudar… vou precisar de gente qualificada a trabalhar para mim.",
     chip: [["Material", "100% algodão"], ["Corte", "Oversized"], ["Tamanhos", "XS a XL"], ["Estampa", "Nas costas"]],
     colors: [
-      { id: 'preto', name: 'Preto', hex: '#17181b', bg: '#3b4454', photos: [['look', 'hero-chrome', 'Vestida'], ['detail', 'detail-chrome', 'Estampa'], ['back', 'back-chrome', 'Costas']] },
       { id: 'branco', name: 'Branco', hex: '#f7f8fa', bg: '#3b4454', photos: [['look', 'hero-chrome-branco', 'Vestida'], ['detail', 'detail-chrome-branco', 'Estampa'], ['back', 'back-chrome-branco', 'Costas']] },
+      { id: 'preto', name: 'Preto', hex: '#17181b', bg: '#e4e2de', photos: [['look', 'hero-chrome', 'Vestida'], ['detail', 'detail-chrome', 'Estampa'], ['back', 'back-chrome', 'Costas']] },
     ],
   },
   {
-    slug: 'no-degree-required', name: "No Degree Required", short: "No Degree", kind: "T-shirt oversized", group: 'clothing', sizes: LETTERS, card: 'prod-signal', mini: 'mini-signal',
+    slug: 'no-degree-required', name: "No Degree Required", short: "No Degree", kind: "T-shirt oversized", group: 'clothing', sizes: LETTERS, card: 'prod-signal-branco', mini: 'mini-signal-branco',
     desc: "Três homens de fato, três burros e nenhum diploma. A porta está aberta na mesma.",
     chip: [["Material", "100% algodão"], ["Corte", "Oversized"], ["Tamanhos", "XS a XL"], ["Estampa", "Nas costas"]],
     colors: [
-      { id: 'preto', name: 'Preto', hex: '#17181b', bg: '#23272e', photos: [['look', 'hero-signal', 'Vestida'], ['detail', 'detail-signal', 'Estampa'], ['back', 'back-signal', 'Costas']] },
-      { id: 'branco', name: 'Branco', hex: '#f7f8fa', bg: '#23272e', photos: [['look', 'hero-signal-branco', 'Vestida'], ['detail', 'detail-signal-branco', 'Estampa'], ['back', 'back-signal-branco', 'Costas']] },
+      { id: 'branco', name: 'Branco', hex: '#f7f8fa', bg: '#191c23', photos: [['look', 'hero-signal-branco', 'Vestida'], ['detail', 'detail-signal-branco', 'Estampa'], ['back', 'back-signal-branco', 'Costas']] },
+      { id: 'preto', name: 'Preto', hex: '#17181b', bg: '#d3d8df', photos: [['look', 'hero-signal', 'Vestida'], ['detail', 'detail-signal', 'Estampa'], ['back', 'back-signal', 'Costas']] },
     ],
   },
   {

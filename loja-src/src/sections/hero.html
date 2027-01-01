@@ -15,10 +15,14 @@
       <div class="layer layer--model" data-depth="26">
         <div class="hero__fog hero__fog--behind"></div>
         <div class="hero__models">
-          <img class="hero__model is-active" data-model="pitch" src="img/hero-pitch.webp" alt="" width="1280" height="1920" fetchpriority="high">
-          <img class="hero__model" data-model="ice" src="img/hero-ice.webp" alt="" width="1280" height="1920">
-          <img class="hero__model" data-model="chrome" src="img/hero-chrome.webp" alt="" width="1280" height="1920">
-          <img class="hero__model" data-model="signal" src="img/hero-signal.webp" alt="" width="1280" height="1920">
+          <img class="hero__model is-active" data-model="pitch-branco" src="img/hero-pitch-branco.webp" alt="" width="1280" height="1920" fetchpriority="high">
+          <img class="hero__model" data-model="ice-branco" src="img/hero-ice-branco.webp" alt="" width="1280" height="1920">
+          <img class="hero__model" data-model="chrome-branco" src="img/hero-chrome-branco.webp" alt="" width="1280" height="1920">
+          <img class="hero__model" data-model="signal-branco" src="img/hero-signal-branco.webp" alt="" width="1280" height="1920">
+          <img class="hero__model" data-model="pitch-preto" data-src="img/hero-pitch.webp" alt="" width="1280" height="1920">
+          <img class="hero__model" data-model="ice-preto" data-src="img/hero-ice.webp" alt="" width="1280" height="1920">
+          <img class="hero__model" data-model="chrome-preto" data-src="img/hero-chrome.webp" alt="" width="1280" height="1920">
+          <img class="hero__model" data-model="signal-preto" data-src="img/hero-signal.webp" alt="" width="1280" height="1920">
         </div>
       </div>
       <div class="layer layer--wide" data-depth="46"><div class="hero__fog hero__fog--front"></div><canvas class="hero__snow hero__snow--front" data-snow="front"></canvas></div>
@@ -38,7 +42,7 @@
       <span class="btn__arrow" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M6 14 14 6M7.5 6H14v6.5"/></svg></span>
     </a>
     <p class="hero__rating" data-tint data-enter>
-      <span class="hero__swatches" aria-hidden="true"><img src="img/mini-ice.webp" alt=""><img src="img/mini-chrome.webp" alt=""><img src="img/mini-signal.webp" alt=""></span>
+      <span class="hero__swatches" aria-hidden="true"><img data-shirt="mini-ice" src="img/mini-ice-branco.webp" alt=""><img data-shirt="mini-chrome" src="img/mini-chrome-branco.webp" alt=""><img data-shirt="mini-signal" src="img/mini-signal-branco.webp" alt=""></span>
       <strong>18</strong>
       <svg class="hero__flake" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v16M3.1 6l13.8 8M3.1 14 16.9 6M7.6 3.4 10 5.2l2.4-1.8M7.6 16.6 10 14.8l2.4 1.8"/></svg>
       <span>valores · 0 candidaturas</span>
@@ -46,11 +50,16 @@
     <a class="hero__details" href="product/anti-university-social-club/" data-tint data-enter data-swap data-label="Anti University" data-details>Ver a t-shirt <span aria-hidden="true">→</span></a>
   </div>
 
+  <div class="hero__tone" role="radiogroup" aria-label="Cor da t-shirt" data-enter>
+    <button class="tone is-active" type="button" role="radio" aria-checked="true" data-tone="branco" data-tint><span class="tone__dot" style="--c:#f7f8fa"></span>Branco</button>
+    <button class="tone" type="button" role="radio" aria-checked="false" data-tone="preto" data-tint><span class="tone__dot" style="--c:#17181b"></span>Preto</button>
+  </div>
+
   <ul class="hero__colors" role="radiogroup" aria-label="Design" data-colors>
-    <li><button class="chip is-active" type="button" role="radio" aria-checked="true" data-color="pitch" data-tint><img class="chip__img" src="img/mini-pitch.webp" alt="" width="176" height="176"><span class="chip__txt"><span class="chip__name">Anti Uni</span></span></button></li>
-    <li><button class="chip" type="button" role="radio" aria-checked="false" data-color="ice" data-tint><img class="chip__img" src="img/mini-ice.webp" alt="" width="176" height="176"><span class="chip__txt"><span class="chip__name">Mundo Real</span></span></button></li>
-    <li><button class="chip" type="button" role="radio" aria-checked="false" data-color="chrome" data-tint><img class="chip__img" src="img/mini-chrome.webp" alt="" width="176" height="176"><span class="chip__txt"><span class="chip__name">Gente</span></span></button></li>
-    <li><button class="chip" type="button" role="radio" aria-checked="false" data-color="signal" data-tint><img class="chip__img" src="img/mini-signal.webp" alt="" width="176" height="176"><span class="chip__txt"><span class="chip__name">No Degree</span></span></button></li>
+    <li><button class="chip is-active" type="button" role="radio" aria-checked="true" data-color="pitch" data-tint><img class="chip__img" data-shirt="mini-pitch" src="img/mini-pitch-branco.webp" alt="" width="176" height="176"><span class="chip__txt"><span class="chip__name">Anti Uni</span></span></button></li>
+    <li><button class="chip" type="button" role="radio" aria-checked="false" data-color="ice" data-tint><img class="chip__img" data-shirt="mini-ice" src="img/mini-ice-branco.webp" alt="" width="176" height="176"><span class="chip__txt"><span class="chip__name">Mundo Real</span></span></button></li>
+    <li><button class="chip" type="button" role="radio" aria-checked="false" data-color="chrome" data-tint><img class="chip__img" data-shirt="mini-chrome" src="img/mini-chrome-branco.webp" alt="" width="176" height="176"><span class="chip__txt"><span class="chip__name">Gente</span></span></button></li>
+    <li><button class="chip" type="button" role="radio" aria-checked="false" data-color="signal" data-tint><img class="chip__img" data-shirt="mini-signal" src="img/mini-signal-branco.webp" alt="" width="176" height="176"><span class="chip__txt"><span class="chip__name">No Degree</span></span></button></li>
   </ul>
 
   <p class="hero__line" data-tint data-enter data-line>O símbolo da coleção<br>Um burro de arreios dentro de um proibido</p>

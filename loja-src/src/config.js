@@ -7,50 +7,41 @@ export const BRAND = {
 
 export const SIZES = ['XS', 'S', 'M', 'L', 'XL'];
 
-// The hero t-shirt in four designs (product = its page in product/<slug>/). bg and ink: the screen color and the text color when the color is active.
+// The shirt colour picked in the hero: white shirts on a night background (the default), black shirts on a day one.
+export const TONES = {
+  branco: { ink: '#f7f8fa', bg: { pitch: '#1f2530', ice: '#2b3547', chrome: '#3b4454', signal: '#191c23' } },
+  preto: { ink: '#121418', bg: { pitch: '#dcdfe3', ice: '#c9d2e0', chrome: '#e4e2de', signal: '#d3d8df' } },
+};
+export const DEFAULT_TONE = 'branco';
+
+// The hero t-shirt in four designs (product = its page in product/<slug>/).
 export const COLORS = [
   {
     id: 'pitch',
     title: 'Anti Uni',
     product: 'anti-university-social-club',
-    bg: '#dcdfe3',
-    ink: '#121418',
     snow: 0.55,
-    img: 'img/hero-pitch.webp',
-    mini: 'img/mini-pitch.webp',
     line: ['O símbolo da coleção', 'Um burro de arreios dentro de um proibido'],
   },
   {
     id: 'ice',
     title: 'Mundo Real',
     product: 'o-mundo-real',
-    bg: '#8e9bb0',
-    ink: '#f7f8fa',
     snow: 0.8,
-    img: 'img/hero-ice.webp',
-    mini: 'img/mini-ice.webp',
     line: ['O mundo real não quer saber', 'do teu diploma'],
   },
   {
     id: 'chrome',
     title: 'Gente',
     product: 'gente-qualificada',
-    bg: '#3b4454',
-    ink: '#f7f8fa',
     snow: 1,
-    img: 'img/hero-chrome.webp',
-    mini: 'img/mini-chrome.webp',
     line: ['Continuem a estudar…', 'Vou precisar de gente qualificada a trabalhar para mim'],
   },
   {
     id: 'signal',
     title: 'No Degree',
     product: 'no-degree-required',
-    bg: '#23272e',
-    ink: '#f7f8fa',
     snow: 1,
-    img: 'img/hero-signal.webp',
-    mini: 'img/mini-signal.webp',
     line: ['Três homens de fato, três burros', 'e nenhum diploma'],
   },
 ];

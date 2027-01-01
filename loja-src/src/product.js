@@ -43,6 +43,12 @@ const pickColor = (id, { animate = true } = {}) => {
   color = c;
   colorBtns.forEach((b) => { const on = b.dataset.color === id; b.classList.toggle('is-active', on); b.setAttribute('aria-checked', String(on)); b.tabIndex = on ? 0 : -1; });
   colorName.textContent = c.name;
+  // the other designs beside the photo, and their links, follow the colour
+  for (const a of document.querySelectorAll('.designs .design')) {
+    const img = a.querySelector('img');
+    img.src = img.getAttribute('src').replace(/(-branco)?\.webp$/, `${c.id === 'branco' ? '-branco' : ''}.webp`);
+    a.setAttribute('href', `${a.getAttribute('href').split('#')[0]}${c.id === 'preto' ? '#preto' : ''}`);
+  }
   main.style.setProperty('--photo-bg', c.bg);
   // the new color's photos swap with a quick fade, in the same order
   photos().forEach((f, k) => {

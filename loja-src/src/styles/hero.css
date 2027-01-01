@@ -6,9 +6,9 @@
 @property --fog-front { syntax: '<color>'; inherits: true; initial-value: transparent; }
 @property --brand-a { syntax: '<number>'; inherits: true; initial-value: 1; }
 .hero {
-  --light: rgb(255 255 255 / 0.6); --range: rgb(116 128 146 / 0.42); --fog: rgb(245 247 249 / 0.9); --fog-front: rgb(245 247 249 / 0.5); --brand-a: 0.96;
+  --light: rgb(178 192 212 / 0.22); --range: rgb(160 175 196 / 0.16); --fog: rgb(160 175 196 / 0.24); --fog-front: rgb(160 175 196 / 0.13); --brand-a: 0.32;
   transition: --light 0.45s var(--c-io), --range 0.45s var(--c-io), --fog 0.45s var(--c-io), --fog-front 0.45s var(--c-io), --brand-a 0.45s var(--c-io);
-  --hero-bg: #dcdfe3; --hero-ink: var(--ink); --glass: rgb(18 20 24 / 0.06); --glass-active: rgb(255 255 255 / 0.62); --brand: rgb(255 255 255 / 0.92);
+  --hero-bg: #1f2530; --hero-ink: #f7f8fa; --glass: rgb(247 248 250 / 0.08); --glass-active: rgb(247 248 250 / 0.2); --brand: rgb(255 255 255 / 0.92);
   position: relative; height: calc(100svh + var(--cover)); color: var(--hero-ink); isolation: isolate;
 }
 .hero__fixed { position: sticky; top: 0; height: 100svh; min-height: 620px; overflow: hidden; }
@@ -74,6 +74,12 @@
 @media (hover: hover) { .hero__details:hover { text-decoration-color: currentColor; gap: 10px; } }
 .hero__flake { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
 
+/* shirt colour: white or black */
+.hero__tone { position: absolute; z-index: 3; right: var(--margin); top: calc(var(--u) * 150 - 30px); display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--glass); }
+.tone { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px 0 10px; border-radius: 999px; font-family: var(--f-title); font-weight: 800; font-stretch: 85%; font-size: 13px; text-transform: uppercase; transition: background 0.35s var(--c-out), color 0.35s var(--c-out); }
+.tone.is-active { background: var(--glass-active); }
+.tone__dot { width: 18px; height: 18px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgb(127 132 142 / 0.7); }
+html.opening .hero__tone { opacity: 0; }
 .hero__colors { right: var(--margin); top: calc(var(--u) * 150 + 24px); display: grid; gap: 10px; }
 .chip {
   display: flex; align-items: center; gap: 12px; width: clamp(196px, calc(var(--u) * 236), 260px); padding: 6px 16px 6px 6px; border-radius: 999px;
@@ -118,6 +124,7 @@
   .hero__add { position: absolute; left: var(--margin); right: var(--margin); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); margin: 0; }
   .hero__add .btn__price { margin-left: auto; }
   .hero__rating, .hero__line { display: none; }
+  .hero__tone { top: auto; right: auto; left: 50%; translate: -50% 0; bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
   .hero__colors { top: 72px; right: var(--margin); left: auto; bottom: auto; display: grid; gap: 6px; }
   .chip { width: 48px; height: 48px; padding: 4px; gap: 0; border-radius: 50%; background: transparent; }
   .chip.is-active { background: transparent; box-shadow: inset 0 0 0 1.5px currentColor; }

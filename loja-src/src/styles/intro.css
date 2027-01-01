@@ -2,9 +2,9 @@
    The hero is mounted underneath from the start (photos decoded and painted), so opening the doors is only
    motion (transform), with no repaint. */
 .intro { display: none; }
-html.opening .intro { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; color: var(--ink); pointer-events: none; }
+html.opening .intro { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; color: #f7f8fa; pointer-events: none; }
 .intro__doors { position: absolute; inset: 0; transform: rotate(-7deg); }
-.door { position: absolute; left: -60%; width: 220%; height: 130vmax; background: #dcdfe3; will-change: transform; }
+.door { position: absolute; left: -60%; width: 220%; height: 130vmax; background: #1f2530; will-change: transform; }
 .door--top { bottom: 50%; }
 .door--bottom { top: 50%; }
 .intro__brand { position: relative; width: min(46vw, calc(var(--u) * 560)); will-change: transform, opacity; }
