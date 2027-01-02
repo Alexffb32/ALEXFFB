@@ -5,15 +5,14 @@ import './styles/tokens.css';
 import './styles/base.css';
 import './styles/nav.css';
 import './styles/world.css';
-import './styles/pieces.css';
 import './styles/columns.css';
 import './styles/end.css';
 
 import { gsap } from 'gsap';
 import { Stage } from './gl/stage.js';
 import { Director } from './motion/director.js';
-import { TextGroup, Column, fromOutside } from './motion/texts.js';
-import { switches, touch, scrolling, composer, waitlist, channels } from './motion/interactions.js';
+import { TextGroup, Column } from './motion/texts.js';
+import { switches, touch, scrolling, waitlist, channels } from './motion/interactions.js';
 import { scrollbar } from './motion/scrollbar.js';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -26,7 +25,6 @@ channels();
 touch();
 scrolling();
 waitlist();
-const request = composer();
 
 const stage = new Stage(document.querySelector('.stage'), { mobile });
 
@@ -38,13 +36,6 @@ const groups = {
     new TextGroup($('.bg-title--hero .half'), { from: () => ({ x: 0, y: 0, s: 1.04, b: 18 }), step: 0.12 }),
     new TextGroup($('.hero__foot > *'), { from: rise, step: 0.08, delay: 0.25 }),
   ],
-  cardText: new TextGroup($('.pane__chat > *'), { from: rise, step: 0.08, delay: 0.2 }),
-  pieces: new TextGroup($('.pieces .piece:not(.notice)'), {
-    from: fromOutside, step: 0.065, delay: 0.1,
-    live: document.querySelector('.pieces'),
-    onEnter: () => request.play(),
-    onLeave: () => request.stop(),
-  }),
   end: [
     new TextGroup($('.bg-title--end .half'), { from: () => ({ x: 0, y: 0, s: 1.04, b: 18 }), step: 0.12 }),
     new TextGroup($('.end > :not(h2)'), { from: rise, step: 0.1, delay: 0.3, live: document.querySelector('.end') }),

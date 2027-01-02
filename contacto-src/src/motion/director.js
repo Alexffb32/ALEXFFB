@@ -20,8 +20,6 @@ export class Director {
     this.mobile = mobile;
     this.P = POSES[mobile ? 'mobile' : 'desktop'];
     this.world = document.querySelector('.world');
-    this.pane = document.querySelector('.pane');
-    this.paper = document.querySelector('.world__paper');
     this.glow = document.querySelector('.pane__glow');
     this.trackEl = document.querySelector('.track');
     this.links = [...document.querySelectorAll('.nav__links a')];
@@ -125,9 +123,7 @@ export class Director {
     const T = this.T;
     if (ft >= T.M0 && ft <= T.M1) return ft;
     if (ft >= T.A0 && ft <= T.A1) return ft;
-    if (ft < 0.5) return 0;
-    if (ft < 1.5) return 1;
-    if (ft < T.M0) return T.M0;
+    if (ft < T.M0) return ft < 0.5 ? 0 : T.M0;
     if (ft < T.A0) return ft < (T.M1 + T.A0) / 2 ? T.M1 : T.A0;
     return ft < (T.A1 + T.F) / 2 ? T.A1 : T.F;
   }
@@ -150,15 +146,7 @@ export class Director {
     const f = this.f;
     const e = state(f, T, this.P, this.mobile);
 
-    // window that becomes a card
-    const j = e.pane;
-    const ty = -j.k * (this.mobile ? 3.5 : 1.6) * this.H / 100;
-    this.pane.style.transform = `translate3d(0, ${ty.toFixed(2)}px, 0) scale(${j.scale.toFixed(4)})`;
-    const W = innerWidth, wv = W * j.scale, hv = this.H * j.scale;
-    this.stage.viewport((W - wv) / 2, (this.H - hv) / 2 + ty, wv, hv);
-    this.pane.style.borderRadius = `${(j.k * 22 / j.scale).toFixed(2)}px`;
-    this.pane.style.setProperty('--k', j.k.toFixed(3));
-    this.paper.style.opacity = j.paper.toFixed(3);
+    this.stage.viewport(0, 0, innerWidth, this.H);
 
     // camera and bust
     this.stage.applyPose(e.pose, { disperse: this.reduced ? 0 : e.disperse, assemble: this.assemble.v, gaze: e.gaze });
@@ -178,12 +166,10 @@ export class Director {
     const g = this.groups;
     const inst = this.cutting;
     g.hero.forEach(x => x.show(f < 0.1 && this.assemble.v > 0.35, { instant: inst }));
-    g.cardText.show(f > 0.8 && f < 1.22, { instant: inst });
-    g.pieces.show(f > 0.74 && f < 1.2, { instant: inst });
     g.end.forEach(x => x.show(f > T.F - 0.14, { instant: inst }));
 
     // nav: link of the current scene
-    const here = f < T.card + 0.5 ? 'chat' : f < T.A0 - 0.5 ? 'memory' : f < T.F - 0.5 ? 'agents' : '';
+    const here = f < T.A0 - 0.5 ? 'memory' : f < T.F - 0.5 ? 'agents' : '';
     for (const a of this.links) a.classList.toggle('is-here', f > 0.5 && a.getAttribute('href') === `#${here}`);
 
     this.stage.frame(now / 1000, dt, { comb: this.reduced ? 0 : 1 });
