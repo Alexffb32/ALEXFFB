@@ -27,7 +27,6 @@
 <header class="sitenav" data-spy="off">
   <a class="sitenav__logo" href="/" aria-label="Alexandre Bento, início"><img src="/assets/brand/alexffb-escuro.webp" alt="" width="66" height="40" vite-ignore></a>
   <nav class="sitenav__sections nav__links" aria-label="Secções">
-    <a href="#chat">Mensagem</a>
     <a href="#memory">Canais</a>
     <a href="#agents">Parcerias</a>
   </nav>
@@ -42,7 +41,6 @@
 </header>
 <div class="sitenav-panel" id="sitenav-panel" hidden>
   <nav aria-label="Secções" data-sections>
-    <a href="#chat">Mensagem</a>
     <a href="#memory">Canais</a>
     <a href="#agents">Parcerias</a>
   </nav>
@@ -54,47 +52,13 @@
 </div>
 
 <div class="world">
-  <div class="world__paper"></div>
-
   <div class="pane">
     <div class="pane__glow"></div>
     <p class="bg-title bg-title--hero" aria-hidden="true" data-no-i18n><span class="half">AL</span><span class="half">EX</span></p>
     <p class="bg-title bg-title--end" aria-hidden="true"><span class="half">Vamos</span><span class="half">falar</span></p>
-    <div class="pane__chat" data-group="cardText">
-      <span class="chip"><i></i>Mensagem</span>
-      <h2 class="phrase">Conta-me a tua ideia,<br><span>numa só mensagem.</span></h2>
-    </div>
   </div>
 
   <canvas class="stage" aria-hidden="true"></canvas>
-
-  <div class="pieces" data-group="pieces">
-    <figure class="piece photo photo--family"><img src="/img/cards/foto-entrevista.webp" alt="Alexandre a dar uma entrevista" vite-ignore><figcaption>Entrevistas</figcaption></figure>
-    <figure class="piece photo photo--trip"><img src="/img/cards/foto-parlamento.webp" alt="Alexandre em frente ao Parlamento Europeu" vite-ignore><figcaption>Eventos</figcaption></figure>
-    <a class="piece pill attach" href="https://wa.me/351968398460" target="_blank" rel="noopener">WhatsApp <b aria-hidden="true">+</b></a>
-    <div class="piece commands">
-      <button type="button" class="is-on">Projeto</button>
-      <button type="button">Parceria</button>
-      <button type="button">Convite</button>
-    </div>
-    <div class="piece chart chart--week">
-      <p class="chart__top"><span>Resposta em</span><b>24 h</b></p>
-      <div class="meter" aria-hidden="true"><i class="today"></i></div>
-      <p class="chart__axis"><span>agora</span><span>amanhã</span></p>
-    </div>
-    <div class="piece notice" role="status"><span class="notice__check" aria-hidden="true">✓</span><span class="notice__text">Escreve a tua e carrega em enviar.</span></div>
-    <form class="piece composer">
-      <label class="sr" for="request">A tua mensagem</label>
-      <textarea id="request" rows="2" placeholder="Escreve aqui…" maxlength="5000"></textarea>
-      <div class="composer__foot">
-        <a class="mini" href="mailto:contacto@alexffb.com">Email</a>
-        <a class="mini" href="https://wa.me/351968398460" target="_blank" rel="noopener">WhatsApp</a>
-        <span class="composer__empty"></span>
-        <button type="submit" class="round round--send" aria-label="Continuar para o envio">↑</button>
-      </div>
-      <a class="composer__next" href="#end" hidden></a>
-    </form>
-  </div>
 
   <div class="hero__foot" data-group="hero">
     <p class="hero__chips"><span class="chip"><i></i>Contacto</span><span class="hero__version">Respondo em 24 horas</span></p>
@@ -178,7 +142,6 @@
 
 <main class="track">
   <div class="anchor" id="home"></div>
-  <div class="anchor" id="chat"></div>
 </main>
 
 <footer class="footer">

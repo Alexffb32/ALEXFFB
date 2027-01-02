@@ -1,6 +1,5 @@
 .world { position: fixed; inset: 0; overflow: hidden; }
-.world__paper { position: absolute; inset: 0; background: var(--paper); opacity: 0; }
-.pane { position: absolute; inset: 0; overflow: hidden; background: var(--black); transform-origin: 50% 50%; box-shadow: 0 60px 120px -40px rgba(74,44,18,calc(var(--k, 0) * .5)); }
+.pane { position: absolute; inset: 0; overflow: hidden; background: var(--black); }
 .pane__glow { position: absolute; inset: 0; background:
   radial-gradient(calc(var(--gs,1)*34vmax) calc(var(--gs,1)*30vmax) at var(--gx,50%) calc(var(--gy,45%) + var(--gs,1)*var(--go,52vh)), rgba(255,106,38,calc(var(--gb,1)*.55)), transparent 70%),
   radial-gradient(calc(var(--gs,1)*20vmax) calc(var(--gs,1)*24vmax) at var(--gx,50%) var(--gy,45%), rgba(169,207,251,calc(var(--gb,1)*.16)), transparent 70%); }
@@ -8,9 +7,6 @@
 .bg-title .half { display: flex; width: calc(50% - var(--middle) / 2); }
 .bg-title .half:first-child { justify-content: flex-end; }
 .bg-title--end { --middle: 17vw; top: 14vh; font-size: min(21vh, 10.5vw); opacity: 0; }
-.pane__chat { position: absolute; left: 0; right: 0; top: 11vh; display: flex; flex-direction: column; align-items: center; gap: 2vh; text-align: center; }
-.pane__chat .phrase { font-size: 7vh; }
-.pane__chat .chip { font-size: 2.4vh; height: 5vh; }
 .stage { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .hero__foot { position: absolute; left: var(--gutter); bottom: calc(28px + env(safe-area-inset-bottom)); max-width: 460px; display: flex; flex-direction: column; gap: 14px; }
 .hero__chips { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
@@ -24,7 +20,5 @@
   .bg-title { --middle: 38vw; top: 29vh; font-size: 21vw; }
   .bg-title--end { top: 88px; font-size: min(17vw, 9vh); flex-direction: column; align-items: center; gap: 2vw; }
   .bg-title--end .half, .bg-title--end .half:first-child { width: auto; justify-content: center; }
-  .pane__chat { top: 12vh; padding: 0 16px; }
-  .pane__chat .phrase { font-size: 4.4vh; }
   .hero__foot { right: var(--gutter); bottom: calc(20px + env(safe-area-inset-bottom)); gap: 10px; }
 }
